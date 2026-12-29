@@ -731,7 +731,12 @@ export async function lettersCommand(options) {
       options.latin || some ? { shown: report.findings, later: [] } : near(L, report.findings, texts),
     groups = causes(L, findings),
     missing = alphabet.filter((k) => !L.keys.includes(k)),
-    need = some ? L.undrawn : rest.length ? drawing.missing(new Set(rest.join('').replace(/\s/g, ''))) : [],
+    sheetChars = new Set(rest.join('').replace(/\s/g, '')),
+    need = some
+      ? L.undrawn
+      : options.latin
+        ? [...sheetChars].filter((key) => !L.font.keys.includes(key))
+        : drawing.missing(sheetChars),
     ok = !findings.some((h) => h.severity !== 'note') && !L.errors.length && !need.length,
     all =
       (options.latin || some) && !L.errors.length

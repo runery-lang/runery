@@ -1021,14 +1021,15 @@ function build(source, options, session) {
     settings: H,
     brushIssues,
     motifIssues:anatomyFor,
-    counters(key,glyph=font.get(key)){return countersFor(key,glyph)},
+    // Latin expansion and subsets reuse these methods on a new font.
+    counters(key, glyph = (this?.font ?? font).get(key)) { return countersFor(key, glyph) },
     relatedParts(){
       return related(this.keys.filter(k=>drawn.has(k)).map(k=>[k,this.layers(k)]),outline)
     },
     discoverReuse(){
       return discover(this.keys.filter(k=>drawn.has(k)).map(k=>[k,this.layers(k)]),outline)
     },
-    stemRhythm(text,tolerance){return stemRhythm(font,text,H.x,H.thick,tolerance)},
+    stemRhythm(text, tolerance) { return stemRhythm(this?.font ?? font, text, H.x, H.thick, tolerance) },
     joinJumps(key){const g=drawn.get(key);return g && joinJumps(g.shape)},
     // Advisory only. Measure authored paths after placement, before merging
     // crossings or applying any final outline corrections.
@@ -1413,6 +1414,7 @@ function complete(source, options = {}, asked) {
     return {
       ...L,
       font: R.font,
+      shape: scriptShaper(joins, L.alternates, R.font),
       policy: { ...R.policy, strict: true },
       report: { ...L.report, ...R.report },
       review: () => designReview(R.review(), L.source, L.settings, R.font),

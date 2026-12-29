@@ -95,3 +95,21 @@ test('one command writes every style of a family as an installable font', (t) =>
     assert.ok(existsSync(s.file))
   }
 })
+
+test('sheet checks requested characters against the expanded Latin font', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'Runery coverage '))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  writeFileSync(join(dir, 'face.letters'), blocks())
+  const sheet = (word) => {
+    const r = spawnSync(process.execPath, ['runery.mjs', 'sheet', dir, word, '--latin', '--json'], {
+      encoding: 'utf8',
+    })
+    return { status: r.status, ...JSON.parse(r.stdout) }
+  }
+  const label = sheet('12 oz • $18.50')
+  assert.deepEqual(label.needed, [])
+  assert.equal(label.status, 0)
+  const absent = sheet('12 oz • $18.50 雪')
+  assert.deepEqual(absent.needed, ['雪'])
+  assert.equal(absent.status, 1)
+})
