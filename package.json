@@ -188,7 +188,7 @@
     "CHANGELOG.md",
     "scripts/brand.mjs",
     "brand/*.svg",
-    "docs/assets/Leaf.png",
+    "docs/assets/Studio.png",
     "examples/neon*.mjs"
   ],
   "dependencies": {

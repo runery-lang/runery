@@ -2,13 +2,11 @@
 
 # A programming language for type design
 
-Draw a serif once and give it to every upright. Pin a shorter reach on **I**. When you change the shared reach, **I** keeps its own.
+Runery helps you and your coding agent design typefaces. Draw closed outlines in `.letters` or JavaScript, reuse shapes across glyphs, and check every letter affected by an edit. Runery can also kern pairs and export static or variable OpenType fonts.
 
-Runery is a JavaScript library for building original typefaces with Bézier curves. It tracks which glyphs use each part and measurement. You or an agent can trace a shape to its source, edit it and check the affected letters before reviewing a proof.
+[Home](https://runery-lang.github.io/) · [Docs](https://runery-lang.github.io/docs/) · [Studio](https://runery-lang.github.io/studio/) · [npm](https://www.npmjs.com/package/runery-lang)
 
-[Start drawing](docs/start.md) · [JavaScript API](docs/API.md) · [CLI](docs/cli.md) · [Export a webfont](docs/web.md)
-
-![The same serif highlighted on three letters in a Runery specimen](docs/assets/Leaf.png)
+[![Runery Studio showing Folio in Annesley, the glyph grid and adjustable proportions](docs/assets/Studio.png)](https://runery-lang.github.io/studio/)
 
 ## Try Runery
 
@@ -25,28 +23,30 @@ npm install runery-lang
 npx runery agent full
 ```
 
-[Homepage](https://runery-lang.github.io/) · [Searchable Docs](https://runery-lang.github.io/docs/) · [Studio](https://runery-lang.github.io/studio/)
+[Start drawing](docs/start.md) · [JavaScript API](docs/API.md) · [CLI](docs/cli.md) · [Export a webfont](docs/web.md)
 
 Drawing and previewing run in Node. For font export, see [Python setup](#ship-a-font).
 
 | Source | Setup | First command |
 | --- | --- | --- |
-| npm archive | In your project, run `npm install ./runery-lang-1.0.0.tgz`. | `npx runery studio` copies Studio and Docs to `runery-studio/`. |
+| [npm archive](https://github.com/runery-lang/runery/releases/latest) | In your project, run `npm install ./runery-lang-1.0.0.tgz`. | `npx runery studio` copies Studio and Docs to `runery-studio/`. |
 | Git checkout | Run `npm ci` at the repository root. | Use `node runery.mjs --help`. In the examples below, you can replace `npx runery` with `node runery.mjs`. |
 
 In a checkout, [set up Python](CONTRIBUTING.md#set-up-a-checkout) and run `npm run build` before copying the offline pages with `studio` or searching with `docs`. Open `dist/Docs.html` for the API and CLI commands or `dist/Runery.html` to explore the eight foundations. To create the npm archive, run `npm pack`.
 
-## Edit a typeface in Studio
+## Review a typeface in Studio
 
 The eight [foundations](docs/foundation-controls.md) take their names from Jane Austen characters. Tilney is geometric, Ferrars is a classic serif, Younge is a high-contrast editorial face, Yates is monospaced, Harville is a humanist sans, Woodhouse is a rounded slab serif, Annesley is a book serif and Musgrove is a connected roundhand.
 
-Run `node runery.mjs studio annesley` in a checkout. Annesley is a book serif with adjustable text figures. Use `node runery.mjs studio examples/portico.mjs` to try glyph overrides, or supply your own design. [Declare controls and review a project](docs/studio.md).
+Open [Studio](https://runery-lang.github.io/studio/) to try the foundations. Choose **Annesley** and open **Adjust** to recreate the screenshot. Select any glyph and choose **Copy regeneration prompt** or **Add feedback**, then paste the prompt into your agent chat.
+
+To review your own work, run `npx runery studio myfont` with an existing drawing folder or `npx runery studio type.mjs` with a JavaScript design. The local session watches for edits. [Studio guide](docs/studio.md)
 
 ## Your first typeface
 
 **Checks first, visual review second.** After every edit, run the fast checks for the changed letters and their dependents. Fix errors and warnings from the text or JSON findings and rerun until clean. No screenshots, PNG inspection, browser review or visual proofs until checks pass. Then review the result in words. Any further edit restarts the checks.
 
-For original lettering, a reference drawing or a distinctive script, start blank with `runery show` and `runery draw`. For a conventional family, try an experimental [foundation](docs/start.md#choose-a-starting-point). The first command creates a family in `signage/`. The next two adjust its controls. The last starts a separate family in `book/`.
+For original lettering, a reference drawing or a distinctive script, start blank with `runery show` and `runery draw`. For a conventional family, try an optional [foundation](docs/start.md#choose-a-starting-point). The first command creates a family in `signage/`. The next two adjust its controls. The last starts a separate family in `book/`.
 
 ```sh
 npx runery foundation signage geometric
@@ -107,11 +107,11 @@ Once `npx runery check frame.mjs --strict --json` passes, try `npx runery look f
 
 Drawing, review, SVG, comparison proofs and variable compatibility checks run in Node. Compiling fonts, shaping text and exchanging UFO files also use a local Python environment. Runery looks for an active virtual environment before it checks `.venv`. Set `RUNERY_PYTHON` to select another interpreter.
 
-The commands below assume macOS or Linux and the [Frame program](#what-a-program-looks-like) saved as `frame.mjs`. On Windows use `py -m venv .venv` and `.venv\Scripts\python.exe`. If you installed the npm package, use `node_modules/runery-lang/requirements.txt` in the install command.
+The commands below assume macOS or Linux and the [Frame program](#what-a-program-looks-like) saved as `frame.mjs`. On Windows use `py -m venv .venv` and `.venv\Scripts\python.exe`. These steps use the npm package. In a checkout, use `requirements.txt` instead.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r node_modules/runery-lang/requirements.txt
 npx runery doctor
 npx runery font frame.mjs --strict --out Frame.woff2 --css fonts.css
 ```
@@ -132,17 +132,17 @@ The compiler reopens the font and checks emitted outlines, metrics and layout. V
 
 ## Work with an agent
 
-Run `npx runery agent` for the drawing card or `npx runery agent full` for the [full guide](docs/start.md). Try this assignment on [Portico](examples/portico.mjs), a three-letter example. With the package installed, prefix `examples/` with `node_modules/runery-lang/`.
+Run `npx runery agent` for the drawing card or `npx runery agent full` for the [full guide](docs/start.md). Try this assignment on [Portico](examples/portico.mjs), a three-letter example. The commands below use the installed package. In a checkout, use `examples/portico.mjs`.
 
 > Keep the I unchanged. Make the H more emphatic without changing its stroke weight. Compare three reaches. Show me a proof, the measured changes and the settings for the one you recommend.
 
 ```sh
-npx runery brief examples/portico.mjs
-npx runery brief examples/portico.mjs --schema --lock stem,hair,bowl --out proposals.schema.json
-npx runery trace examples/portico.mjs I
-npx runery diff examples/portico.mjs --set reach=78
+npx runery brief node_modules/runery-lang/examples/portico.mjs
+npx runery brief node_modules/runery-lang/examples/portico.mjs --schema --lock stem,hair,bowl --out proposals.schema.json
+npx runery trace node_modules/runery-lang/examples/portico.mjs I
+npx runery diff node_modules/runery-lang/examples/portico.mjs --set reach=78
 npx runery docs Family.part --json
-npx runery explore examples/portico.mjs OHIO --lock stem,hair,bowl --count 3 --amount 1 --seed 1735 --sheet compare.html --out trials.json
+npx runery explore node_modules/runery-lang/examples/portico.mjs OHIO --lock stem,hair,bowl --count 3 --amount 1 --seed 1735 --sheet compare.html --out trials.json
 ```
 
 This seed gives you reaches of 78, 68 and 74. Open **compare.html**, hide the settings and bookmark the drawings in your preferred order. Use **Overlay** and **Align glyph origins** to see what changed in each letter. Save a preset for the drawing you choose or send the ordered shortlist back to the agent.

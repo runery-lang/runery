@@ -1,10 +1,12 @@
 # Runery changes
 
-## Unreleased
+## 1.0.0
+
+The first public release includes the JavaScript library, type declarations, the Runery CLI, Studio and searchable Docs.
 
 ### Optional foundations
 
-- Generate Geometric, Roman, Editorial, Mono, Humanist Sans or Old Style Serif families, retune controls and keep custom drawings. The blank drawing workflow remains available.
+- Start with Tilney, Ferrars, Younge, Yates, Harville, Woodhouse, Annesley or Musgrove, retune controls and keep custom drawings. The blank drawing workflow remains available.
 - A new `bar_step` warning catches a short shelf at the end of a crossbar.
 
 ### Drawing again
@@ -20,7 +22,7 @@
 
 [Start here](docs/start.md) is one page from a brief to a logo or a font.
 
-### Every typeface starts blank
+### Starting from scratch
 
 - `runery init` makes an empty project with no letters: a folder to draw in, or a blank program if the name ends in `.mjs`. The five starter templates and `--template` are gone.
 - The guides, the agent instructions and the download project no longer begin from an example. The fonts are still there to look at. Studio now focuses on reviewing glyphs and copying revision prompts. Docs replaces the separate lesson and reference pages. `examples/starter.mjs` is now `examples/portico.mjs`.
@@ -68,10 +70,6 @@
 - Unknown options, settings and words are rejected, with the likely spelling. `serif()` accepts `reach` for both sides.
 - The recorder's environment variables now begin with `RUNERY_`.
 
-## 1.0.0
-
-The first standalone language distribution. The package contains the JavaScript library, declaration files, local CLI, lesson, Studio and searchable reference. The full download adds a project that installs offline, two proofs, an interactive comparison sheet and an offline gallery of ten editable typefaces.
-
 ### Drawing
 
 - Use `{ left, right, slant }` to measure sidebearings along a slanted writing axis. `weld` from `runery-lang/compose` joins the ink of an intentional crossing.
@@ -89,8 +87,8 @@ The first standalone language distribution. The package contains the JavaScript 
 - `runery brief` summarizes a program. `--schema` describes valid JSON proposals, including fixed controls. `explore` and `generate` accept an ordered array of patches and report rejections. Save the accepted settings for replay.
 - `runery explore --sheet compare.html` compares passing proposals at one scale. Save the chosen preset or give an agent a ranked list of alternatives.
 - `runery proof` produces an offline source comparison. Use `--set` for a numeric change or `--against` for a different module. Strict HTML review flags missing sample keys. Strict SVG checks the entire family before writing.
-- `runery --help --json` lists commands and their options. Use `runery proof --help` for a specific command. `runery docs` and `runery agent` work in an installed project. `runery init` creates starter, lesson, OpenType and variable designs.
-- Studio exports editable JavaScript, settings, SVGs and standalone comparisons. The lesson explains shared shapes through a live drawing. The reference includes runnable examples with measured output.
+- `runery --help --json` lists commands and their options. Use `runery proof --help` for a specific command. `runery docs` and `runery agent` work in an installed project. `runery init` creates an empty drawing folder or JavaScript program.
+- Studio lets you preview a word, adjust parameters and copy glyph feedback for your agent. Docs includes runnable examples with measured output.
 
 ### Fonts
 

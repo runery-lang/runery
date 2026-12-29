@@ -1,6 +1,6 @@
 # Edit a design in Studio
 
-In a checkout, run `npm ci` once. In an installed project use `npx runery` in place of `node runery.mjs`. Only open trusted JavaScript and linked projects. They run local code.
+In a checkout, run `npm ci` once. In an installed project use `npx runery` in place of `node runery.mjs` and find the examples under `node_modules/runery-lang/examples/`. Only open trusted JavaScript and linked projects. They run local code.
 
 ```sh
 node runery.mjs studio annesley
@@ -8,7 +8,7 @@ node runery.mjs studio examples/portico.mjs
 node runery.mjs studio myfont
 ```
 
-Choose one command. Each opens a local session until you press Ctrl+C. Supply a foundation name, a JavaScript program, a variable design, a .letters file, a drawing folder or a saved .runery.json project. A new directory name still copies Studio and Docs for offline use. Use `--no-open --serve 0` to print a private loopback URL without launching a browser.
+For the last command, use an existing drawing folder in place of `myfont`. Each opens a local session until you press Ctrl+C. Supply a foundation name, a JavaScript program, a variable design, a .letters file, a drawing folder or a saved .runery.json project. A new directory name still copies Studio and Docs for offline use. Use `--no-open --serve 0` to print a private loopback URL without launching a browser.
 
 Open a compiled OTF, TTF, WOFF or WOFF2 file with `node runery.mjs studio path/to/font.otf` and the Python compiler dependencies installed. This read-only view lists every glyph, including unencoded alternates. It previews the default outlines without applying OpenType shaping or kerning.
 
@@ -56,6 +56,6 @@ node runery.mjs studio annesley --out Annesley.html
 node runery.mjs studio examples/portico.mjs --axes reach=SREF --out Portico.woff2
 ```
 
-A standalone HTML specimen embeds the drawing program and runs offline. Only share code you intend to distribute. Bundling requires esbuild in the checkout or project and a browser-compatible program. The release ZIP includes Annesley.html ready to open.
+A standalone HTML specimen embeds the drawing program and runs offline. Only share code you intend to distribute. Bundling requires esbuild in the checkout or project and a browser-compatible program. To try Annesley without bundling a file, open [Studio](https://runery-lang.github.io/studio/) and select **Annesley** from the font menu.
 
 A static font captures one setting. To vary it, map continuous controls to four-character OpenType tags with `--axes`. For several axes separate the mappings with commas. Use a preset or `--set` to choose defaults. The [variable compiler](variable.md) checks master compatibility and intermediate drawings before writing a font. Changes in outline topology can prevent export. Keep those choices as separate cuts.

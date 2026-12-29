@@ -6,7 +6,7 @@
 
 ## First steps
 
-Choose the [setup for your download or checkout](README.md#try-runery). In a checkout, use `node runery.mjs` after `npm ci`. Build the pages and API index with `npm run build` before copying the offline tools or using `docs`. [Studio](docs/studio.md) opens an editable design with `node runery.mjs studio myfont`.
+Run `npx runery-lang --help` to try the CLI or `npm install runery-lang` to use `npx runery` in a project. [Docs](https://runery-lang.github.io/docs/) and [Studio](https://runery-lang.github.io/studio/) are also available online. Choose the [setup for your download or checkout](README.md#try-runery). In a checkout, use `node runery.mjs` after `npm ci`. Build the pages and API index with `npm run build` before copying the offline tools or using `docs`. [Studio](docs/studio.md) opens an editable design with `node runery.mjs studio myfont`.
 
 - [Draw letters](docs/start.md) covers the live view, closed outlines and linked pieces. Run `runery agent full` for the guide or `runery agent full --scratch` for original alphabets.
 - [Foundations](docs/foundation-controls.md) generate editable families. List the available designs and controls with `runery foundation --schema --json`. Replay named part edits with `--preset`. Start blank for custom reference lettering.

@@ -79,7 +79,7 @@ if (!report.ok) {
 }
 ```
 
-`compileVariable` returns `{ bytes, verification }` and includes the same inspection. `writeVariable` compiles once per call and atomically replaces its destination after verification. It accepts `.otf`, `.woff` and `.woff2`. For a compressed file, `verification.sha256` identifies the OpenType bytes and `verification.web.sha256` identifies the file. The [TypeScript example](https://github.com/secondfret/runery-lang/blob/main/tests/variable-usage.mts) shows axis inference, readonly coordinates and an explicit `VariableDesign<'wght' | 'wdth'>`.
+`compileVariable` returns `{ bytes, verification }` and includes the same inspection. `writeVariable` compiles once per call and atomically replaces its destination after verification. It accepts `.otf`, `.woff` and `.woff2`. For a compressed file, `verification.sha256` identifies the OpenType bytes and `verification.web.sha256` identifies the file. The [TypeScript example](https://github.com/runery-lang/runery/blob/main/tests/variable-usage.mts) shows axis inference, readonly coordinates and an explicit `VariableDesign<'wght' | 'wdth'>`.
 
 ## Independent axis groups
 

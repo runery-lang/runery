@@ -2,7 +2,7 @@
 
 **Checks first, visual review second.** After every edit, run the fast checks for the changed letters and their dependents. Fix errors and warnings from the text or JSON findings and rerun until clean. No screenshots, PNG inspection, browser review or visual proofs until checks pass. Then review the result in words. Any further edit restarts the checks.
 
-Run `npx runery --help` in a project with the package installed. In a checkout, run `npm ci` and use `node runery.mjs --help`. For the offline page copier and `docs`, set up Python and run `npm run build` to generate the offline pages and API index.
+Try `npx runery-lang --help` without a global install. After `npm install runery-lang`, use `npx runery --help` in your project. In a checkout, run `npm ci` and use `node runery.mjs --help`. For the offline page copier and `docs`, set up Python and run `npm run build` to generate the offline pages and API index.
 
 Quote sample text. The form is `runery command [design] [key or text] [options]`. Use `--` before text that starts with a dash.
 
@@ -44,6 +44,14 @@ Use any of the eight foundation names. Static operations default to Tilney. Supp
 
 | Command | Result |
 | --- | --- |
+| `plan word` | Inspect a suggested assembly recipe. Use `--out` with an empty folder to start timing. |
+| `make folder word` | Read a drawing from standard input or assemble editable rows, check glyphs and pairs, and write a proof. |
+| `fmt file.letters` | Print formatted source without modifying the file. |
+| `smooth-joins file.letters` | Fit connecting handles across script letters and print the checked result without changing the source. |
+| `scout [folder]` | Estimate which pieces a conventional Latin design could reuse. |
+| `audit folder` | Rank issues in a complete upright serif alphabet. |
+| `craft folder` | Check, tune and compress a hand-drawn upright serif alphabet. |
+| `pack folder` | Compress a static drawing and verify that it replays correctly. |
 | `show folder [words]` | Open a live view that shows each letter the moment it is drawn. `--serve port` serves it on this computer, and `--out letters.html` saves a copy to send. |
 | `draw folder part [words]` | Add the lines on standard input to the folder, show them in the view, then check those letters and everything linked to them. |
 | `sheet folder [words] [--latin]` | Picture every letter drawn and list the findings by cause. Pairs outside the pictured words are counted and left for export. |
