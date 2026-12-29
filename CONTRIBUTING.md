@@ -1,5 +1,7 @@
 # Contributing to Runery
 
+[Open an issue](https://github.com/runery-lang/runery/issues) to report a bug, share feedback or suggest a feature. Pull requests are limited to repository collaborators.
+
 ## Set up a checkout
 
 Use Node.js 22.14 or newer and npm. Start from the repository root. These commands assume macOS or Linux. On Windows use `py -m venv .venv` and `.venv\Scripts\python.exe`.
@@ -78,7 +80,7 @@ npm run test:firefox -- --release
 
 Open `release/1.0.0/Runery/Start.html`. The version folder also contains the npm archive, offline ZIP and `SHA256SUMS`. The release command refuses to replace an existing folder. Try another destination with `npm run release:local -- --out /path/to/new-folder` and `npm run test:release -- /path/to/new-folder`. The browser option `--release` uses the default folder. The build is local. It does not publish packages, upload files or create tags.
 
-## Report a bug or submit a patch
+## Report a bug
 
 Include the smallest trusted source you can share, the exact command, version, expected result and actual result. For a curve or spacing issue, isolate a curve, word or pair of glyphs. Include a proof and describe the intended shape. For an agent proposal, include the starting controls, locks, proposed patch and failing rule. Review file paths and unpublished work before sharing a diagnostic or an HTML proof.
 
