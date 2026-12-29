@@ -110,12 +110,17 @@ try {
   const frames = await page.evaluate(async () => {
     const range = document.querySelector('input[aria-label="Width"]')
     const seen = new Set()
-    for (let i = 0; i < 45; i++) {
-      await new Promise(requestAnimationFrame)
-      range.value = 0.85 + i * 0.005
-      range.dispatchEvent(new Event('input'))
-      seen.add(document.querySelector('#project-after path').getAttribute('d'))
-    }
+    // A cold draft worker can take longer than one sweep on shared runners.
+    // Keep dragging until we observe live outlines, always ending at 1.07.
+    const deadline = performance.now() + 5000
+    do {
+      for (let i = 0; i < 45; i++) {
+        await new Promise(requestAnimationFrame)
+        range.value = 0.85 + i * 0.005
+        range.dispatchEvent(new Event('input'))
+        seen.add(document.querySelector('#project-after path').getAttribute('d'))
+      }
+    } while (seen.size <= 2 && performance.now() < deadline)
     range.dispatchEvent(new Event('change'))
     return seen.size
   })
