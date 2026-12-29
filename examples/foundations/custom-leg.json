@@ -1,0 +1,6 @@
+{
+  "name": "geometric",
+  "version": 2,
+  "values": { "width": 0.92, "aForm": "double" },
+  "parts": { "R.leg": "&bowl[waist] 475,0 e=flat" }
+}

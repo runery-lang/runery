@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "name": "mono",
+  "values": {
+    "xHeight": 540, "ascender": 740, "descender": 170, "weight": 80, "squareness": 0.64,
+    "aperture": 14, "dotForm": "square", "zeroForm": "dotted", "lForm": "slab", "signWeight": 1.08
+  }
+}

@@ -1,0 +1,45 @@
+# Runery Humanist Sans. Every outline below is derived from these measurements.
+# Settings take plain numbers. Keep thin near thick*.79 when editing by hand.
+cap 676 x 490 asc 742 desc -224
+thick 84 thin 66
+slant 0
+gap 84 minimum 34 space 226 marks round dot 106 bar 62
+sides n=62,58 o=36,36 H=72,72 O=42,42
+
+# Controls. The generator rewrites only these numbers.
+let wide=1 classic=.6 capWeight=1.1
+let tilt=.15 full=1.01 open=0 branch=0 crown=0
+let penCut=.16 flare=3 nip=.26
+let crossbar=0 eSlope=0 splay=.4 mVertex=.12 leg=1 tail=1 ear=1
+let dotScale=1 dotLift=0
+
+# Pens. ink is the weight added to the regular drawing. A falling stroke is
+# the heavy side of a broad nib and a rising stroke is the light side.
+let ink=$(thick-84) hw=$(thick/2) cw=$(thick*capWeight) chw=$(cw/2) ch=$(thin*(.4+.6*capWeight))
+let fall=$(thick*1.01) rising=$(thick-(thick-thin)*.72) cfall=$(cw*1.01) crising=$(cw-(cw-ch)*.72)
+let mw=$(thick*(1-max(0,ink)*.0016)*.965) mh=$(thin*(1-max(0,ink)*.0016)*.97)
+let ah=$(min(thin,thin*.42+x*.076)) aw=$(thick*(1-max(0,ink)*.0014)*.98)
+
+# Pen angle of the round terminals, as the sine and cosine of one cut.
+let sn=$nip cs=$(sqrt(1-nip*nip))
+
+# A tilted ellipse keeps four extreme points. ro leans the outside a little and
+# ri leans the counter more, which thins 11 and 5 o'clock like a broad nib.
+# B and S are handle lengths of the long and the short quarter, over the radius.
+let ro=$(tilt*.3) ri=$tilt
+# Slant lengthens two opposing quarters. Ease their extra fullness before leaning.
+let fullness=$(full-max(full-1,0)*abs(tan(slant))*1.7)
+let oT=$(sqrt((1+ro)/(1-ro))) oB=$(4/3*(sqrt(1+oT*oT)-1)/oT*sqrt(1-ro*ro)*fullness) oS=$(4/3*(sqrt(1+1/oT/oT)-1)*oT*sqrt(1-ro*ro)*fullness)
+let insideFull=$(1+(fullness-1)*.55)
+let iT=$(sqrt((1+ri)/(1-ri))) iB=$(4/3*(sqrt(1+iT*iT)-1)/iT*sqrt(1-ri*ri)*insideFull) iS=$(4/3*(sqrt(1+1/iT/iT)-1)*iT*sqrt(1-ri*ri)*insideFull)
+let k=$(.5523*full)
+# Allow the inside of both shoulders and round cups enough room to turn.
+let turnAspect=.37
+
+# Alignments and widths. Counters scale with width, stems never do.
+let past=9 top=$(x+past) lid=$(cap+past) floor=$(0-past)
+let oa=$((157-ink*.14)*wide+thick) ob=$(x/2+past)
+let nw=$((229-ink*.3)*wide+thick) bw=$((284-ink*.33)*wide+thick*1.5)
+let ca=$((228+classic*28-ink*.12)*wide+cw) cb=$(cap/2+past)
+let waist=$(cap*.515+crossbar) ebar=$(x*.475-max(0,ink)*.3) eh=$(min(thin,x*.2))
+let ball=$((52+thick*.62)*dotScale)

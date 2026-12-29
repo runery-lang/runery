@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%JS_HASH%%'; style-src 'sha256-%%CSS_HASH%%'; img-src data:; base-uri 'none'; form-action 'none'">
+<!-- runery-icon -->
+<title>Runery — Compare proposals</title>
+<!-- Runery comparison sheet
+%%LICENSE%%
+-->
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header>
+  <div class="brand"><!-- runery-logo --><span>Explore</span></div>
+  <div class="switch" role="group" aria-label="Drawing mode">
+    <button id="ink" aria-pressed="true">Ink</button>
+    <button id="overlay" aria-pressed="false">Overlay</button>
+  </div>
+  <div class="actions">
+    <button id="focus" aria-pressed="false">Hide details</button>
+    <button id="preset" class="primary" disabled><span data-icon="download"></span>Save preset</button>
+  </div>
+</header>
+<noscript>Enable JavaScript to view the saved drawings. This file works offline.</noscript>
+<main hidden>
+  <section id="stage" aria-labelledby="family">
+    <div class="line toolbar">
+      <div class="line"><span class="tag">Specimens</span><h1 id="family"></h1></div>
+      <div class="line options">
+        <label>Size <select id="size" aria-label="Specimen size">
+          <option value="0">Fit</option><option value="16">16 px</option><option value="24">24 px</option>
+          <option value="48">48 px</option><option value="96">96 px</option><option value="160">160 px</option>
+        </select></label>
+        <button id="guides" aria-pressed="false"><span data-icon="guides"></span>Guides</button>
+        <button id="filter" aria-pressed="false" disabled>Kept (0)</button>
+      </div>
+    </div>
+    <div id="edit">
+      <select id="mode" aria-label="Sample format"><option value="text">Text</option><option value="keys">Keys</option></select>
+      <input id="sample" type="text" aria-label="Sample" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="message">
+      <button id="reset" aria-label="Reset sample" title="Restore original text" data-icon="reset"></button>
+    </div>
+    <div id="message" role="status" hidden></div>
+    <div class="line caption">
+      <span id="scale">Same scale for all drawings</span>
+      <label id="alignment" hidden><input id="align" type="checkbox">Align glyph origins</label>
+      <div class="legend" hidden><span>Original</span><span>Proposal</span><span>Both</span></div>
+    </div>
+    <div id="viewport" aria-label="Comparison rows">
+      <div id="rows"></div>
+    </div>
+    <nav id="pages" aria-label="Proposal pages" hidden>
+      <button id="back"><span data-icon="left"></span>Previous</button>
+      <span id="page"></span><button id="more">Next<span data-icon="right"></span></button>
+    </nav>
+    <div class="line foot">
+      <span id="total"></span>
+      <span>Source outlines · 1,000 units per em</span>
+    </div>
+  </section>
+  <aside id="details" aria-label="Proposal details">
+    <section>
+      <div class="line">
+        <h2 class="tag">Selection</h2>
+        <div class="line arrows">
+          <button id="prev" data-icon="left" aria-label="Previous proposal"></button>
+          <button id="next" data-icon="right" aria-label="Next proposal"></button>
+        </div>
+      </div>
+      <div class="line choice">
+        <h3 id="title" aria-live="polite"></h3>
+        <button id="keep" aria-pressed="false">Keep</button>
+      </div>
+      <div id="review"></div>
+      <div id="controls"></div>
+      <dl id="data"></dl>
+      <p id="note"></p>
+    </section>
+    <section id="favorites">
+      <div class="line"><h2 class="tag">Shortlist</h2><button id="order" disabled><span data-icon="download"></span>Save list</button></div>
+      <div id="shortlist"></div>
+      <p id="tip">Keep proposals in your preferred order. Save the list as JSON for the next round with an agent.</p>
+    </section>
+    <details id="blocked" hidden><summary></summary><ol></ol></details>
+    <p class="info">Only the source drawings have been checked. Use the preset with your program to compile a font and verify its layout.</p>
+  </aside>
+</main>
+<div id="status" role="status" class="sr"></div>
+<script id="drawing-data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

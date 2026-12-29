@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "name": "mono",
+  "values": {
+    "width": 1.05, "xHeight": 490, "ascender": 740, "descender": 210, "weight": 66, "contrast": 0.05,
+    "squareness": 0.57, "gForm": "book", "yForm": "swept", "zeroForm": "dotted", "threeForm": "flat",
+    "sevenBar": "crossed", "starForm": "raised", "footLength": 1.06, "dotScale": 1.12
+  }
+}

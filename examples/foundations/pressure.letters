@@ -1,0 +1,18 @@
+# A small connected design. Set values by name or change the let lines.
+cap 700 x 484 asc 724 desc -204
+thick 92 thin 26
+reach 54 lip 18 rise 35 tension .72
+gap 61 minimum 35
+let span=266 dense=$(span*.84) halfStem=$(thick/2) crest=$(x+10)
+let headDrop=17 entry=.167
+
+_stem: params high=$x; post=post(0,$(high-68),head=none); head=flag($thick,$reach,drop=$headDrop,depth=96) pin crown at $halfStem,$(high+6)
+_arch: params room=$span; bend=shoulder($room,$crest,approach=$entry,foot=76) +$halfStem,0; foot=post(0,92,head=none) pin 0,76 at &bend[foot]
+
+n: _stem; _arch
+h: _stem(high=$asc); n.bend; n.foot
+m: _stem; one=_arch(room=$dense); two=one pin 0,0 at &one[start]
+u: n rot +0,-4
+i: _stem; tittle=dot($(thick*1.12)) +0,$(x+134)
+l: _stem(high=$asc)
+o: bowl=ring($(span/2),$(x/2),$(span/2+thick),$(x/2+10),inner=.58)

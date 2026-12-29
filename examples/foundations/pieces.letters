@@ -1,0 +1,20 @@
+# A blank-project study. Change the measurements above the drawings.
+cap 700 x 500 asc 740 desc -210
+thick 86 thin 77
+reach 45 lip 30 rise 38 cup 6
+_post: params high=$x low=0; ink=post($low,$high,head=left)
+_bow: params width=378; arch=arch($width)
+n: stem=_post; _bow
+h: stem=post(0,$asc); n.arch
+m: n.stem; one=_bow(width=338); two=one pin 0,0 at &one[exit]
+u: n rot +0,-10
+r: n.stem; shoulder=0,260@N 195,$(x-thin/2+10)@E 270,$(x-thin/2)@-12
+o: bowl=oval(220,$(x/2),220,$(x/2+10-thin/2))
+b: stem=post(0,$asc,foot=left); bowl=bowl(440)
+p: stem=_post(low=$desc); b.bowl
+d: stem=post(0,$asc,foot=right) +440; bowl=bowl(440,stem=right)
+q: stem=post($desc,$x,head=right) +440; d.bowl
+P: stem=_post(high=$cap); bowl=lobe(206,411,$(320-thin/2),$cap)
+R: P; leg=&bowl[waist] 461,0 e=flat
+B: stem=post(0,$cap,head=left,foot=left); upper=lobe(206,383,$(366-thin/2),$cap); lower=lobe(228,423,0,$(366+thin/2))
+D: B.stem; bowl=lobe(172,510,0,$cap)

@@ -1,0 +1,26 @@
+# Runery Old Style. A broad nib held at an angle, then cut in metal.
+# Settings take plain numbers. The generator rewrites them from the controls.
+cap 680 x 442 asc 742 desc -236
+thick 84 thin 33 stress 24 swell 1.3 soft 22
+lip 19 rise 40 cup 4
+gap 78 minimum 30 space 214 marks round dot 108 bar 46
+slant 0
+sides n=36,33 o=34,34 H=36,36 O=38,38
+
+# Controls. The generator rewrites only these measurements.
+let wd=1 past=11 kr=1 run=44 pullA=.6 pullB=.62 skew=.16 fd=34
+let join=0 aperture=0 crossbar=350 eTilt=0 drop=1 dotScale=1 dotLift=0
+let tail=1 leg=1 splay=1 figT=680 lowT=680 figD=0
+
+# Weights. Capitals are a little heavier, crowded letters a little lighter.
+let w=$thick h=$thin s=$(thick/2) cw=$(thick*1.12) cs=$(thick*.56) ch=$(thin*1.08)
+let dw=$(thick*.98) dh=$(thin*1.12+4) mw=$(thick*.96) ink=$(thick-84)
+let arc=$(thin+(thick-thin)*.2) ball=$((68+thick*.48)*dotScale) tw=$((thick*.86+8)*drop)
+
+# Axis of the bowls. rho leans the counter, ro leans the outside by less.
+let rho=$(stress*.0112) ro=$(stress*.0032)
+
+# Horizontal measures between stem centers and round radii.
+let span=$((226+thick*.7)*wd) rx=$((176+thick*.58)*wd) crx=$((292+thick*.62)*wd)
+let top=$(x+past) lid=$(cap+past) floor=$(0-past) mid=$(x/2)
+let cbar=$(crossbar-350) waist=$(cap*.518+cbar) lr=$(run*(1-skew)) rr=$(run*(1+skew)) cl=$(run*1.14*(1-skew)) cr=$(run*1.14*(1+skew))

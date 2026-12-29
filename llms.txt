@@ -1,0 +1,39 @@
+# Runery
+
+**Checks first, visual review second.** After every edit, run the fast checks for the changed letters and their dependents. Fix errors and warnings from the text or JSON findings and rerun until clean. No screenshots, PNG inspection, browser review or visual proofs until checks pass. Then review the result in words. Any further edit restarts the checks.
+
+> Runery is a JavaScript language for original parametric type design. The package name is runery-lang. Start with a trusted ES module and keep the source alongside any saved settings.
+
+## First steps
+
+Choose the [setup for your download or checkout](README.md#try-runery). In a checkout, use `node runery.mjs` after `npm ci`. Build the pages and API index with `npm run build` before copying the offline tools or using `docs`. [Studio](docs/studio.md) opens an editable design with `node runery.mjs studio myfont`.
+
+- [Draw letters](docs/start.md) covers the live view, closed outlines and linked pieces. Run `runery agent full` for the guide or `runery agent full --scratch` for original alphabets.
+- [Foundations](docs/foundation-controls.md) generate editable families. List the available designs and controls with `runery foundation --schema --json`. Replay named part edits with `--preset`. Start blank for custom reference lettering.
+- [Design in JavaScript](docs/author.md) includes a complete editable family with live controls and its feedback loop.
+- [Agent workflow](docs/agents.md) covers when to show your work and ask, design briefs, proposal JSON Schema, candidate patches, locks and verified replay. Use `explore --sheet compare.html` to let the designer select a preset or order a shortlist.
+- [CLI](docs/cli.md) describes commands, input/output and exit codes. Run `npx runery --help --json` to discover commands and options without loading a design.
+- [API guide](docs/API.md) covers drawing, dependencies and geometry. The built `dist/reference.json` contains signatures, entry points, descriptions, runnable examples and measured output.
+- [Portico](examples/portico.mjs) is a small example of shared and pinned parts. Read it for the structure. Never start a new typeface from an example font.
+
+## Drawing and verification
+
+Draw closed outlines. In our trials, agents couldn’t reliably produce good lettering with pens.
+
+- [Italic bearings](docs/italic.md) keep leaning stems evenly spaced. [Joining ink](docs/weld.md) covers self-crossing and overlapping strokes.
+- [Western Latin](docs/latin.md) gives the required 72 drawings, a 271-character build and anchor-aware marks.
+- [Checks](docs/checks.md) explains independent constraints, failure evidence and local repair.
+- [Team drawing](compose/AUTHOR.md) describes an alternative module workflow.
+- [Structural edits](docs/diagonal.md) measures a real stroke across widths and compares separate programs with `--against`.
+- [Quick PNG](docs/cli.md#see-a-drawing-while-it-is-still-in-progress) renders source keys after their checks pass, even in a partial alphabet. Try `npx runery look type.mjs --size 180 --out proof.png --json`.
+- [Source proofs](docs/proof.md) compare ink, spacing and construction.
+- [Shaping](docs/cli.md#proof-the-compiled-outlines) renders the compiled paths as SVG and returns glyphs, offsets and clusters as JSON.
+- [OpenType](docs/opentype.md) covers mappings, metadata, substitutions, positioning and shaped proofs.
+- [Variable fonts](docs/variable.md) describes axes, compatible masters and interpolation.
+- [Web](docs/web.md) shows WOFF2, CSS and fallback delivery.
+- [UFO](docs/ufo.md) explains editing an instance outside Runery.
+- [Licensing](LICENSING.md) describes code, example fonts and new original work.
+
+## Local discovery
+
+Run `npx runery agent` in a project with the package installed. Read `npx runery docs Family.part --json` for one operation. Use `npx runery brief type.mjs`, `npx runery trace type.mjs KEY` and `npx runery check type.mjs --strict --json` before changing the program. Keep untrusted inputs as JSON patches. Confirm the final result in a proof and report the limits of the checks.

@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Runery foundation gallery -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- runery-icon -->
+<title>Variation proofs · Runery</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#000;--red:#f00;--line:#d4d4d4;--muted:#616161;--paper:#fff;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;background:#fff}
+button,input,select,a{font:inherit;color:inherit}
+button,a,select{cursor:pointer;text-decoration:none;white-space:nowrap}
+button,a{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button:hover,a:hover{color:var(--red)}
+header,.bar{padding:0 clamp(16px,3.2vw,64px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{min-height:72px;background:#fff;border-bottom:1px solid var(--line)}
+.runery-logo{height:26px;width:auto}
+h1{font-weight:540;font-size:15px;letter-spacing:-.25px;margin:0;border-left:1px solid var(--line);padding:5px 0 5px 20px}
+.right{margin-left:auto}
+.small{color:var(--muted);font-size:13px}
+.bar{padding-block:20px;position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.input{display:flex;align-items:center;gap:6px;border:1px solid #d4d4d4;border-radius:9px;padding:0 12px;background:white;flex:1 0 200px;max-width:460px}
+.input input{background:none;padding:10px 2px;min-width:0;width:100%;border:none;font-size:16px}
+.input button{padding:6px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#compactFilter{display:none}
+nav{box-shadow:inset 0 0 0 1px var(--line);border-radius:9px;padding:4px;background:#fff;display:flex;gap:2px;max-width:100%}
+nav button,.action{padding:8px 15px;border-radius:7px;font-weight:510}
+nav button{color:#616161}
+nav [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #00000017}
+.action{border:1px solid #d4d4d4;background:white;min-height:39px}
+.action.dark,.action[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.action.dark:hover,.action[aria-pressed=true]:hover{background:#444}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:22px clamp(16px,3.2vw,64px) 52px}
+article{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:0;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 18px 17px;position:relative}
+article:hover{border-color:#aaa}
+article:has(.pin[aria-pressed=true]){border-color:var(--red)}
+.row{display:flex;align-items:center;gap:12px}
+.name{font-size:13px;font-weight:560;letter-spacing:-.1px}
+.number{font:12px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:-.2px}
+.pin{padding:6px;margin-right:-6px;border-radius:5px;color:#616161}
+.pin:hover{background:#fff}
+.pin[aria-pressed=true],.pin[aria-pressed=true] .ico{color:var(--red);fill:var(--red)}
+.word{display:flex;width:100%;height:clamp(114px,10.4vw,206px);align-items:center;justify-content:center}
+.word svg,.line svg{display:block;width:100%;height:100%;overflow:visible}
+.word:hover{color:var(--ink)}
+.meta{font-size:12px;color:var(--muted);gap:8px;font-variant-numeric:tabular-nums}
+.meta span{text-wrap:balance}
+.detail{font-size:12px;font-weight:500;color:var(--ink);gap:4px}
+.detail svg{width:15px;height:15px}
+#message{margin:16px max(16px,3.2vw);color:var(--red)}
+#message:empty{display:none}
+dialog{width:min(840px,calc(100% - 24px));padding:0;border:none;background:white;border-radius:16px;box-shadow:0 16px 84px #0000003d;color:inherit;max-height:94dvh}
+dialog::backdrop{background:rgba(0,0,0,.38)}
+body:has(dialog[open]){overflow:hidden}
+dialog>div{padding:18px clamp(18px,3vw,34px)}
+dialog .top{border-bottom:1px solid var(--line)}
+dialog .bottom{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);background:#fff}
+#alphabet{display:grid;gap:16px;padding:26px clamp(22px,4vw,48px) 32px}
+.line{height:clamp(26px,5.1vw,58px)}
+.line:first-child{height:clamp(90px,15vw,180px);border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:10px}
+h2{font-size:16px;letter-spacing:-.15px;margin:0}
+#close{border-radius:50%;padding:4px}
+#close:hover{background:#fff}
+details{padding:12px clamp(18px,3vw,34px);border-top:1px solid var(--line);color:var(--muted)}
+summary{cursor:pointer;font-weight:500}
+pre{margin-top:9px;max-height:30vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:1079px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:10px}.input{max-width:none}nav button{padding:7px 11px}}
+@media(max-width:790px){.input{flex-basis:100%}.bar{padding-block:12px}nav{flex:1}nav button{flex:1}.small{font-size:12px}header{gap:12px;min-height:59px}h1{font-size:14px;padding-left:12px}.runery-logo{height:22px}}
+@media(max-width:664px){#grid{grid-template-columns:minmax(0,1fr);gap:11px;padding-top:14px}.word{height:120px}.bar{gap:8px}.bar button{font-size:12px;padding:7px}header .small{display:none}nav{gap:1px;padding:3px}#picked{min-height:36px}#picked .ico{width:14px}#picked .label{display:none}dialog .bottom .action{font-size:13px;padding:8px 11px;flex-grow:1}.top.row{flex-wrap:wrap;gap:6px 10px}.top h2{white-space:nowrap}#dimensions{order:3;width:100%;font-size:12px}}
+@media(max-width:640px){
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  article{padding:12px 13px 15px}
+  .meta{gap:4px}
+  .input{min-width:0}
+  #filters{display:none}
+  #compactFilter{display:block;grid-column:1/-1;grid-row:2;width:100%;min-height:37px;padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-weight:510}
+  #picked{grid-column:2;grid-row:1;min-height:42px}
+}
+</style>
+</head>
+<body>
+<header><!-- runery-logo --><h1>Variation proofs</h1><span class="right small" id="count"></span></header>
+<div class="bar">
+  <div class="input">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20l-5 1ZM14 6l4 4"/></svg>
+    <input id="sample" maxlength="96" aria-label="Proof text" autocomplete="off" spellcheck="false">
+    <button id="next" title="Next sample" aria-label="Next sample"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m4 14H3l4 4"/></svg></button>
+  </div>
+  <nav class="right" id="filters" aria-label="Foundation"></nav>
+  <select id="compactFilter" aria-label="Foundation"></select>
+  <button id="picked" class="action" aria-pressed="false" aria-label="Show bookmarked designs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg><span class="label">Picked</span><span id="total">0</span></button>
+</div>
+<p role="status" id="message"></p>
+<main id="grid"></main>
+<dialog id="specimen" aria-labelledby="title">
+  <div class="top row"><h2 id="title"></h2><span id="dimensions" class="small"></span><button id="close" class="right" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div id="alphabet"></div>
+  <details><summary>Short Runery program</summary><pre id="program"></pre></details>
+  <details><summary>All drawings</summary><pre id="expanded"></pre></details>
+  <div class="bottom">
+    <button class="action" id="saveRecipe">Save recipe</button>
+    <button class="action" id="saveProgram">Save program</button>
+    <button class="action" id="saveSource">All drawings</button>
+    <button class="action" id="copy">Copy command</button>
+    <a class="action dark right" id="openStudio" hidden target="_blank" rel="noopener">Open in Studio</a>
+  </div>
+</dialog>
+<script>
+const {cards,text,alphabet,high,studio,replay,foundationNames}=/*RUNERY_STUDIES*/
+const $=s=>document.querySelector(s)
+const selected=new Set(),names=[...new Set(cards.map(d=>d.recipe.name))]
+const title=s=>foundationNames[s] ?? (s==='oldstyle'?'Old Style':'All')
+const pin='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>'
+const arrow='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
+const sample=$('#sample'),dialog=$('#specimen'),grid=$('#grid')
+let family='all',picked=false,word=text,index=0,chosen
+sample.value=word
+const examples=[text,'Hamburgefonstiv','RaQgy 047','minimum','Runery','HERITAGE','0123456789']
+function layout(d,copy){
+  let at=0,left=0,right=0,top=d.recipe.values.capHeight,bottom=0,prev='',paths=''
+  for(const key of copy){
+    const [advance,path,bounds]=d.glyphs[key]
+    at+=d.pairs[prev+key]||0
+    if(path){
+      paths+='<path transform="translate('+at+' 0)" d="'+path+'"/>'
+      left=Math.min(left,at+bounds.left)
+      right=Math.max(right,at+bounds.right)
+      top=Math.max(top,bounds.top)
+      bottom=Math.min(bottom,bounds.bottom)
+    }
+    at+=advance
+    prev=key
+  }
+  return {paths,left,width:Math.max(right,at)-left,top,bottom}
+}
+function drawing(l,w,t,b){
+  return '<svg aria-hidden="true" viewBox="0 0 '+w+' '+(t-b)+'" fill="currentColor"><g transform="translate('+((w-l.width)/2-l.left)+' '+t+') scale(1 -1)">'+l.paths+'</g></svg>'
+}
+function caption(d){return title(d.recipe.name)+' · '+String(d.seed).padStart(2,'0')}
+function measure(d){
+  const p=d.recipe.values
+  const width=p.slant==null ? Math.round(600*p.width)+' cell' : Math.round(p.width*100)+'% width'
+  return width+' · '+p.xHeight+' x-height'+(p.slant==null?'':' · '+p.slant+'°')
+}
+function open(d){
+  chosen=d
+  $('#title').textContent=caption(d)
+  $('#dimensions').textContent=measure(d)
+  const proof=[word,'ABCDEFGHIJKLM','NOPQRSTUVWXYZ','abcdefghijklm','nopqrstuvwxyz','0123456789 & ÆæŒœß']
+  const lines=proof.map(s=>layout(d,s))
+  const width=Math.max(...lines.slice(1).map(l=>l.width))
+  $('#alphabet').innerHTML=lines.map((l,i)=>'<div class="line">'+drawing(l,i?width:l.width,l.top,l.bottom)+'</div>').join('')
+  for(const [i,row] of [...$('#alphabet').children].entries())row.setAttribute('aria-label',proof[i])
+  for(const section of document.querySelectorAll('details'))section.open=false
+  $('#program').textContent=d.program
+  $('#expanded').textContent=d.source
+  const link = $('#openStudio')
+  link.hidden = !studio || !!d.recipe.parts || !Object.hasOwn(foundationNames, d.recipe.name)
+  if (!link.hidden) link.href = 'Runery.html#study=' + encodeURIComponent(JSON.stringify({design:d.recipe,sample:word}))
+  dialog.showModal()
+  dialog.scrollTop=0
+}
+function update(){
+  const all=cards.map(d=>layout(d,word))
+  const width=Math.max(...all.map(l=>l.width),1000)*1.025,top=Math.max(high,...all.map(l=>l.top)),bottom=Math.min(0,...all.map(l=>l.bottom))
+  let total=0
+  cards.forEach((d,i)=>{
+    const el=grid.children[i],saved=selected.has(i)
+    el.hidden=(family!=='all'&&d.recipe.name!==family)||(picked&&!saved)
+    if(!el.hidden)total++
+    const proof=el.querySelector('.word')
+    proof.innerHTML=drawing(all[i],width,top,bottom)
+    proof.setAttribute('aria-label',word+' · '+caption(d))
+    el.querySelector('.pin').setAttribute('aria-pressed',saved)
+  })
+  $('#picked').setAttribute('aria-pressed',picked)
+  $('#total').textContent=selected.size
+  $('#count').textContent=total+' of '+cards.length+' designs · Same scale'
+  $('#message').textContent=total?'':'No picks here yet. Bookmark a design to compare it here.'
+  $('#compactFilter').value=family
+  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.dataset.key===family)
+}
+for(const key of ['all',...names]){
+  const el=document.createElement('button')
+  el.textContent=title(key)
+  el.dataset.key=key
+  el.onclick=()=>{family=key;update()}
+  $('#filters').append(el)
+  $('#compactFilter').add(new Option(key==='all'?'All foundations':title(key), key))
+}
+$('#compactFilter').onchange=e=>{family=e.target.value;update()}
+if(names.length===1)$('#compactFilter').hidden=$('#filters').hidden=true
+cards.forEach((d,i)=>{
+  const el=document.createElement('article')
+  el.innerHTML='<div class="row"><span class="name">'+title(d.recipe.name)+'</span><span class="number">Seed '+String(d.seed).padStart(2,'0')+'</span><button class="pin right" aria-label="Bookmark '+caption(d)+'">'+pin+'</button></div><button class="word"></button><div class="row meta"><span>'+measure(d)+'</span><button class="detail right">Details '+arrow+'</button></div>'
+  for(const b of el.querySelectorAll('.word,.detail'))b.onclick=()=>open(d)
+  el.querySelector('.pin').onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);update()}
+  grid.append(el)
+})
+sample.oninput=()=>{
+  const value=sample.value.trim()?sample.value:text
+  const missing=[...new Set([...value].filter(k=>!alphabet.includes(k)))]
+  if(missing.length){$('#message').textContent='Unavailable in this sheet · '+missing.join(' ');return}
+  word=value;update()
+}
+$('#next').onclick=()=>{sample.value=examples[++index%examples.length];sample.oninput()}
+$('#picked').onclick=()=>{picked=!picked;update()}
+$('#close').onclick=()=>dialog.close()
+function download(ext,data){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}))
+  a.href=url
+  a.download=chosen.recipe.name+'-'+chosen.seed+'.'+ext
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+$('#saveRecipe').onclick=()=>download('json',JSON.stringify(chosen.recipe,null,2)+'\n')
+$('#saveProgram').onclick=()=>download('program.letters',chosen.program)
+$('#saveSource').onclick=()=>download('letters',chosen.source)
+$('#copy').onclick=async()=>{
+  const r=chosen.recipe,name=r.name+'-'+chosen.seed
+  const cmd='node runery.mjs foundation '+name+' '+(replay?r.name+' --'+replay.mode+' '+chosen.seed+replay.flags:'--preset '+name+'.json')
+  try{await navigator.clipboard.writeText(cmd);$('#copy').textContent=replay?'Copied':'Copied · save recipe too';setTimeout(()=>$('#copy').textContent='Copy command',1600)}
+  catch{prompt('Copy the Runery command',cmd)}
+}
+update()
+</script>
+</body>
+</html>

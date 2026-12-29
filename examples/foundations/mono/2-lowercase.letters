@@ -1,0 +1,29 @@
+# Lowercase. Letters that are naturally narrow get feet, flags or long exits to hold the cell.
+a: stem=_post(at=$nR,high=$(x*.62)); arch=_turn(at=$nR,y=$(x*.62),u=$(mid-4),v=$(top-ah/2),up=10,h=$ah); hook=_turn(at=$(nL+4),y=$(x*.62),u=$(mid-4),v=$(top-ah/2),w=$(thick*.94),h=$ah) above=$(x*.735-aperture*.5); upper=_turn(at=$(nL-6),y=$((x*.572-past)/2),u=$(mid-40),v=$(x*.572-ah/2),out=$(nR-mid+40),h=$ah); lower=_bowl(at=$nR,dx=-1,to=$(nR-nL+6+hw),high=$(x*.572),h=$ah,co=$((nR-nL+6+hw)*.58),a=$((nR-nL+6+hw)*.24)) below=$((x*.572-past)/2)
+b: stem=_post(high=$asc); bowl=_bowl
+c: bowl=_o(cx=$(mid+8)); mouth=_mouth(low=$(x*.3-aperture*.5),high=$(x*.7+aperture*.5))
+d: stem=_post(at=$nR,high=$asc); bowl=_bowl(at=$nR,dx=-1)
+e: bowl=_o(h=$ah); bar=_bar(l=$(round+hw),r=$(mono-round-hw),y=$(x*.505),h=$(ah*.92)); mouth=_mouth(low=$(x*.27-aperture*.5),high=$(x*.505-ah*.46))
+f: stem=_turn(at=$(mid-28),y=$(asc-155-ink*.55),u=$(mid+100+ink*.55),v=$(asc-hh),up=$(asc-155-ink*.55),out=$((mono*.17-ink*.1)*tail)); bar=_bar(l=$(edge+4),r=$(mono-edge-14),y=$(x-hh))
+g: stem=_turn(at=$nR,y=20,u=$(mid+10),v=$(desc+hh-past),up=$(x-20),out=$((mid-edge-24)*tail)); bowl=_bowl(at=$nR,dx=-1)
+h: stem=_post(high=$asc); arch=_arch
+i: stem=_post(at=$(mid+8)); flag=_bar(l=$(mid+8-(mid-edge-26)*slab),r=$(mid+8),y=$(x-hh)); foot=_bar(l=$(mid+8-(mid-edge+4)*slab),r=$(mid+8+(mid-edge-2)*slab)); dot=_dot(cx=$(mid+2),cy=$(x+ball/2+94+dotLift))
+j: stem=_turn(at=$(nR-54),y=$(ink*.35-10),u=$(mid-30-ink*.35),v=$(desc+hh-past),up=$(x+10-ink*.35),out=$((mid-edge-54)*tail)); flag=_bar(l=$(nR-54-(nR-102-edge)*slab),r=$(nR-54),y=$(x-hh)); dot=_dot(cx=$(nR-60),cy=$(x+ball/2+94+dotLift))
+k: stem=_post(high=$asc); arms=branch($(nR-nL-4),$x,$(x*.3),$(x*.52),$(nR-nL+12),weight=$dw) +$nL,0
+l: stem=_turn(at=$(mid-26),y=$(170+ink*.25),u=$(mid+110+ink*.25),v=$hh,up=$(asc-170-ink*.25),out=$(mono*.16*tail)); flag=_bar(l=$(mid-26-(mid-edge-30)*slab),r=$(mid-26),y=$(asc-hh))
+_narrowArch: params at=$(mono*.062+mw/2) to=$(mid-mono*.062); bend=_arch(at=$at,to=$to,w=$mw,h=$mh,p=.565,turn=$(x*.68+max(0,ink)*.4),start=$(x*.7+joint),a=$(to*.22),ci=$((to-mw/2)/2+mw*.04))
+m: stem=_post(at=$(mono*.062+mw/2),w=$mw); one=_narrowArch; two=_narrowArch(at=$mid)
+n: stem=_post; arch=_arch
+o: bowl=_o
+p: stem=_post(low=$desc); bowl=_bowl
+q: stem=_post(at=$nR,low=$desc); bowl=_bowl(at=$nR,dx=-1)
+_shortArch: params at=$(nL+62) to=$(mono-edge-nL-52); bend=_arch(at=$at,to=$to,turn=$(x*.6),start=$(x*.66+joint),a=$(to*.22),ci=$((to-hw)/2+thick*.04),p=.56) above=$(x*.6)
+r: stem=_post(at=$(nL+62)); arm=_shortArch; mouth=_mouth(low=$(x*.5),high=$(x*.68)); foot=_bar(l=$(nL+62-(62+hw-2)*slab),r=$(nL+62+(mid+32-nL)*slab))
+s: _s(h=$ah,w=$(thick*(1.08-.0013*thick)))
+t: stem=_turn(at=$(mid-52),y=$(160+ink*.25),u=$(mid+80+ink*.25),v=$(hh-past),up=$(x-14-ink*.25),out=$((mono*.17-ink*.1)*tail)); bar=_bar(l=$(edge-10),r=$(mono-edge-10),y=$(x-hh))
+u: stem=_post(at=$nR); arch=_arch(at=$nR,dx=-1,dy=-1,base=$x)
+v: left=post($(edge-14+dw*.55),$x,$mid,0,weight=$dw); right=post($(mono-edge+14-dw*.55),$x,$mid,0,weight=$dw)
+w: one=post($(16+mw*.52),$x,$(mono*.27),0,weight=$mw); two=post($(mono*.27),0,$mid,$(x*.8),weight=$mw); three=post($mid,$(x*.8),$(mono*.73),0,weight=$mw); four=post($(mono*.73),0,$(mono-16-mw*.52),$x,weight=$mw)
+x: fall=post($(edge+dw*.62),$x,$(mono-edge+8-dw*.62),0,weight=$dw); rise=post($(edge-8+dw*.62),0,$(mono-edge-dw*.62),$x,weight=$dw)
+y: left=post($(edge-14+dw*.55),$x,$mid,0,weight=$dw); right=post($(mono-edge+14-dw*.55),$x,$(mid+(mid-edge+14-dw*.55)*desc/x),$desc,weight=$dw)
+z: head=_bar(l=$(edge+6),r=$(mono-edge-6),y=$(x-hh)); foot=_bar(l=$(edge+2),r=$(mono-edge)); slash=post($(edge+2+dw*.68),$hh,$(mono-edge-6-dw*.68),$(x-hh),weight=$dw)

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "hair": 30,
+    "stress": 20,
+    "reach": 42,
+    "spacing": 1.06,
+    "shoulderJoin": -10,
+    "dotScale": 0.92
+  }
+}

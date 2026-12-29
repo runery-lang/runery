@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "aForm": "single",
+    "gForm": "single",
+    "reach": 40,
+    "descender": 242,
+    "dotForm": "diamond"
+  }
+}

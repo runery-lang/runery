@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%JS_HASH%%'; style-src 'sha256-%%CSS_HASH%%'; img-src data:; base-uri 'none'; form-action 'none'">
+<!-- runery-icon -->
+<title>Runery proof</title>
+<!-- Runery viewer
+%%LICENSE%%
+-->
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <!-- runery-logo -->
+    <span>Proof</span>
+  </div>
+  <div class="segmented" id="compare" role="group" aria-label="Drawing comparison" hidden>
+    <button data-phase="before">Before</button>
+    <button data-phase="after">After</button>
+    <button data-phase="overlay">Overlay</button>
+  </div>
+  <div class="actions">
+    <button id="status" class="status"></button>
+    <details id="downloads">
+      <summary><span data-icon="download"></span>Save<span data-icon="down"></span></summary>
+      <div class="menu">
+        <button id="save-word">Specimen <small>SVG</small></button>
+        <button id="save-key">Selected glyph <small>SVG</small></button>
+        <button id="save-agent">Agent handoff <small>JSON</small></button>
+        <button id="save-review">Review <small>JSON</small></button>
+        <button id="save-preset">Settings <small>JSON</small></button>
+        <button id="save-proof">Proof data <small>JSON</small></button>
+        <p id="download-hint"></p>
+      </div>
+    </details>
+  </div>
+</header>
+<noscript>Enable JavaScript to read this offline source proof. The author’s drawing program is not included.</noscript>
+<main hidden>
+  <section id="stage" aria-labelledby="family">
+    <div class="line topline">
+      <div class="family-label"><span class="eyebrow">Specimen</span><h1 id="family"></h1><button id="edit-label" hidden></button></div>
+      <div class="tools">
+        <button id="sizes" aria-label="Show text sizes" title="Show the same sample at six sizes" aria-pressed="false"><span data-icon="sizes"></span><span class="wide">Sizes</span></button>
+        <button id="guides" aria-label="Show guides" title="Show baseline and advances" aria-pressed="false"><span data-icon="guides"></span><span class="wide">Guides</span></button>
+        <button id="nodes" aria-label="Show outlines" title="Show outlines and handles" aria-pressed="false"><span data-icon="nodes"></span><span class="wide">Outlines</span></button>
+        <button id="kern" aria-label="Apply pair adjustments" title="Apply pair adjustments" aria-pressed="true"><span data-icon="kern"></span><span class="wide">Kerning</span></button>
+      </div>
+    </div>
+    <div id="hero"></div>
+    <div class="line stage-foot">
+      <div id="legend"></div>
+      <span id="totals"></span>
+    </div>
+    <div id="alignment" hidden>
+      <label><input id="align" type="checkbox" aria-describedby="shift-hint">Align glyph origins</label>
+      <span id="shift-hint"></span>
+    </div>
+    <div id="editor">
+      <label>
+        <select id="mode" aria-label="Sample format"><option value="text">Text</option><option value="keys">Keys</option></select>
+        <span data-icon="down"></span>
+      </label>
+      <input type="text" aria-label="Proof sample" aria-describedby="message" id="sample" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <button id="reset" aria-label="Restore original sample" title="Restore original sample"><span data-icon="reset"></span></button>
+    </div>
+    <div id="message" role="status" hidden></div>
+  </section>
+  <aside id="inspect" aria-label="Inspector">
+    <nav aria-label="Inspector views">
+      <button data-view="glyph">Glyph</button>
+      <button data-view="controls">Controls</button>
+      <button data-view="spacing">Spacing</button>
+      <button data-view="checks">Checks</button>
+    </nav>
+    <div id="panel" tabindex="-1"></div>
+  </aside>
+  <section id="catalog" aria-labelledby="glyph-heading">
+    <div class="line catalog-head">
+      <h2 id="glyph-heading" class="eyebrow">Glyphs <span id="count"></span></h2>
+      <label class="find"><span data-icon="search"></span><input id="find" type="search" aria-label="Find glyph" placeholder="Find glyph" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <div class="line catalog-tools">
+      <div class="filters" role="group" aria-label="Filter glyphs">
+        <button data-filter="all">All</button>
+        <button data-filter="changed"><span class="flag changed"></span>Changed</button>
+        <button data-filter="added" hidden>Added</button>
+        <button data-filter="removed" hidden>Removed</button>
+        <button data-filter="pinned">Pinned</button>
+        <button data-filter="findings"><span class="flag finding"></span>Findings</button>
+        <button data-filter="linked" hidden></button>
+      </div>
+      <span id="catalog-hint">Choose a glyph to inspect</span>
+    </div>
+    <div id="tiles"></div>
+    <div id="pages" class="line" hidden>
+      <button id="prev-page"><span data-icon="left"></span>Previous</button>
+      <span id="page-number"></span>
+      <button id="next-page">Next<span data-icon="right"></span></button>
+    </div>
+    <p class="fineprint">Source outlines and key order · 1000 units per em · No OpenType shaping</p>
+  </section>
+</main>
+<script type="application/json" id="drawing-data">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

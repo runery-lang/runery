@@ -1,0 +1,21 @@
+# Runery foundation v1 {"version":2,"name":"oldstyle","values":{"width":0.99,"capHeight":686,"xHeight":444,"ascender":738,"descender":240,"stem":86,"hair":30,"stress":15,"roundness":1,"shoulderJoin":2,"aperture":3,"serifStyle":"bracketed","reach":49,"lip":20,"bracket":41,"tension":0.7,"cup":5,"asymmetry":0.17,"flag":31,"crossbar":352,"eBar":3,"splay":0.85,"legLength":0.99,"tailLength":1.03,"aForm":"double","gForm":"double","uForm":"stem","legForm":"straight","terminalForm":"teardrop","terminalSize":1.03,"dotForm":"round","dotScale":0.96,"dotLift":3,"figureForm":"oldstyle","zeroForm":"plain","fourForm":"closed","sevenBar":"crossed","slant":1,"spacing":0.98,"wordSpace":0.96},"generator":6}
+# Old Style 04 before the beak, post and bar repairs.
+cap 686 x 444 asc 738 desc -240
+thick 86 thin 30 stress 15 swell 1.3 soft 22
+lip 20 rise 41 cup 5
+gap 76 minimum 30 space 204 marks round dot 105 bar 44
+slant 1
+sides n=35,32 o=33,33 H=35,35 O=37,37
+let wd=0.99 past=11 run=49 pullA=0.615 pullB=0.66 skew=0.17
+let aperture=3 crossbar=352
+let w=$thick h=$thin cw=$(thick*1.12) cs=$(thick*.56) ch=$(thin*1.08)
+let arc=$(thin+(thick-thin)*.2)
+let crx=$((292+thick*.62)*wd)
+let lid=$(cap+past) floor=$(0-past)
+let cbar=$(crossbar-350) lr=$(run*(1-skew)) rr=$(run*(1+skew)) cl=$(run*1.14*(1-skew)) cr=$(run*1.14*(1+skew))
+_post: params at=0 low=$lip high=$x w=$thick; stem=fill $(at-w/2),$low $(at+w/2),$low $(at+w/2),$high $(at-w/2),$high
+_foot: params at=0 y=0 u=1 w=$thick l=$lr r=$rr sl=0 lp=$lip rs=$rise cp=$(cup*min(1,(l+r)/run/1.4)) a=$(at-w/2) b=$(at+w/2) t=$(lp+rs) q=$(lp+rs*(1-pullB)) n=$(w+l+r); serif=path M $(a+sl*u*t),$(y+u*t) C $(a+sl*u*q),$(y+u*q) $(a-l+l*pullA),$(y+u*lp) $(a-l),$(y+u*lp) L $(a-l),$y C $(a-l+n*.3),$(y+u*cp*1.33) $(b+r-n*.3),$(y+u*cp*1.33) $(b+r),$y L $(b+r),$(y+u*lp) C $(b+r-r*pullA),$(y+u*lp) $(b+sl*u*q),$(y+u*q) $(b+sl*u*t),$(y+u*t) Z
+_cfoot: params at=0 y=0 u=1 w=$cw l=$cl r=$cr; serif=_foot(at=$at,y=$y,u=$u,w=$w,l=$l,r=$r,rs=$(rise*1.05))
+C: bowl=$(crx*1.72),$(cap*.815),$(ch*1.2)@136 $(crx*1.05),$(lid-arc*.55),$(arc*1.1)@W $(cw*.55),$(cap*.5+8),$(cw*1.1)@S $(crx*1.1),$(floor+arc*.62),$(arc*1.24)@E $(crx*1.84),$(cap*.17),$(ch*.85)@50 s=90 e=130; beak=_beak(r=$(crx*1.76))
+G: bowl=$(crx*1.72),$(cap*.815),$(ch*1.2)@136 $(crx*1.05),$(lid-arc*.55),$(arc*1.1)@W $(cw*.55),$(cap*.5+8),$(cw*1.1)@S $(crx*1.1),$(floor+arc*.62),$(arc*1.24)@E $(crx*1.8-cs*.2),$(cap*.17),$(ch*1.2)@52 s=90 e=0; beak=_beak(r=$(crx*1.76)); stem=_post(at=$(crx*1.84-cs*.4),low=$(cap*.114),high=$(cap*.4+cbar*.4-lip),w=$cw); head=_cfoot(at=$(crx*1.84-cs*.4),y=$(cap*.4+cbar*.4),u=-1)
+_beak: params r=600 y=$(cap*.838) b=$(cap*.71-aperture*.5) h=$ch tip=$(lip*.72); beak=path M $(r-tip),$b C $(r-tip-h*.1),$(b+(y-b)*.4) $(r-h*.95),$(b+(y-b)*.55) $(r-h*2),$(b+(y-b)*.8) L $(r-h*1.4),$(y+h*1.2) L $r,$(y-2) L $(r+5),$b Z

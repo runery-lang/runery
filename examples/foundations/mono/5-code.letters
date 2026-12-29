@@ -1,0 +1,44 @@
+# Code punctuation. Operators share one axis. Brackets share one height.
+let bTop=$(asc+46) bLow=$(0-128) bMid=$((bTop+bLow)/2) oL=$(edge+10) oR=$(mono-oL) aw=$(sw*(.86-ink*.0016))
+
+_paren: params dx=1; stroke=$(mid+dx*92),$bTop,$(sw*.96) $(mid-dx*78),$bMid,$(sw*1.12)@S $(mid+dx*92),$bLow,$(sw*.96) s=0 e=0
+_bracket: params dx=1 at=$(mid-dx*50); stem=_post(at=$at,low=$bLow,high=$bTop,w=$sw); head=_bar(l=$(min(at,at+dx*(142+sw/2))),r=$(max(at,at+dx*(142+sw/2))),y=$(bTop-sw*.46),h=$(sw*.92)); foot=_bar(l=$(min(at,at+dx*(142+sw/2))),r=$(max(at,at+dx*(142+sw/2))),y=$(bLow+sw*.46),h=$(sw*.92))
+_curly: params dx=1 at=$(mid+dx*4) r=$(58+sw*.5); head=_turn(at=$at,y=$(bTop-r),u=$(at+dx*r),v=$(bTop-sw*.46),up=$(bTop-bMid-2*r+2),out=$(max(2,142-r)),w=$sw,h=$(sw*.92)); upper=_turn(at=$at,y=$(bMid+r),u=$(at-dx*r),v=$bMid,out=$(max(2,152-r)),up=2,w=$sw,h=$(sw*.92)); lower=_turn(at=$at,y=$(bMid-r),u=$(at-dx*r),v=$bMid,out=$(max(2,152-r)),up=2,w=$sw,h=$(sw*.92)); foot=_turn(at=$at,y=$(bLow+r),u=$(at+dx*r),v=$(bLow+sw*.46),up=$(bTop-bMid-2*r+2),out=$(max(2,142-r)),w=$sw,h=$(sw*.92))
+# Two arms with upright cuts. dx=1 opens to the right.
+_angle: params dx=1 cy=$axis l=$oL r=$oR rise=172 w=$sw; let run=$(r-l) v=$(w*hypot(1,rise/run)/2) tip=$((l+r)/2-dx*run/2) far=$((l+r)/2+dx*run/2); arms=fill $far,$(cy+rise+v) $tip,$(cy+v) $tip,$(cy-v) $far,$(cy-rise-v) $far,$(cy-rise+v) $(tip+dx*run*v/rise),$cy $far,$(cy+rise-v)
+_line: params y=$axis l=$oL r=$oR w=$sw; bar=_bar(l=$l,r=$r,y=$y,h=$w)
+_comma: params cx=$mid cy=0; tail=post($(cx-ball*.42),$(cy-ball*1.02),$(cx+ball*.2),$(cy+ball*.98),weight=$(ball*.78))
+_tick: params cx=$mid; tick=fill $(cx-sw*.62),$(cap+past) $(cx-sw*.46),$(cap*.63) $(cx+sw*.46),$(cap*.63) $(cx+sw*.62),$(cap+past)
+_star: params cy=$axis r=$(mono*.3) w=$(sw*.94); up=_post(at=$mid,low=$(cy-r),high=$(cy+r),w=$w); rise=$(mid-r*.866),$(cy-r*.5) $(mid+r*.866),$(cy+r*.5) t=$w; fall=$(mid-r*.866),$(cy+r*.5) $(mid+r*.866),$(cy-r*.5) t=$w
+
+!: stem=fill $(mid-cw*.56),$cap $(mid-cw*.42),$(cap*.29) $(mid+cw*.42),$(cap*.29) $(mid+cw*.56),$cap; dot=_dot
+": left=_tick(cx=$(mid-86)); right=_tick(cx=$(mid+86))
+#: left=post($(mid-138),0,$(mid-66),$cap,weight=$(sw*.9)); right=post($(mid+66),0,$(mid+138),$cap,weight=$(sw*.9)); low=_line(y=$(cap*.31),l=$(edge-30),r=$(mono-edge+2),w=$(sw*.88)); high=_line(y=$(cap*.69),l=$(edge-2),r=$(mono-edge+30),w=$(sw*.88))
+$: _s(l=$(cedge-2),r=$(mono-cedge+2),low=8,high=$(cap-8),w=$(cw*.94)); head=_post(at=$mid,low=$(cap-8-thin*.6),high=$(cap+92),w=$(sw*.98)); foot=_post(at=$mid,low=-92,high=$(8+thin*.6),w=$(sw*.98))
+%: left=_o(cx=$(20+mono*.185),cy=$(cap*.765),a=$(mono*.185),b=$(cap*.235+past),w=$(min(sw*.86,mono*.135)),h=$(sw*.8)); right=_o(cx=$(mono-20-mono*.185),cy=$(cap*.235),a=$(mono*.185),b=$(cap*.235+past),w=$(min(sw*.86,mono*.135)),h=$(sw*.8)); slash=post($(22+sw*.68),$(cap*.2),$(mono-22-sw*.68),$(cap*.8),weight=$(sw*.86))
+': tick=_tick
+(: _paren
+): _paren(dx=-1)
+*: _star
++: bar=_line; stem=_post(at=$mid,low=$(axis-mid+oL),high=$(axis+mid-oL),w=$sw)
+,: _comma
+-: bar=_line(l=$(oL+44),r=$(oR-44))
+.: dot=_dot(d=$(ball*1.12),cy=$(ball*.56))
+/: slash=post($(44+sw*.55),-96,$(mono-44-sw*.55),$(cap+96),weight=$sw)
+:: low=_dot(d=$(ball*1.08),cy=$(ball*.54)); high=_dot(d=$(ball*1.08),cy=$(x-ball*.54-20))
+;: tail=_comma(cx=$(mid-6)); high=_dot(cx=$(mid+4),d=$(ball*1.08),cy=$(x-ball*.54-20))
+<: _angle
+=: high=_line(y=$(axis+92)); low=_line(y=$(axis-92))
+>: _angle(dx=-1)
+?: let turn=$(cap*.73-max(0,ink)*.22-max(0,mono-600)*.06) outside=$(k*.4+.34) inside=$(k*.2+.44); hook=_turn(at=$(edge+34+hw),y=$turn,u=$(mid+6),v=$(lid-hh),q=$outside,p=$inside) above=$(cap*.745-aperture*.3); crown=_turn(at=$(mono-edge-22-hw),y=$turn,u=$(mid+6),v=$(lid-hh),q=$outside,p=$inside); neck=$(mono-edge-22-hw),$(turn+cap*.011),$thick@S $(mid*1.18),$(cap*.48),$(thick*.95)@225 $(mid+8),$(cap*.29),$(thick*.94)@S s=0 e=0 segments=2; dot=_dot(cx=$(mid+6))
+@: nw=_turn(at=$(18+aw/2),y=$(cap*.41),u=$mid,v=$(lid-aw*.47),w=$aw,h=$(aw*.94)); ne=_turn(at=$(mono-18-aw/2),y=$(cap*.41),u=$mid,v=$(lid-aw*.47),w=$aw,h=$(aw*.94)); sw=_turn(at=$(18+aw/2),y=$(cap*.41),u=$mid,v=$(aw*.47-cap*.19),w=$aw,h=$(aw*.94)); se=_turn(at=$(mono-18-aw/2),y=$(cap*.41),u=$mid,v=$(aw*.47-cap*.19),w=$aw,h=$(aw*.94)) below=$(cap*.035); stem=_post(at=$(mono-18-aw/2),low=$(cap*.18),high=$(cap*.42),w=$aw); bowl=_bowl(at=$(mono-18-aw/2),dx=-1,to=$(mono*.55+aw/2),low=$(cap*.17),high=$(cap*.65),w=$aw,h=$(aw*.94))
+[: _bracket
+\: slash=post($(44+sw*.55),$(cap+96),$(mono-44-sw*.55),-96,weight=$sw)
+]: _bracket(dx=-1)
+^: peak=fill $(mid-sw*.52),$cap $(edge+36),$(cap*.6) $(edge+36+sw*1.22),$(cap*.6) $mid,$(cap-sw*.86) $(mono-edge-36-sw*1.22),$(cap*.6) $(mono-edge-36),$(cap*.6) $(mid+sw*.52),$cap
+_: bar=_line(y=-96,l=20,r=$(mono-20))
+`: grave=fill $(mid-132),$(cap+44) $(mid-132+sw*1.36),$(cap+44) $(mid+78),$(cap*.83) $(mid+78-sw*1.06),$(cap*.83)
+{: _curly
+|: stem=_post(at=$mid,low=$(bLow-46),high=$(bTop+46),w=$sw)
+}: _curly(dx=-1)
+~: wave=$(edge+2+sw*.5),$(axis-mono*.09),$sw@88 $(edge+mono*.2),$(axis+mono*.09),$(sw*.98)@E $mid,$axis,$(sw*1.02)@-42 $(mono-edge-mono*.2),$(axis-mono*.09),$(sw*.98)@E $(mono-edge-2-sw*.5),$(axis+mono*.09),$sw@88 s=0 e=0

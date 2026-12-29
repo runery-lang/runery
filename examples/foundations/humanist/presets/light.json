@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "weight": 56,
+    "contrast": 0.19,
+    "xHeight": 482,
+    "spacing": 1.05
+  }
+}

@@ -1,0 +1,28 @@
+# Shared pieces, in cell coordinates.
+
+# A straight post, a level bar given by its center line, and a tittle.
+_post: params at=$nL low=0 high=$x w=$thick; stem=fill $(at-w/2),$low $(at+w/2),$low $(at+w/2),$high $(at-w/2),$high
+_bar: params l=$nL r=$nR y=$hh h=$thin; bar=fill $l,$(y-h/2) $r,$(y-h/2) $r,$(y+h/2) $l,$(y+h/2)
+_dot: params cx=$mid cy=$(ball/2) d=$ball; dot=dot($d,form=$marks) pin center at $cx,$cy
+
+# One quarter turn with two straight leads. It is upright at at,y and level at u,v.
+# up lengthens the upright end, out lengthens the level end.
+_turn: params at=300 y=200 u=400 v=0 up=0 out=0 w=$thick h=$thin q=$k p=$(k*.4+.332); let sx=$(sign(u-at)) sy=$(sign(v-y)) xo=$(at-sx*w/2) xi=$(at+sx*w/2) vo=$(v+sy*h/2) vi=$(v-sy*h/2); stroke=path M $xo,$(y-sy*up) L $xo,$y C $xo,$(y+(vo-y)*q) $(u-(u-xo)*q),$vo $u,$vo L $(u+sx*out),$vo L $(u+sx*out),$vi L $u,$vi C $(u-(u-xi)*p),$vi $xi,$(y+(vi-y)*p) $xi,$y L $xi,$(y-sy*up) Z
+
+# Shoulder and return post. at is the center of the first post. dx and dy turn it around for u.
+# f estimates how far the arch has risen by the edge of the post, so the join keeps its ink.
+_arch: params at=$nL dx=1 base=0 dy=1 to=$(nR+hw-nL) crest=$top w=$thick h=$thin; let s=$(w/2) co=$(to*.55); params turn=$(crest-(to-co)*1.2); let f=$(min(.33+1.3*s/co,.8)); params start=$(max(crest*.58-ink*.8+joint,(turn+(crest-turn)*.45-crest*f)/(1-f))); let b=$((to-co)*k); params a=$(co*.5); let lift=$((crest-turn)*(1-k)*(a/b)*(a/b)) i=$(to-w); params ci=$((s+i)/2+w*.06); let deep=$(crest-h); params p=$k; stroke=path M $at,$(base+dy*start) C $(at+dx*s*1.1),$(base+dy*(crest-lift)) $(at+dx*(co-a)),$(base+dy*crest) $(at+dx*co),$(base+dy*crest) C $(at+dx*(co+b)),$(base+dy*crest) $(at+dx*to),$(base+dy*(turn+(crest-turn)*k)) $(at+dx*to),$(base+dy*turn) L $(at+dx*to),$base L $(at+dx*i),$base L $(at+dx*i),$(base+dy*turn) C $(at+dx*i),$(base+dy*(turn+(deep-turn)*p)) $(at+dx*(ci+(i-ci)*p)),$(base+dy*deep) $(at+dx*ci),$(base+dy*deep) C $(at+dx*(ci-(ci-s)*p)),$(base+dy*deep) $(at+dx*s),$(base+dy*(turn+(deep-turn)*p)) $(at+dx*s),$(base+dy*turn) L $at,$(base+dy*turn) Z
+
+# Bowl on a post, with the same shoulder at both ends and a closed counter.
+_bowl: params at=$nL dx=1 to=$(nR+hw-nL+8) low=$floor high=$top w=$thick h=$thin; let s=$(w/2) m=$((low+high)/2) t=$((high-low)/2); params co=$(to*.54); let b=$((to-co)*k); params a=$(co*.5); let lift=$(t*(1-k)*(a/b)*(a/b)) i=$(to-w) c=$(s+1.5) ci=$((c+i)/2+w*.04) n=$(t-h) start=$(t*.18-ink*.6+joint); stroke=path M $at,$(m+start) C $(at+dx*s*1.1),$(m+t-lift) $(at+dx*(co-a)),$(m+t) $(at+dx*co),$(m+t) C $(at+dx*(co+b)),$(m+t) $(at+dx*to),$(m+t*k) $(at+dx*to),$m C $(at+dx*to),$(m-t*k) $(at+dx*(co+b)),$(m-t) $(at+dx*co),$(m-t) C $(at+dx*(co-a)),$(m-t) $(at+dx*s*1.1),$(m-t+lift) $at,$(m-start) Z M $(at+dx*i),$m C $(at+dx*i),$(m+n*k) $(at+dx*(ci+(i-ci)*k)),$(m+n) $(at+dx*ci),$(m+n) C $(at+dx*(ci-(ci-c)*k)),$(m+n) $(at+dx*c),$(m+n*k) $(at+dx*c),$m C $(at+dx*c),$(m-n*k) $(at+dx*(ci-(ci-c)*k)),$(m-n) $(at+dx*ci),$(m-n) C $(at+dx*(ci+(i-ci)*k)),$(m-n) $(at+dx*i),$(m-n*k) $(at+dx*i),$m Z
+
+# Closed rounds, and a level opening on the right whose two edges become terminals.
+_o: params cx=$mid cy=$(x/2) a=$rx b=$ry w=$thick h=$thin; bowl=ring($cx,$cy,$a,$b,weight=$w,thin=$h,k=$k,inner=$k)
+_O: params cx=$mid cy=$(cap/2) a=$crx b=$cry w=$cw h=$thin; bowl=ring($cx,$cy,$a,$b,weight=$w,thin=$h,k=$k,inner=$k)
+_mouth: params l=$mid r=$mono low=170 high=350; mouth=cut fill $l,$low $r,$low $r,$high $l,$high
+
+# Capital bowl. at is the center of its post, right is the outside of the ink.
+_lobe: params at=$cL right=530 low=0 high=$cap flat=.42 w=$cw h=$thin; lobe=lobe($((right-at-w/2)*flat),$(right-at-w/2),$low,$high,weight=$w,thin=$h,k=$k,inner=$k) +$at,0
+
+# Spine of s, S and the section sign. A pen stroke, since its weight turns with the hand.
+_s: params l=$(edge+4) r=$(mono-edge-4) low=$floor high=$top w=$thick h=$thin; let m=$((low+high)/2) c=$((l+r)/2) y=$(high-(high-m)*.52) z=$(low+(m-low)*.52) spread=$(max(0,(r-l)/(high-low)-.84)); spine=$(r-w*.5),$(high-(high-low)*(.25+spread*.09)),$(w*.94)@$(99+72*spread) $c,$(high-h/2),$h@W $(l+w/2),$y,$w@$(270-18*spread) $c,$m,$(w*1.02)@$((9*spread-12)*(high-low)/(r-l)) $(r-w/2),$z,$w@$(270-18*spread) $c,$(low+h/2),$h@W $(l+w*.5),$(low+(high-low)*(.25+spread*.09)),$(w*.94)@$(99+72*spread) s=0 e=0 segments=3

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "weight": 98,
+    "contrast": 0.14,
+    "stress": 0.08,
+    "xHeight": 524,
+    "capHeight": 690,
+    "ascender": 738,
+    "descender": 196,
+    "classic": 0.2,
+    "aperture": 20,
+    "penCut": 0.06,
+    "terminalCut": 0.1,
+    "flare": 0,
+    "lForm": "hooked",
+    "zeroForm": "slashed",
+    "dotScale": 1.08,
+    "spacing": 1.1
+  }
+}

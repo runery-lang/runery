@@ -1,0 +1,202 @@
+{
+  "name": "runery-lang",
+  "version": "1.0.0",
+  "description": "Draw parametric typefaces in JavaScript. Reuse B\u00e9zier components, test design decisions, and compile verified OpenType fonts.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./compose/draw.d.mts",
+      "default": "./compose/draw.mjs"
+    },
+    "./compose": {
+      "types": "./compose/index.d.mts",
+      "default": "./compose/index.mjs"
+    },
+    "./draw": {
+      "types": "./compose/draw.d.mts",
+      "default": "./compose/draw.mjs"
+    },
+    "./foundation": {
+      "types": "./compose/foundation.d.mts",
+      "default": "./compose/foundation.mjs"
+    },
+    "./foundation-session": {
+      "types": "./compose/foundation-session.d.mts",
+      "default": "./compose/foundation-session.mjs"
+    },
+    "./letters": {
+      "types": "./compose/letters.d.mts",
+      "default": "./compose/letters.mjs"
+    },
+    "./latin": {
+      "types": "./compose/alphabet.d.mts",
+      "default": "./compose/alphabet.mjs"
+    },
+    "./export": {
+      "types": "./scripts/export.d.mts",
+      "default": "./scripts/opentype.mjs"
+    },
+    "./variable": {
+      "types": "./scripts/variable.d.mts",
+      "default": "./scripts/variable.mjs"
+    },
+    "./ufo": {
+      "types": "./scripts/ufo.d.mts",
+      "default": "./scripts/ufo.mjs"
+    },
+    "./web": {
+      "types": "./scripts/web.d.mts",
+      "default": "./scripts/web.mjs"
+    },
+    "./agent": {
+      "types": "./scripts/agent.d.mts",
+      "default": "./scripts/agent.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsc && node scripts/check-dist.mjs && node scripts/studio-script.mjs && npm run pages && npm run reference",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "bench:language": "node scripts/language-bench.mjs",
+    "bench:export": "node scripts/bench-export.mjs",
+    "proof": "node scripts/proof.mjs",
+    "check": "tsc --noEmit && tsc -p tsconfig.usage.json",
+    "compose": "node compose/cli.mjs",
+    "examples:compose": "node compose/example.mjs",
+    "pages": "node apps/home/build-fonts.mjs && node scripts/bundle.mjs",
+    "ui": "node scripts/ui-test.mjs",
+    "verify": "npm test && node scripts/verify.mjs && npm run proof",
+    "stress": "node scripts/stress.mjs 256 310 && node --test tests/mono-foundation.test.mjs && node scripts/script-stress.mjs 64",
+    "format": "prettier --write --no-semi --single-quote --print-width 112 \"src/*.ts\" \"tests/*.mjs\" \"apps/studio/*.{js,css}\" \"scripts/*.mjs\" \"examples/*.{js,mjs}\" runery.mjs",
+    "runery": "node runery.mjs",
+    "test:package": "node scripts/consumer.mjs",
+    "reference": "node scripts/reference.mjs",
+    "test:web": "node scripts/web-test.mjs",
+    "test:reference": "node scripts/reference-test.mjs",
+    "test:sheet": "node scripts/sheet-test.mjs",
+    "test:specimen": "node scripts/specimen-test.mjs",
+    "test:browsers": "node scripts/browsers.mjs",
+    "test:webkit": "node scripts/browsers.mjs --webkit",
+    "release:local": "npm run build && node scripts/release.mjs",
+    "test:release": "node scripts/release-test.mjs",
+    "test:firefox": "node scripts/browsers.mjs --firefox",
+    "prepack": "npm run build",
+    "prepare": "tsc"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/runery-lang/runery.git"
+  },
+  "keywords": [
+    "typography",
+    "type-design",
+    "opentype",
+    "font",
+    "bezier",
+    "variable-font",
+    "parametric"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "bin": {
+    "runery": "runery.mjs",
+    "runery-lang": "runery.mjs",
+    "runery-compose": "compose/cli.mjs"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "dist/reference.json",
+    "scripts/bundle.mjs",
+    "scripts/import-font.py",
+    "dist/studio-script.gz",
+    "dist/Docs.html",
+    "compose/*.mjs",
+    "compose/*.d.mts",
+    "!compose/example.mjs",
+    "compose/AUTHOR.md",
+    "compose/README.md",
+    "docs/*.md",
+    "CONTRIBUTING.md",
+    "examples/*.js",
+    "examples/foundations/*.json",
+    "examples/foundations/*.mjs",
+    "examples/foundations/*.letters",
+    "examples/foundations/{mono,humanist,oldstyle}/*.{letters,mjs}",
+    "examples/foundations/{mono,humanist,oldstyle}/README.md",
+    "examples/foundations/{mono,humanist,oldstyle}/presets/*.json",
+    "examples/first.mjs",
+    "examples/portico.mjs",
+    "runery.mjs",
+    "PATHKIT-LICENSE.txt",
+    "requirements.txt",
+    "scripts/runtime.mjs",
+    "scripts/studio.mjs",
+    "scripts/browser-bundle.mjs",
+    "apps/studio/{index.html,style.css,main.js,draw.js,editor.js,editor-worker.js,backend.js,axis.js,foundations.js}",
+    "apps/studio/local.js",
+    "scripts/readback.mjs",
+    "scripts/generate.mjs",
+    "scripts/font.py",
+    "scripts/outlines.py",
+    "scripts/export.{mjs,d.mts}",
+    "scripts/opentype.{mjs,py}",
+    "scripts/opentype_{metadata,shape}.py",
+    "scripts/variable.{mjs,d.mts,py}",
+    "scripts/variable-plan.mjs",
+    "scripts/ufo.{mjs,d.mts,py}",
+    "scripts/commands.mjs",
+    "scripts/look.mjs",
+    "scripts/authoring.mjs",
+    "scripts/letters.mjs",
+    "scripts/make.mjs",
+    "scripts/reuse.mjs",
+    "scripts/alphabet-roadmap.mjs",
+    "scripts/scratch-draw.mjs",
+    "scripts/craft.mjs",
+    "scripts/craft-proof.mjs",
+    "scripts/craft-proof.html",
+    "scripts/count-source.mjs",
+    "scripts/foundation.mjs",
+    "scripts/foundation-gallery.mjs",
+    "scripts/foundation-gallery.html",
+    "collection/aubade/*.mjs",
+    "collection/repertoire.mjs",
+    "scripts/view.mjs",
+    "scripts/help.mjs",
+    "scripts/diagnostics.mjs",
+    "OFL.txt",
+    "LICENSING.md",
+    "scripts/compiler.mjs",
+    "scripts/web.{mjs,d.mts,py}",
+    "examples/variable.mjs",
+    "examples/opentype.mjs",
+    "examples/print-room/*.mjs",
+    "scripts/specimen-page.mjs",
+    "scripts/sheet.mjs",
+    "scripts/agent.{mjs,d.mts}",
+    "apps/proof-page/*.{css,js}",
+    "apps/proof-page/{index,sheet}.html",
+    "llms.txt",
+    "CHANGELOG.md",
+    "scripts/brand.mjs",
+    "brand/*.svg",
+    "docs/assets/Leaf.png",
+    "examples/neon*.mjs"
+  ],
+  "dependencies": {
+    "esbuild": "0.27.7",
+    "gpt-tokenizer": "3.4.0",
+    "pathkit-wasm": "1.0.0"
+  },
+  "license": "MIT",
+  "author": "secondfret",
+  "homepage": "https://runery-lang.github.io/"
+}

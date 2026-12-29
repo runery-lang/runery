@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "aForm": "single",
+    "yForm": "swept",
+    "uForm": "round",
+    "lForm": "hooked",
+    "weight": 84,
+    "contrast": 0.1,
+    "stress": 0.04,
+    "roundness": 1,
+    "xHeight": 494,
+    "classic": 0.65,
+    "penCut": 0.06,
+    "terminalCut": 0.16,
+    "flare": 0,
+    "fourForm": "open",
+    "sevenBar": "crossed",
+    "dotScale": 1.12,
+    "spacing": 1.06
+  }
+}

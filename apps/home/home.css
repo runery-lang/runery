@@ -1,0 +1,355 @@
+.wrap :is(h1, h2, h3) {
+  font-family: Tilney, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 820;
+  font-stretch: 96%;
+  letter-spacing: .009em;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: white; color: #101010; font-family: "Helvetica Neue", Arial, sans-serif }
+.wrap { width: min(88%, 1440px); margin-inline: auto }
+.mast { border-bottom: 1px solid #ddd }
+.mast .wrap, nav, figcaption { display: flex; align-items: center }
+.mast .wrap { justify-content: space-between; padding-block: 24px }
+.mast img { width: 158px }
+nav { gap: clamp(20px, 3vw, 56px); font-size: 16px; font-weight: 500 }
+nav a { text-decoration: none; color: inherit }
+nav a:hover, button:hover { color: #d00 }
+.mast button, .intro-actions button, .intro-actions a { width: auto; height: 46px; border: 0; border-radius: 7px; padding: 0 19px; background: #101010; color: white; font: inherit }
+.mast button:hover, .intro-actions button:hover { background: #c00; color: white }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 2vw, 32px); font-weight: 500 }
+.intro-actions a { display: inline-flex; align-items: center; gap: 8px; background: white; border: 1px solid #bbb; color: inherit; text-decoration: none }
+.intro-actions a:hover { color: #d00; border-color: currentColor }
+.agent-prompt span { grid-area: 1 / 1; display: flex; align-items: center; gap: 10px; white-space: nowrap }
+.agent-prompt span:last-child { flex-direction: column; gap: 1px; visibility: hidden }
+.agent-prompt.copied span:first-child { visibility: hidden }
+.agent-prompt.copied span:last-child { visibility: visible }
+.agent-prompt small { font-size: 12px; font-weight: 400 }
+.mast dialog { width: min(90%, 440px); padding: 24px; border: 1px solid #ccc; border-radius: 12px }
+.mast dialog::backdrop { background: #0005 }
+.mast textarea { display: block; width: 100%; height: 12em; margin-block: 16px; padding: 10px; font: inherit; line-height: 1.4 }
+.mast form { display: flex; justify-content: end }
+button svg, .tools svg { fill: none; stroke: currentColor; stroke-width: 1.8 }
+.agent-prompt svg { width: 18px }
+
+.lead { display: grid; grid-template-columns: 60% 40%; align-items: center; padding-block: clamp(52px, 5vw, 88px) }
+h1 { margin: 0; font-size: min(7.45vw, 122px); line-height: 1.035; margin-left: -.04em }
+#headline { letter-spacing: -.009em }
+em { font-style: normal }
+.lead p { max-width: 27em; margin: 1.55em 0 0; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.44; letter-spacing: -.023em; text-wrap: pretty }
+figure { margin: 0 }
+#letter { display: block; width: 100% }
+figcaption { justify-content: center; margin-top: 14px; gap: 16px; font: 14px Menlo, monospace }
+output { text-align: center; min-width: 9ch }
+button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #ccc; border-radius: 50%; background: white; color: inherit; cursor: pointer }
+button svg { width: 20px }
+.tools { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 4%; border-top: 1px solid #ccc; margin: 0; padding: 40px 0 64px; font-size: clamp(16px, 1.22vw, 20px); line-height: 1.45; letter-spacing: -.012em; color: #484848 }
+.tools svg { display: block; width: 32px; color: red }
+h2 { font-size: 1.22em; letter-spacing: 0; color: #101010; margin: 20px 0 6px }
+@media (max-width: 980px) {
+  .tools { grid-template-columns: repeat(2, 1fr); gap: 36px }
+  .lead p { width: 92% }
+}
+@media (max-width: 720px) {
+  .mast .wrap { padding-block: 18px }
+  .mast img { width: 120px }
+  nav, .intro-actions { font-size: 14px; gap: 16px }
+  .mast button, .intro-actions button, .intro-actions a { padding-inline: 11px; height: 42px }
+  .lead { grid-template-columns: 100%; gap: 34px; padding-block: 44px 32px }
+  h1 { font-size: 12vw }
+  .lead p { width: 100%; margin-top: 22px }
+  figure { width: min(100%, 360px); margin: auto }
+}
+@media (max-width: 540px) {
+  .mast img { width: min(120px, 30vw) }
+  .intro-actions { gap: 8px }
+  .intro-actions button, .intro-actions a { padding-inline: 9px }
+  .tools { grid-template-columns: 1fr; gap: 28px; padding-top: 32px }
+  .tools li { padding-left: 46px; position: relative }
+  .tools svg { position: absolute; left: 0; width: 27px }
+  h2 { margin-top: 0 }
+}
+
+/* Buttercup specimen */
+.buttercup {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 47vw;
+  background: #ffedc9;
+  color: #003d30;
+}
+.buttercup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.53' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.85' d='M0 0h170v170H0z'/%3E%3C/svg%3E") repeat 0 0/170px;
+  opacity: .22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.buttercup .spark { position: absolute; top: 8%; left: 7%; width: 4% }
+.buttercup img { position: absolute; width: 42%; right: 1.6%; top: 5% }
+.buttercup h2 {
+  position: absolute;
+  top: 19%;
+  left: 3%;
+  margin: 0;
+  color: #d62d0e;
+  font: 10.45vw/.95 Buttercup, Georgia, serif;
+  letter-spacing: normal;
+  transform: rotate(-6deg);
+}
+.buttercup h2 svg { display: block; width: 89%; margin: -.06em 0 0 .18em }
+.buttercup .pitch {
+  position: absolute;
+  left: 5%;
+  width: 50%;
+  top: 55%;
+  text-align: center;
+  transform: rotate(-5deg);
+  font: 8.1vw/.96 Buttercup, Georgia, serif;
+}
+.buttercup small {
+  display: block;
+  font: 800 max(11px, 1.15vw) Arial, sans-serif;
+  letter-spacing: .25em;
+  margin-top: 1.5vw;
+  text-transform: uppercase;
+}
+@media (max-width: 650px) {
+  .buttercup { height: 125vw }
+  .buttercup .spark { width: 7%; top: 48%; left: 9% }
+  .buttercup h2 { font-size: 17vw; top: 6%; left: 6% }
+  .buttercup img { width: 62%; right: 19%; top: 26% }
+  .buttercup .pitch { font-size: 13vw; top: 78%; width: 100%; left: 0 }
+  .buttercup small { margin-top: 4vw; font-size: max(10px, 2.6vw) }
+}
+
+/* Syntax comparison */
+.syntax, .lint, .curves, .kerning, .parametric, .foundations, .tips { padding-block: clamp(56px, 7vw, 120px) }
+.syntax h2, .lint h2, .curves h2, .kerning h2, .parametric h2, .foundations h2, .tips h2 { margin: 0; font-size: clamp(38px, 4.65vw, 76px); text-wrap: balance; line-height: 1; letter-spacing: .003em }
+.syntax p, .lint p, .curves > p, .kerning > p, .parametric > p, .foundations > p { max-width: 36em; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; line-height: 1.45; margin: 1.1em 0 2.4em }
+.comparison { display: grid; grid-template-columns: 24% 39% 37%; border-block: 1px solid #ccc }
+.demo, .source { padding: clamp(20px, 2vw, 36px) }
+.demo { align-self: center }
+.demo svg { display: block; width: min(100%, 330px); margin: 0 auto; fill: #101010 }
+.controls { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 320px; margin: 32px auto 0 }
+.controls label { width: 100%; gap: 12px; white-space: nowrap }
+.demo label { letter-spacing: -.025em }
+.demo label, .source h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 600 }
+.demo output, .source span { font: 13px Menlo, monospace; color: #666 }
+.demo input { width: 100%; margin: 0; accent-color: red; cursor: ew-resize }
+.source { border-left: 1px solid #ddd }
+.source h3 { margin: 0 0 24px; font-size: 23px; letter-spacing: 0 }
+.source pre { font: clamp(13px, .98vw, 16px)/1.48 Menlo, monospace; margin: 0; white-space: pre-wrap }
+.source b, .demo output { color: #d00; font-weight: bold }
+@media(max-width: 1230px) {
+  .comparison { grid-template-columns: 1fr 1fr }
+  .demo { grid-column: 1/-1; display: flex; justify-content: center; gap: 6%; align-items: center; border-bottom: 1px solid #ddd }
+  #word { width: 38% }
+  .controls { width: 42%; margin: 0 }
+  .demo + .source { border: 0 }
+}
+@media(max-width: 720px) {
+  #word { width: min(80%, 260px) }
+  .demo { flex-direction: column }
+  .controls { width: 100%; gap: 14px; margin-top: 20px }
+  .controls label { width: 100% }
+  .comparison { display: block }
+  .source, .demo { padding: 26px 0 }
+  .source { border: 0; border-top: 1px solid #ddd }
+  .source pre { font-size: clamp(12px, 3.45vw, 16px) }
+}
+
+.source { min-width: 0 }
+.source pre { overflow-wrap: anywhere }
+.copy { width: auto; height: auto; border-radius: 6px; padding: 7px 12px; font-size: 14px }
+
+/* Annesley specimen */
+.annesley {
+  position: relative;
+  aspect-ratio: 1983 / 793;
+  background: #09142b;
+  color: #f4cc81;
+  font-family: Annesley, Georgia, serif;
+  text-align: center;
+}
+.annesley img { display: block; width: 100% }
+.book-title { position: absolute; inset: 46% 0 auto; transform: translateY(-50%) }
+.book-title small { display: block; text-transform: uppercase; font-size: 1.19vw; letter-spacing: .26em; line-height: 1.2 }
+.book-title h2 { font: inherit; color: #fff0cb; font-size: 15vw; letter-spacing: -.012em; line-height: 1; margin: .03em 0 .15em }
+.book-title p { font-size: 3.5vw; line-height: 1.1; margin: 0 }
+@media (max-width: 650px) {
+  .annesley { aspect-ratio: 1122 / 1402 }
+  .book-title { top: 36% }
+  .book-title small { font-size: 2.8vw }
+  .book-title h2 { font-size: 22vw; margin: .22em 0 .28em }
+  .book-title p { font-size: 6.4vw }
+}
+
+/* Lint examples */
+.check-strip { display: flex; align-items: center; gap: 3vw; padding-block: 24px; border-block: 1px solid #ddd }
+.check-strip h3 { display: flex; align-items: center; gap: .5em; white-space: nowrap; margin: 0; font-size: clamp(20px, 1.7vw, 28px); letter-spacing: 0 }
+.check-strip em { font-size: 1.85em; line-height: 1; letter-spacing: -.065em }
+.check-strip ul { display: flex; gap: 1.6em; margin: 0; padding: 0; list-style: none; white-space: nowrap; overflow: hidden; mask-image: linear-gradient(to right, black 60%, transparent); color: #444; font-size: clamp(16px, 1.35vw, 22px); letter-spacing: -.02em }
+.check-strip li { display: flex; align-items: center; gap: .55em }
+.check-strip li::before { content: ""; width: .55em; height: .29em; border: solid red; border-width: 0 0 2px 2px; transform: translateY(-.1em) rotate(-45deg) }
+.lint-examples { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; row-gap: 32px; margin-top: 36px }
+.lint article { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4% }
+.lint svg { display: block; width: 100%; fill: #101010; border: 1px solid #ddd }
+.lint circle { fill: none; stroke: red; stroke-width: 2px; vector-effect: non-scaling-stroke }
+.lint figcaption { margin-top: 12px; font: 500 clamp(15px, 1.22vw, 20px) "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em }
+@media(max-width: 800px) {
+  .lint-examples { grid-template-columns: 1fr }
+  .check-strip { flex-direction: column; align-items: stretch; gap: 18px }
+}
+
+/* Curvature comparison */
+.curves, .kerning, .parametric, .foundations, .tips { border-top: 1px solid #ccc }
+.curve-pair, .equation { display: grid; grid-template-columns: 1fr 1fr; gap: 5% }
+.curve-pair figure { border-block: 1px solid #ccc }
+.curve-pair figcaption { display: flex; align-items: baseline; justify-content: space-between; margin: 0; font: 600 clamp(18px, 1.55vw, 25px) "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em }
+.curve-pair figcaption { padding-top: 22px }
+.equation { padding-top: clamp(28px, 3vw, 48px); align-items: center }
+.equation p { margin: 0; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; max-width: 49ch }
+.equation small { display: block; margin-top: 1em; font-size: 14px; line-height: 1.45; color: #555 }
+.equation a { color: inherit; text-decoration: underline; text-underline-offset: .16em }
+.equation math { font-size: clamp(23px, 2.35vw, 36px) }
+.equation math > mrow { color: red }
+@media (max-width: 760px) {
+  .equation { grid-template-columns: 100%; gap: 24px }
+  .curve-pair figure { width: 100%; margin: 0 }
+  .curve-pair figcaption { padding-top: 14px; gap: 6px; flex-direction: column }
+}
+.ampersand { border-top: 0 }
+.ampersand img { display: block; width: min(100%, 540px); margin: auto }
+.ampersand figcaption span { font: clamp(12px, 1vw, 16px) Menlo, monospace; color: #555; letter-spacing: 0 }
+
+.kern-stage { position: relative; padding-top: 36px }
+.kern-stage svg { display: block; width: 100%; overflow: visible }
+.kern-stage line { stroke: red; stroke-width: 1px; vector-effect: non-scaling-stroke }
+.kern-stage span { position: absolute; top: 0; transform: translateX(-50%); font: clamp(13px, 1.3vw, 21px) Menlo, monospace; color: red }
+.woodhouse { aspect-ratio: 5 / 2 }
+.woodhouse h2 { margin: 0 }
+.woodhouse img { display: block; width: 100% }
+@media (max-width: 650px) {
+  .woodhouse { aspect-ratio: 4 / 5 }
+}
+
+.kerning figcaption { justify-content: space-between; margin-top: 22px; font-size: clamp(12px, 1vw, 16px); color: #555 }
+.kerning button, .motion-tools button { display: flex; gap: 8px; width: auto; border-radius: 24px; padding-inline: 16px; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #101010 }
+.kerning button:hover, .motion-tools button:hover { color: red; border-color: currentColor }
+.kerning button svg, .motion-tools button svg { width: 17px }
+
+/* Dreadful Pirate broadside */
+.pirate {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2021 / 778;
+  background: #ffe2a8;
+  color: #281815;
+  overflow: hidden;
+}
+.pirate img { display: block; width: 100% }
+.pirate-print {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  text-align: center;
+}
+.pirate-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  width: 27%;
+  display: grid;
+  place-items: center;
+}
+.pirate-ribbon > * { grid-area: 1/1 }
+.pirate-ribbon svg { width: 100% }
+.pirate-ribbon small {
+  z-index: 1;
+  font: 700 1.18vw/1 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .165em;
+  color: #fff9e5;
+}
+.pirate h2 {
+  position: absolute;
+  top: 28%;
+  left: 49.7%;
+  transform: translateX(-50%) rotate(-6deg);
+  filter: url(#worn-ink);
+  font: 400 10.9vw/.91 "Dreadful Pirate", Georgia, serif;
+  margin: 0;
+}
+.pirate h2 span { display: block; font-size: 1.18em; margin-top: -.025em }
+.pirate-swash { position: absolute; width: 21%; left: 42%; top: 82%; transform: rotate(-5deg); filter: url(#worn-ink) }
+@media (max-width: 680px) {
+  .pirate { aspect-ratio: 4 / 5 }
+  .pirate-ribbon { top: 4%; width: 61% }
+  .pirate-ribbon small { font-size: 2.6vw }
+  .pirate h2 { top: 14.6%; font-size: 21.5vw }
+  .pirate-swash { top: 46.5%; width: 38%; left: 36% }
+}
+
+/* Live Younge specimen */
+.motion-proof svg { display: block; width: 100% }
+.motion-guides, .motion-height { fill: none; stroke: #ddd; vector-effect: non-scaling-stroke }
+.motion-height { stroke: #ff9898; stroke-dasharray: 5 5 }
+.motion-tools { display: flex; align-items: center; gap: 5%; margin-top: clamp(22px, 2.8vw, 46px) }
+.motion-sliders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5%; flex: 1; min-width: 0 }
+.motion-sliders label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; row-gap: 3px; font-size: clamp(17px, 1.45vw, 23px); letter-spacing: -.025em; font-weight: 600 }
+.motion-sliders output { color: #d00; font: 500 clamp(14px, 1.14vw, 18px) Menlo, monospace; min-width: 0; letter-spacing: -.04em }
+.motion-sliders input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 34px;
+  cursor: ew-resize;
+  background: linear-gradient(to right, red var(--fill), #ddd var(--fill)) center / 100% 3px no-repeat;
+}
+.motion-sliders input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; background: red; border-radius: 50% }
+.motion-sliders input::-moz-range-thumb { width: 18px; height: 18px; background: red; border: 0; border-radius: 50% }
+.motion-sliders input:focus-visible { outline: 2px solid #101010; outline-offset: 3px }
+@media (max-width: 860px) {
+  .motion-tools { flex-direction: column; gap: 20px }
+  .motion-sliders { width: 100%; grid-template-columns: 1fr 1fr; gap: 16px 9% }
+  .motion-sliders input { height: 40px }
+  .motion-tools button { align-self: flex-end }
+  .parametric > p, .foundations > p { margin-bottom: 1.65em }
+}
+
+.foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 30px);
+}
+.foundation-grid img { display: block; width: 100%; aspect-ratio: 600 / 340; border-radius: 10px }
+@media (max-width: 720px) {
+  .foundation-grid { grid-template-columns: 1fr }
+}
+
+.tips ul { padding: 0; list-style: none }
+.tips > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 4%;
+  margin: clamp(32px, 4vw, 64px) 0 0;
+}
+.tips h3 { margin: 0; font-size: clamp(23px, 1.9vw, 31px); line-height: 1.15 }
+.tips p { margin: .7em 0 0; max-width: 38em; font-size: clamp(17px, 1.25vw, 20px); letter-spacing: -.015em; line-height: 1.5 }
+@media (max-width: 900px) {
+  .tips > ul { grid-template-columns: 1fr }
+}
+.font-shops { border-top: 1px solid #ddd; margin-top: clamp(32px, 4vw, 64px); padding-top: 32px }
+.font-shops h3 { text-wrap: balance }
+.font-shops ul { display: flex; flex-wrap: wrap; gap: 16px 3vw; margin: 22px 0 0; font-size: clamp(17px, 1.25vw, 20px) }
+footer { padding-block: 32px; border-top: 1px solid #ddd; text-align: center; font-size: 15px }
+.font-shops a, footer a { color: inherit; text-underline-offset: .22em }
+.font-shops a:hover, footer a:hover { color: #d00 }
+@media (max-width: 720px) {
+  .font-shops ul { flex-direction: column }
+}

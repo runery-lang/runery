@@ -1,0 +1,27 @@
+# Capitals.
+A: left=post($(26+max(0,0-ink)*.35+cw*.53),0,$mid,$cap,weight=$cw); right=post($(mono-26-max(0,0-ink)*.35-cw*.53),0,$mid,$cap,weight=$cw); bar=_bar(l=$(26+max(0,0-ink)*.35+cw*.53+(mid-26-max(0,0-ink)*.35-cw*.53)*.27),r=$(mono-26-max(0,0-ink)*.35-cw*.53-(mid-26-max(0,0-ink)*.35-cw*.53)*.27),y=$(cap*.27+crossbar*.5),h=$(thin*.95))
+B: stem=_post(at=$(cL+6),high=$cap,w=$cw); upper=_lobe(at=$(cL+6),right=$(mono-cedge-14),low=$(waist-hh)); lower=_lobe(at=$(cL+6),right=$(mono-cedge+10),high=$(waist+hh))
+C: bowl=_O(cx=$(mid+6)); mouth=_mouth(low=$(cap*.31-aperture*.6),high=$(cap*.69+aperture*.6))
+D: stem=_post(at=$cL,high=$cap,w=$cw); bowl=_lobe(right=$(mono-cround-2),flat=.36)
+E: stem=_post(at=$(cL+12),high=$cap,w=$cw); head=_bar(l=$(cL+12),r=$(mono-cedge),y=$(cap-hh)); arm=_bar(l=$(cL+12),r=$(mono-cedge-34),y=$waist); foot=_bar(l=$(cL+12),r=$(mono-cedge+4))
+F: stem=_post(at=$(cL+22),high=$cap,w=$cw); head=_bar(l=$(cL+22),r=$(mono-cedge+8),y=$(cap-hh)); arm=_bar(l=$(cL+22),r=$(mono-cedge-24),y=$(waist-24))
+G: bowl=_O(cx=$(mid+2)); bar=_bar(l=$(mid+14),r=$(mono-cround-cw/2),y=$(cap*.5-hh+crossbar*.5)); mouth=_mouth(l=$(mid-30),low=$(cap*.5+crossbar*.5),high=$(cap*.7+aperture*.5))
+H: left=_post(at=$cL,high=$cap,w=$cw); right=_post(at=$cR,high=$cap,w=$cw); bar=_bar(l=$cL,r=$cR,y=$waist)
+I: stem=_post(at=$mid,high=$cap,w=$cw); head=_bar(l=$(edge+20),r=$(mono-edge-20),y=$(cap-hh)); foot=_bar(l=$(edge+20),r=$(mono-edge-20))
+J: stem=_turn(at=$(cR-20),y=230,u=$(mid-13),v=$(hh-past),up=$(cap-230),w=$cw); hook=_turn(at=$(cL-6),y=230,u=$(mid-13),v=$(hh-past),w=$cw) below=$(cap*.27); flag=_bar(l=$(mid-70),r=$(cR-20),y=$(cap-hh))
+K: stem=_post(at=$cL,high=$cap,w=$cw); arms=branch($(cR-cL-2),$cap,$(cap*.3),$(cap*.5),$(cR-cL+16),weight=$cw) +$cL,0
+L: stem=_post(at=$(cL+28),high=$cap,w=$cw); foot=_bar(l=$(cL+28),r=$(mono-cedge+10))
+M: left=_post(at=$(cedge-14+cw*.47),high=$cap,w=$(cw*.94)); right=_post(at=$(mono-cedge+14-cw*.47),high=$cap,w=$(cw*.94)); vertex=brace($(mono-2*cedge+28-cw*.94),$(cap*mVertex),weight=$(cw*.94),pressure=$(mw*.92)) +$(cedge-14+cw*.47),0
+N: left=_post(at=$cL,high=$cap,w=$cw); right=_post(at=$cR,high=$cap,w=$cw); diagonal=brace($(cR-cL),weight=$cw,pressure=$(cw*.98)) +$cL,0
+O: bowl=_O
+P: stem=_post(at=$(cL+10),high=$cap,w=$cw); bowl=_lobe(at=$(cL+10),right=$(mono-cedge+16),low=$(cap*.4+crossbar*.5))
+Q: bowl=_O; tail=post($(mid+24+ink*.8),$(cap*.22),$(mono-16-cw*.72),-76,weight=$(cw*.96))
+R: stem=_post(at=$(cL+4),high=$cap,w=$cw); bowl=_lobe(at=$(cL+4),right=$(mono-cedge+4),low=$(cap*.42+crossbar*.5)); leg=post($(mid+4),$(cap*.45+crossbar*.5),$(mono-cedge+12-cw*.55),0,weight=$cw)
+S: _s(l=$(cedge-6),r=$(mono-cedge+6),high=$lid,w=$cw)
+T: stem=_post(at=$mid,high=$cap,w=$cw); head=_bar(l=$(edge-24),r=$(mono-edge+24),y=$(cap-hh))
+U: left=_turn(at=$cL,y=240,u=$mid,v=$(hh-past),up=$(cap-240),w=$cw); right=_turn(at=$cR,y=240,u=$mid,v=$(hh-past),up=$(cap-240),w=$cw)
+V: left=post($(26+cw*.53),$cap,$mid,0,weight=$cw); right=post($(mono-26-cw*.53),$cap,$mid,0,weight=$cw)
+W: one=post($(10+mw*.51),$cap,$(mono*.245),0,weight=$mw); two=post($(mono*.245),0,$mid,$(cap*wVertex),weight=$mw); three=post($mid,$(cap*wVertex),$(mono*.755),0,weight=$mw); four=post($(mono*.755),0,$(mono-10-mw*.51),$cap,weight=$mw)
+X: fall=post($(44+cw*.58),$cap,$(mono-34-cw*.58),0,weight=$cw); rise=post($(34+cw*.58),0,$(mono-44-cw*.58),$cap,weight=$cw)
+Y: arms=fork($(mid-26-cw*.58),$(cap*.4),$cap,weight=$cw,pressure=$(cw*.95)) +$mid,0; stem=_post(at=$mid,high=$(cap*.4+4),w=$cw)
+Z: head=_bar(l=$(edge-2),r=$(mono-edge+2),y=$(cap-hh)); foot=_bar(l=$(edge-8),r=$(mono-edge+8)); slash=post($(edge-8+cw*.61),$hh,$(mono-edge+2-cw*.61),$(cap-hh),weight=$cw)

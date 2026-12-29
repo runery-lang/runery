@@ -1,0 +1,73 @@
+name: Verify Runery
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  language:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: '22.14.0', python: '3.11' }
+          - { os: ubuntu-latest, node: '24', python: '3.12' }
+          - { os: ubuntu-latest, node: '26', python: '3.12' }
+          - { os: macos-latest, node: '24', python: '3.12' }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Keep ignored files out of Git
+        run: |
+          ignored=$(git ls-files --cached --ignored --exclude-from=.gitignore)
+          if [ -n "$ignored" ]; then
+            echo "Move these files outside the checkout or untrack them with git rm --cached."
+            echo "$ignored"
+            exit 1
+          fi
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: npm ci
+      - run: python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+      - run: node runery.mjs doctor
+      - run: npm run check
+      - run: npm run verify
+      - run: npm run test:package
+
+  downloads:
+    name: Local release and offline browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: npm ci
+      - run: python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+      - run: npm run release:local
+      - run: npm run test:release
+      - run: npm run test:browsers -- --release
+      - run: npm run test:webkit -- --release
+      - run: npm run test:firefox -- --release

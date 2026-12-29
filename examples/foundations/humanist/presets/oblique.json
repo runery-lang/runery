@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "slant": 10,
+    "yForm": "swept",
+    "penCut": 0.12,
+    "width": 0.98
+  }
+}

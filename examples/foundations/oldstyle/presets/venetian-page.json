@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "stress": 28,
+    "ascender": 766,
+    "descender": 254,
+    "asymmetry": 0.26,
+    "splay": 1.5,
+    "dotForm": "diamond",
+    "flag": 46,
+    "crossbar": 332
+  }
+}

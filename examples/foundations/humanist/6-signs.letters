@@ -1,0 +1,2 @@
+# A caret drawn with this pen. Every other sign is completed from the settings.
+^: _vee(xm=$(118*wide+thick*.4),x1=$(236*wide+thick*.8),y0=$(cap*.6),ym=$cap,f=$(rising*.84),r=$(fall*.88))

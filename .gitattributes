@@ -1,0 +1,7 @@
+# Preserve recorded hashes across platforms.
+* text=auto eol=lf
+*.otf binary
+*.png binary
+*.wasm binary
+*.zip binary
+*.csv -text

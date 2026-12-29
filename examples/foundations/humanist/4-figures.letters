@@ -1,0 +1,47 @@
+# Lining figures, the ampersand and the joined letters.
+let fw=$(thick*1.05) fh=$(thin*1.02) fa=$((146-ink*.12)*wide+fw) fR=$(fa*2)
+
+_zero: ring=_oval(cx=0,cy=$(cap/2),a=$(fa*.99),b=$cb,w=$fw,h=$fh)
+_zero_plain: _zero
+_zero_slashed: _zero; slash=&ring[west28%] &ring[east72%] t=$(thin*.8)
+_zero_dotted: _zero; dot=_dot(cy=$(cap/2),d=$(ball*.92))
+
+# A round top that falls into a diagonal neck and lands on the foot.
+# The two sides of the turn need different handles where the neck falls away.
+_two: params r=$(fR-fw*.25) w=$fw h=$fh c=$(r*.49) R=$(r-10*wide) ye=$(cap*.71) dr=$(cap*.115-open*.4) tw=$(h*.62+w*.36) di=$(dr+tw*cs-h) xe=$(8*wide) xi=$(xe+tw*sn) po=$((R-c)*k*sqrt(.4*dr/((lid-ye)*(1-k)))) pi=$((R-w-c)*k*sqrt(.4*di/((lid-h-ye)*(1-k)))) s=.86 f=$h j=$(w*1.32); let enter=$((lid-h-ye)*k*sqrt((R-w)*.5/((R-w-c)*(1-k)))) leave=$((lid-ye)*k*sqrt((R-j)*.48/((R-c)*(1-k)))); neck=path M 0,0 L 0,$f C $((R-w)*.5),$(f+(R-w)*.5*s) $(R-w),$(ye-enter) $(R-w),$ye C $(R-w),$(ye+(lid-h-ye)*k) $(c+(R-w-c)*k),$(lid-h) $c,$(lid-h) C $(c-pi),$(lid-h) $(xi+.54*(c-xi-pi)),$(lid-h-.4*di) $xi,$(lid-dr-tw*cs) L $xe,$(lid-dr) C $(xe+.54*(c-xe-po)),$(lid-.4*dr) $(c-po),$lid $c,$lid C $(c+(R-c)*k),$lid $R,$(ye+(lid-ye)*k) $R,$ye C $R,$(ye-leave) $(j+(R-j)*.52),$(h+(R-j)*.52*s) $j,$h L $j,0 Z; foot=_bar(l=0,r=$(r+4),y=$(h/2),h=$h,rd=$(h*nip))
+
+# Six is a bowl with one long back stroke. Nine is the same figure turned around.
+_six: params a=$(fa*.99) b=$(cap*.318+past) cy=$(cap*.318) w=$fw h=$fh ex=$(a*.8) dr=$(cap*.05-open*.2) tw=$(h*.66+w*.33) xc=$(a*.3) xd=$(a*.34) yb=$(cap*.36) ey=$(ex-tw*sn) di=$(dr+tw*cs-h) po=$((xc+a)*k*sqrt(.4*dr/((lid-yb)*(1-k)))) pi=$((xd+a-w)*k*sqrt(.4*di/((lid-h-yb)*(1-k)))); bowl=_oval(cy=$cy,a=$a,b=$b,w=$w,h=$(h*.97)); back=path M $(0-a),$cy L $(0-a),$yb C $(0-a),$(yb+(lid-yb)*k) $(xc-(xc+a)*k),$lid $xc,$lid C $(xc+po),$lid $(ex-.54*(ex-xc-po)),$(lid-.4*dr) $ex,$(lid-dr) L $ey,$(lid-dr-tw*cs) C $(ey-.54*(ey-xd-pi)),$(lid-h-.4*di) $(xd+pi),$(lid-h) $xd,$(lid-h) C $(xd-(xd+a-w)*k),$(lid-h) $(w-a),$(yb+(lid-h-yb)*k) $(w-a),$yb L $(w-a),$cy Z
+
+_four_closed: params r=$(fR+fw*.1) at=$(r+10-fw*.5-max(74,cap*.108)) y=$(cap*.245) w=$fw h=$fh; stem=_stem(at=$at,high=$cap,w=$w); bar=_bar(l=$(w*.65),r=$(r+10),y=$y,h=$h,ru=$(h*nip*.6)); slant=post($(w*.42),$(y-h/2),$(at-w*.1),$cap,weight=$(w*.9))
+_four_open: params r=$(fR+fw*.1) at=$(r+10-fw*.5-max(74,cap*.108)) y=$(cap*.245) w=$fw h=$fh; stem=_stem(at=$at,high=$(cap*.64),w=$w); bar=_bar(l=$(w*.65),r=$(r+10),y=$y,h=$h,ru=$(h*nip*.6)); slant=post($(w*.42),$(y-h/2),$(at-(52*wide)),$cap,weight=$(w*.9))
+_seven: params r=$(fR-fw*.2) w=$fw h=$fh; head=_bar(l=0,r=$(r-w*.52),y=$(cap-h/2),h=$h,lu=$(h*nip)); slant=post($(r-w*.55),$cap,$(r*.27),0,weight=$w)
+_seven_plain: _seven
+_seven_crossed: _seven; cross=_bar(l=$(fR*.2),r=$(fR*.76),y=$(cap*.42),h=$(fh*.88))
+
+0: _zero_plain
+1: stem=_stem(high=$cap,w=$fw,fb=$flare); flag=path M 0,$cap L $(0-fw/2),$cap C $(0-fw/2-30*wide),$(cap*.944) $(0-fw/2-64*wide),$(cap*.882) $(0-fw/2-104*wide),$(cap*.842) L $(0-fw/2-104*wide+fh*nip),$(cap*.842-fh*1.02) L 0,$(cap-fh*1.4) Z
+2: _two
+3: upper=_bow(at=$(fa*.86),y=$(cap*.53-fh/2),dy=-1,to=$(fR-fw*.42),far=$lid,xe=$(fw*.2),rise=$(cap*.09-open*.35),w=$fw,h=$fh); lower=_bow(at=$(fa*.86),y=$(cap*.53+fh/2),to=$(fR-fw*.2),xe=0,rise=$(cap*.1-open*.35),w=$fw,h=$fh); tongue=_bar(l=$(fa*.86-66*wide),r=$(fa*.86+2),y=$(cap*.53),h=$fh)
+4: _four_closed
+5: head=_bar(l=$(fw*.5),r=$(fR-fw*.5),y=$(cap-fh/2),h=$fh,ru=$(fh*nip)); post=fill $(fw*.38),$cap $(fw*1.26),$cap $(fw*1.2),$(cap*.58-fh*.5) $(fw*.28),$(cap*.572-fh); bowl=_bow(at=$(fa*.82),y=$(cap*.615),side=$(.49+max(0,0-tan(slant))*.2),q=$(.55+(k-.56)*.4+abs(tan(slant))*.12-tan(slant)*.03),to=$(fR-fw*.2),xe=0,rise=$(cap*.1-open*.35),w=$fw,h=$fh); shoulder=path M $(fw*.7),$(cap*.575) C $(fw*.7+(fa*.83-fw*.7)*.4),$(cap*.602) $(fa*.83-(fa*.83-fw*.7)*.4),$(cap*.615) $(fa*.83),$(cap*.615) L $(fa*.83),$(cap*.615-fh) C $(fa*.83-(fa*.83-fw*.28)*.32),$(cap*.615-fh) $(fw*.28+(fa*.83-fw*.28)*.36),$(cap*.594-fh) $(fw*.28),$(cap*.572-fh) Z
+6: _six
+7: _seven_plain
+8: upper=_oval(cy=$(cap*.74+past*.5),a=$(fa*.88),b=$(cap*.26+past*.5),w=$(fw*.95),h=$(fh*.95)); lower=_oval(cy=$((cap*.48+fh*.9-past)/2),a=$(fa*1.01),b=$((cap*.48+fh*.9+past)/2),w=$fw,h=$(fh*.97))
+9: 6 rot
+
+# One pen line. It starts at the foot, loops over the top and returns to a free arm.
+&: let eye=$(lid-thin*.5-cap*.805-fa*.4); line=$(fa*2.42),0,$(cfall*.98)@122 $(fa*.62-max(0,eye)*.45),$(cap*.66),$(thick*.92)@95 $(fa*1.06),$(lid-thin*.5),$(thin*.96)@E $(fa*1.44+eye*.45),$(cap*.805+eye*.22),$(thick*.92)@S $(fa*.88),$(cap*.53),$(thick*.88)@210 $hw,$(cap*(.255-max(0,0-tan(slant))*.04)-max(0,84-thick)*.2*min(1,(1.2-wide)*4)),$(thick*1.04-max(0,ink)*.25)@S $(fa*.94),$(thin*.5-past),$thin@E $(fa*2.06),$(cap*.41),$(thick*.86)@78 s=0 e=0 segments=3
+
+Æ: left=post(0,0,$(cA*1.14),$cap,weight=$crising); stem=_stem(at=$(cA*1.14+cw*.36),high=$cap,w=$cw); _arms(at=$(cA*1.14+cw*.36),in=$(cA*1.14)); bar=_bar(l=$(cA*.36),r=$(cA*1.14+cw*.36),y=$(cap*.25+crossbar*.6),h=$(ch*.93))
+Œ: bowl=_lobe(to=$(ca*1.24),flat=.2) rot; stem=_stem(at=$(ca*1.24+chw*.6),high=$cap,w=$cw); _arms(at=$(ca*1.24+chw*.6),in=$(ca*1.24-2))
+# Let the lower return enter the eye even in a light, extended cut.
+# Pivot the bar partly on the bridge, leaving the a counter room to turn.
+æ: let center=$(oa*.88-mw/2) axis=$(ebar+eSlope*center*.6) low=$(axis-eSlope*center) inset=$(mw*.24); eye=_eye(low=$axis,cx=$center,a=$(oa*.88),w=$mw,h=$(min(mh,eh))); _a_double(js=$(.04+eSlope*.36),join=$(max(0,&eye[west22%].outer+mw*.23)),l=$(al*.96),w=$mw,h=$(ah*.97),j=$inset,foot=$(x*.52),y2=$(x*.14),yl=$(x*.255),yj=$(low+min(mh,eh)*.94+(al*.96-hw)*.004),yk=$(low-inset*.1))
+œ: bowl=_oval(a=$(oa*.96),w=$mw,h=$mh); eye=_eye(cx=$(oa*1.84-mw*.9),a=$(oa*.88),w=$mw,h=$(min(mh,eh)))
+ß: let seam=$(nw*.51-hw/2); stem=_hook(far=0,turn=$(asc+past-(asc*.44+past+thin/2)*.49),end=$(asc+past),dy=-1,run=$(nw*.9),rise=$thin,tw=$thin,bx=$seam,bi=$seam) leftOf=$seam; upper=_bow(at=$(nw*.47),y=$(asc*.56-thin/2),dy=-1,to=$(nw*1.02),far=$(asc+past),xe=0,rise=$thin,tw=$thin,base=$seam) rightOf=$seam; lower=_bow(at=$(nw*.47),y=$(asc*.56+thin/2),to=$(nw*1.24),xe=$(nw*.3),rise=$(x*.03),side=.455,xb=$(nw*.6)); tongue=_bar(l=$(nw*.4),r=$(nw*.48),y=$(asc*.56))
+Ð: D; bar=_bar(l=$(0-chw-max(74,cap*.108)),r=$(ca*.62),y=$waist,h=$(ch*.95))
+# Take the back of eth from the right extreme of the bowl, matching its curvature.
+ð: let height=$(x*.43+past) joinY=$(x*.43-ro*height) handle=$(oS*height*sqrt(.5/(1-ro-oS))); bowl=_oval(cy=$(x*.43),b=$(x*.43+past),h=$ah); back=path M $oa,$joinY L $(oa-thick),$(x*.42) C $(oa-thick),$(x*.9) $(oa*.24),$(asc*.86) $(0-oa*.36),$(asc*.96) L $(0-oa*.2),$(asc*1.03) C $(oa*.5),$(asc*.93) $oa,$(joinY+handle) $oa,$joinY Z; bar=$(0-oa*.36),$(asc*.76) $(oa*.62),$(asc*.95) t=$(ah*.8)
+Þ: stem=_stem(high=$cap,w=$cw,fb=$flare); bowl=_lobe(to=$(cB+6*wide),low=$(cap*.19),high=$(cap*.8),flat=.38)
+þ: stem=_stem(low=$desc,high=$asc,ct=$penCut,cb=$penCut,ft=$flare,fb=$flare); bowl=_bowl

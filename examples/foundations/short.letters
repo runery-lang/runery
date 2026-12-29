@@ -1,0 +1,4 @@
+# One live width controls both the alphabet and the reach of the new leg.
+let w=.9
+foundation geometric width=$w serif=48 cup=8
+replace R.leg: bend($(230*w),$pBar,overlap=14) pin 0,0 at &bowl[waist]

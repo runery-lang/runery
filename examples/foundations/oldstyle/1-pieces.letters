@@ -1,0 +1,55 @@
+# Shared pieces. at is a stem center, u=-1 turns a piece half round.
+
+_post: params at=0 low=$lip high=$x w=$thick; stem=fill $(at-w/2),$low $(at+w/2),$low $(at+w/2),$high $(at-w/2),$high
+_bar: params l=0 r=100 y=0 h=$thin rise=0; bar=fill $l,$(y-h/2) $r,$(y-h/2+rise) $r,$(y+h/2+rise) $l,$(y+h/2)
+
+# A bracketed serif with a hollow base. l and r reach past the stem by different amounts.
+# sl is the lean of the stroke. Diagonal ends measure reach from the lip,
+# while the serif on a pen stroke is centered at its cut.
+# Give the long horizontal pull of a slab more room to turn. The two handles
+# keep their own tension, with a minimum pull for narrow one-sided serifs.
+_foot: params at=0 y=0 u=1 w=$thick l=$lr r=$rr sl=0 pivot=0 lp=$lip normal=1 rs=$(rise*normal*(1+max(0,pullA-pullB)*2.4)) cp=$(cup*min(1,(l+r)/run/1.4)) a=$(at-w/2) b=$(at+w/2) t=$(lp+rs) q=$(lp+rs*(.6-(pullB-.5)*.4)) n=$(w+l+r); let across=$(.49+(pullA-.5)*.35) lt=$(a+sl*u*pivot-l) rt=$(b+sl*u*pivot+r) pull=$((t-q)*hypot(1,sl)*.11); serif=path M $(a+sl*u*t),$(y+u*t) C $(a+sl*u*q),$(y+u*q) $(lt+max(l*across,pull)),$(y+u*lp) $lt,$(y+u*lp) L $lt,$y C $(lt+n*.3),$(y+u*cp*1.33) $(rt-n*.3),$(y+u*cp*1.33) $rt,$y L $rt,$(y+u*lp) C $(rt-max(r*across,pull)),$(y+u*lp) $(b+sl*u*q),$(y+u*q) $(b+sl*u*t),$(y+u*t) Z
+
+# The entry of the nib. A sloping head with one bracket under it.
+_flag: params at=0 y=$x w=$thick l=$(run*1.06) d=$fd lp=$(lip*1.08) rs=$(rise*1.1) a=$(at-w/2) b=$(at+w/2) g=$(d/(l+w)); let across=$(.48+(pullA-.5)*.34) up=$(.50+(pullB-.52)*.48); head=path M $a,$(y-d-lp-rs) C $a,$(y-d-lp-rs*(1-up)) $(a-l+l*across),$(y-d-lp+l*across*g*.8) $(a-l),$(y-d-lp) L $(a-l),$(y-d) C $(a-l+(l+w)*.34),$(y-d*.72) $(b-(l+w)*.3),$(y-d*.2) $b,$y L $b,$(y-d-lp-rs) Z
+
+# A diagonal from a at lo to b at hi, with its weight across the stroke, and a serif for each end.
+_diag: params a=0 b=100 lo=0 hi=$x w=$thick tl=0 th=$lip g=$((b-a)/(hi-lo)) t=$(w*hypot(1,g)/2); stroke=fill $(a+g*tl-t),$(lo+tl) $(a+g*tl+t),$(lo+tl) $(b-g*th+t),$(hi-th) $(b-g*th-t),$(hi-th)
+_dhead: params a=0 b=100 lo=0 hi=$x w=$thick l=$lr r=$rr t=$(w*hypot(b-a,hi-lo)/(hi-lo)) sl=$((b-a)/(hi-lo)); serif=_foot(normal=$(min(1.15,hypot(1,sl))),pivot=$lip,at=$b,y=$hi,u=-1,w=$t,l=$l,r=$r,sl=$sl)
+_dfoot: params a=0 b=100 lo=0 hi=$x w=$thick l=$lr r=$rr t=$(w*hypot(b-a,hi-lo)/(hi-lo)) sl=$((b-a)/(hi-lo)); serif=_foot(normal=$(min(1.15,hypot(1,sl))),pivot=$lip,at=$a,y=$lo,w=$t,l=$l,r=$r,sl=$sl)
+
+# A closed bowl from two leaning ellipses. An ellipse with extremes a and b and lean p touches its
+# box at (-p*a,b) and (a,-p*b). Its long and short quarters then need different handles.
+_bowl: params cx=$rx cy=$mid a=$rx b=$(x/2+past) w=$(thick*1.06) h=$arc po=$ro pi=$rho; bowl=ring($cx,$cy,$a,$b,weight=$w,thin=$h,k=$(kr*ovalPull(0)),inner=$((.48+.52*kr)*ovalPull(0)),lean=$po,innerLean=$pi)
+
+# The arch of n. It leaves the stem thin and low, and is heaviest over the right shoulder.
+# u=-1 with base=$x makes the lower turn of u, so its pressure falls at the lower left.
+_arch: params at=0 to=$span base=0 u=1 w=$thick lo=$lip; let s=$(w/2) t=$top di=$(t-arc-thin*.08) a=$(to*.487-rho*13) b=$((to-w)*.54-rho*10) co=$(s+a) ci=$(s+b); let rise=$(a*.585+(x-442)*.086-join*.51) jo=$(t-rise) ji=$(jo-thin*.91-w*.53) h=$(di-ji) v=$(max(ji+4,x*.60)) vi=$(x*.61); let o=$(min(s,(jo-ji)*a/(rise*2)*.94)) k=$(.563+(kr-1)*.32) r=$(.55+(kr-1)*.22) ol=$(matchHandle((to-a)*r,(t-v)*(1-k),rise*.38)) il=$(matchHandle((to-w-b)*r,(di-vi)*(1-k),h*.46)); arch=path M$(s-o) $(jo-o*rise*2/a) L$s $jo C$(s+a*.31) $(t-rise*.38) $(co-ol) $t $co $t X$(to+s) $v $r $k V$lo H$(to-s) V$vi Y$ci $di $k $r X$s $ji $(il/b) .54 H$(s-o) Z scale=$u pin 0,0 at $at,$base
+
+# The bowl of p. Thin at the branch, heavy at two o'clock, and it returns broadly into the stem.
+# u=-1 turns it into the bowl of d and q. heel=1 moves the lower landing back for b.
+_lobe: params at=0 to=$(max(span,(226+thick*.7)*.88)*1.08+thick*.75) base=0 u=1 w=$(thick*1.05) heel=0; let s=$(thick/2) t=$top b=$floor cn=$(to*.493) cs=$(to*(.52-.076*heel)) my=$(mid-ro*(top-mid)*(.75-.45*heel)) c=$(to-w) dt=$(t-arc-thin*.08) db=$(b+arc) ni=$(s+(c-s)*.50-rho*13) si=$(s+(c-s)*.491+rho*14) iy=$(db+(dt-db)*sqrt(c-si)/(sqrt(c-si)+sqrt(c-ni))); let k=$(.552+(kr-1)*.23) ky=$(.554+(kr-1)*.23) a=$(cn-s) rise=$(a*.52+(x-442)*.09-join*.49) jo=$(t-rise) ji=$(min(jo-thin*.9-thick*.55,dt-(ni-s)*.94)) p=$(a*.31) nl=$(matchHandle((to-cn)*k,(t-my)*(1-ky),rise*.38)) il=$(matchHandle((c-ni)*k,(dt-iy)*(1-ky),(dt-ji)*.45)); let start=$(s-thick*heel) f=$(b+x*.15+(x*.25-b)*heel) hi=$(min(x*.42,max(x*.38,f+thin*.7+s*1.25))) e=$((cs-start)*.34*(1-heel)) e1=$(f-(f-b)*(.58-heel*.04)) sl=$(matchHandle((to-cs)*k,(my-b)*(1-ky),e1-b)) jl=$(matchHandle((c-si)*k,(iy-db)*(1-ky),(hi-db)*.45)); bowl=path M0 $(jo-s*rise*2/a) L$s $jo C$(s+p) $(t-rise*.38) $(cn-nl) $t $cn $t X$to $my $k $ky Y$cs $b $ky $k C$(cs-sl) $b $(start+e) $e1 $start $f L0 $(f+3) V$(hi-3) L$s $hi Y$si $db .55 $(jl/(si-s)) X$c $iy $k $ky Y$ni $dt $ky $k X$s $ji $(il/(ni-s)) .55 H0 Z scale=$u pin 0,0 at $at,$base
+
+# Capital bowls on a stem, with the same lean. flat is the straight run before the turn.
+# Reserve turning room inside deep counters, leaving a short straight landing at the post.
+_round: params at=0 to=360 lo=0 hi=$cap flat=.42 w=$(cw*1.04) h=$(ch*1.05) a=$(to*(1-flat)) r=$((hi-lo)/2) m=$((hi+lo)/2) n=$(to*flat-ro*a) z=$(to*flat+ro*a) my=$(m-ro*r) c=$(to-w) d=$(r-h) q=$(smoothMax(a-w,(c-cs)*.68,12)) ni=$(smoothMax(c-q-rho*q*.55,cs+22,12)) zi=$(c-q+rho*q*.4) iy=$(m-rho*d*.25); bowl=path M $at,$hi L $(at+n),$hi C $(at+n+(to-n)*.56*kr),$hi $(at+to),$(my+(hi-my)*.56*kr) $(at+to),$my C $(at+to),$(my-(my-lo)*.54*kr) $(at+z+(to-z)*.54*kr),$lo $(at+z),$lo L $at,$lo L $at,$(lo+h) L $(at+zi),$(lo+h) C $(at+zi+(c-zi)*.54*kr),$(lo+h) $(at+c),$(iy-(iy-lo-h)*.54*kr) $(at+c),$iy C $(at+c),$(iy+(hi-h-iy)*.54*kr) $(at+ni+(c-ni)*.54*kr),$(hi-h) $(at+ni),$(hi-h) L $at,$(hi-h) Z
+
+# An arm with a cut beak. v=-1 points it left and u=-1 stands the beak on the baseline.
+_arm: params l=0 r=300 y=$cap u=1 v=1 h=$ch d=$(run*1.7+h) lean=9 tip=$(lip*.72); arm=path M $l,$y L $r,$y L $(r+v*lean),$(y-u*d) L $(r+v*(lean-tip)),$(y-u*d) C $(r+v*(lean-tip-d*.1)),$(y-u*(h+(d-h)*.42)) $(r-v*d*.36),$(y-u*h) $(r-v*d*.92),$(y-u*h) L $l,$(y-u*h) Z
+_tongue: params l=0 r=240 y=$waist h=$ch d=$(run*.98) tip=$(lip*.72); arm=path M $l,$(y+h/2) L $(r-d*.95),$(y+h/2) C $(r-d*.45),$(y+h/2) $(r-tip-d*.1),$(y+h/2+d*.36) $(r-tip+2),$(y+h/2+d*.86) L $(r+3),$(y+h/2+d*.86) L $r,$(y-h/2-d*.86) L $(r-tip),$(y-h/2-d*.86) C $(r-tip-d*.1),$(y-h/2-d*.36) $(r-d*.45),$(y-h/2) $(r-d*.95),$(y-h/2) L $l,$(y-h/2) Z
+
+_dot: params cx=0 cy=$(ball/2) d=$ball; dot=dot($d,form=round) pin center at $cx,$cy
+_keel: params at=0 w=$(thick*1.05); bowl=_lobe(at=$at,w=$w,heel=1)
+# Two strokes that meet in a narrow cut point. at,base is the point, l and r reach to the outer
+# ends at height hi. w1 and w2 are the weights of the left and right stroke. u=-1 makes an apex.
+# trim shortens the right arm where it enters another diagonal. travel is its design height.
+_vee: params at=200 base=0 u=1 hi=$x l=190 r=180 w1=$dw w2=$dh f=$(w1*.42) tr=$lip trim=$tr travel=$hi a=$(w1*hypot(1,l/hi)) b=$(w2*hypot(1,r/travel)) g=$((f/2-l-a/2)/hi) k=$((r+b/2-f/2)/travel) y=$((a+b-f)/(k-g)); vee=fill $(at+u*(g*(hi-tr)-f/2)),$(base+u*(hi-tr)) $(at-u*f/2),$base $(at+u*f/2),$base $(at+u*(k*(hi-trim)+f/2)),$(base+u*(hi-trim)) $(at+u*(k*(hi-trim)+f/2-b)),$(base+u*(hi-trim)) $(at+u*(k*y+f/2-b)),$(base+u*y) $(at+u*(g*(hi-tr)-f/2+a)),$(base+u*(hi-tr))
+_veel: params at=200 base=0 u=1 hi=$x l=190 w1=$dw f=$(w1*.42) p=$lr q=$rr a=$(w1*hypot(1,l/hi)) g=$((f/2-l-a/2)/hi); serif=_foot(pivot=$lip,at=$(at-u*l),y=$(base+u*hi),u=$(0-u),w=$a,l=$p,r=$q,sl=$g)
+_veer: params at=200 base=0 u=1 hi=$x r=180 w1=$dw w2=$dh f=$(w1*.42) p=$rr q=$lr b=$(w2*hypot(1,r/hi)) k=$((r+b/2-f/2)/hi); serif=_foot(pivot=$lip,at=$(at+u*r),y=$(base+u*hi),u=$(0-u),w=$b,l=$p,r=$q,sl=$k)
+# A stroke from a at lo that lands on another line. The line passes bx,by and leans ag, and the
+# end is cut along it, so nothing pokes through on the far side.
+_onto: params a=250 lo=0 bx=60 by=200 ag=.7 w=$thick tr=0 g=$((bx-a)/(by-lo)) t=$(w*hypot(1,g)/2) z=$(t/(ag-g)); leg=fill $(a+g*tr-t),$(lo+tr) $(a+g*tr+t),$(lo+tr) $(bx+ag*z),$(by+z) $(bx-ag*z),$(by-z)
+
+# Return from the diagonal of y or the upright of j. Both edges leave at slope m.
+# Align the two ends of the round turn in the slanted frame. cutX places the plain exit.
+_fall: params m=$(182*wd/(x-lip)) d=$(dh*hypot(1,m)/2) axis=$(186*wd) entry=0 y=$(x-lip) z=$(12*wd) r=$(tw*.38); let a=$(axis-d) b=$(axis+d) top=$(desc+2*r) off=$(r*tan(slant)) cutX=$(z-r*.48) p=$(top*.755) q=$(desc*.615) l=$(min((a-z)*.46,max(r*.8,entry*.1-top*.079,(a-z+m*top)*.93))) h=$(min((b-z)*.47,b-z+m*desc-off-2)); leg=path M$(a+m*y) $y L$(a+m*entry) $entry C$(a+m*p) $p $(z-off+l) $top $(z-off) $top U $r $slant C$(z+off+h) $desc $(b+m*q) $q $(b+m*entry) $entry L$(b+m*y) $y Z

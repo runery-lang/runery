@@ -1,0 +1,12 @@
+# Alternate constructions. To select one by hand, copy its drawing to the letter's own row.
+_a_single: stem=_post(high=$(x-50)); head=_spur; bowl=_lobe(u=-1,base=$x); foot=_heel
+_g_single: head=_spur; bowl=_lobe(u=-1,base=$x); tail=0,$(x-50),$w@S 0,$(x*.02),$w@S $(-128*wd),$(desc+arc*.55),$(arc*1.1)@W $(-250*wd),$(desc*.62),$(tw*.94) s=0 e=round
+_u_round: left=_flag; stem=_post(low=$(x*.48),high=$(x-fd-lip)); head=_flag(at=$span); stem2=_post(at=$span,low=$(x*.48),high=$(x-fd-lip)); turn=_basin
+_R_straight: stem=_cpost; foot=_cfoot; head=_half(y=$cap,u=-1); bowl=_round(to=$((262+cw*.65)*wd),lo=$(cap*.475+cbar*.6),flat=.4); leg=_diag(tl=$lip,th=0,a=$(424*wd*leg),b=$(168*wd),hi=$(cap*.475+cbar*.6+ch*.6),w=$cw); foot2=_dfoot(a=$(424*wd*leg),b=$(168*wd),hi=$(cap*.475+cbar*.6+ch*.6),w=$cw,l=$(cl*.8),r=$cr)
+_zero_slashed: bowl=_bowl(cx=$fr,cy=$(lowT/2),a=$fr,b=$(lowT/2+past),w=$fw,h=$arc); slash=&bowl[west30%] &bowl[east70%] t=$(h*1.1)
+_zero_dotted: bowl=_bowl(cx=$fr,cy=$(lowT/2),a=$fr,b=$(lowT/2+past),w=$fw,h=$arc); dot=ellipse($fr,$(lowT/2),$((fr-fw)*.42),$((fr-fw)*.5))
+_four_open: stem=_post(at=$(292*wd),high=$(figT*.62),w=$fw) +0,$figD; bar=_bar(l=$(20*wd),r=$(400*wd),y=$(figT*.27),h=$arc) +0,$figD; slant=_diag(th=0,a=$(20*wd+dh*.6),b=$(226*wd),lo=$(figT*.27-arc/2),hi=$figT,w=$(dh*1.1)) +0,$figD; foot=_cfoot(at=$(292*wd),w=$fw) +0,$figD
+_seven_bar: head=_arm(l=$(360*wd),r=$(16*wd),y=$figT,v=-1,h=$(arc*1.1),d=$(run*1.5+h),lean=-8) +0,$figD; slant=$(360*wd-h*.95),$(figT-arc*.6),$(h*1.3) $(222*wd),$(figT*.42),$(fw*.92) $(168*wd),0,$(fw*1.06) s=0 e=0 +0,$figD; bar=_bar(l=$(96*wd),r=$(368*wd),y=$(figT*.46),h=$ch) +0,$figD
+
+# The round floor of u. Its two uprights are joined by one turn that is heavier on the left.
+_basin: params s=$(thick/2) o=$(span+s) y=$(x*.48) c=$(span*.5) d=$(c+rho*10) z=$(thin-past); let k=$(.568+(kr-1)*.35) i=$(.56+(kr-1)*.32); turn=path M$(-s) $(y+6) V$y Y$c $floor $k $k X$o $y $k $k V$(y+6) H$(span-s) V$y Y$d $z $i $i X$s $y $i $i V$(y+6) Z

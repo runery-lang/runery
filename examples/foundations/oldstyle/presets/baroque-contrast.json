@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "hair": 30,
+    "stress": 16,
+    "capHeight": 690,
+    "reach": 48,
+    "tension": 0.68,
+    "legForm": "straight",
+    "sevenBar": "crossed"
+  }
+}

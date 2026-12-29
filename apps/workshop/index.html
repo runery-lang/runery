@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Runery — A programming language for type design</title>
+  <!-- runery-icon -->
+  <style>{{CSS}}</style>
+</head>
+<body id="top">
+  <a class="skip" href="#start">Skip to the tools</a>
+  <header>
+    <div class="identity"><!-- runery-logo --><span>Language {{VERSION}}</span></div>
+    <nav aria-label="Quick access">
+      <a href="Docs.html">Docs <span aria-hidden="true">↗</span></a>
+      <a href="Runery.html">Studio <span aria-hidden="true">↗</span></a>
+      <a class="black" href="#code">Set up project <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="spread">
+      <section class="drawing" aria-label="Tilney foundation specimen">
+        <div class="head">
+          <h2 class="tag">Specimen</h2>
+          <div class="tools" hidden>
+            <button id="guides" type="button" aria-pressed="true"><svg aria-hidden="true" width="20" height="16" fill="none" stroke="currentColor"><path d="M1 3.5h18m-18 9h18M1 8h18" stroke-dasharray="3 2"/></svg>Guides</button>
+            <button type="button" id="reset">Reset <span aria-hidden="true">↺</span></button>
+          </div>
+        </div>
+        <svg class="sample" viewBox="-1910 -808 3820 1816" role="img" aria-label="Draw type" xmlns="http://www.w3.org/2000/svg">
+          <g id="rules" aria-hidden="true">
+            <path d="M-1900 -700h3800 M-1900 0h3800 M-1900 200h3800 M-1900 900h3800" stroke="#05668e" stroke-opacity=".55" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+            <g fill="#05668e" font-size="52"><text x="-1900" y="-732">700</text><text x="-1900" y="-32">0</text><text x="-1900" y="168">700</text><text x="-1900" y="868">0</text></g>
+          </g>
+          <g id="ink" text-anchor="middle" font-family="Tilney Study,sans-serif" font-size="1000">
+            <text x="0" y="0">DRAW</text><text x="0" y="900">TYPE</text>
+          </g>
+        </svg>
+        <div class="settings">
+          <a href="Runery.html"><strong>Tilney</strong> / Foundation <span aria-hidden="true">↗</span></a>
+          <label hidden>Crossbar <output for="crossbar">342</output><input id="crossbar" type="range" min="310" max="370" value="342"></label>
+        </div>
+      </section>
+      <section id="start">
+        <h2 class="tag">Start here</h2>
+        <h1>A language for type design</h1>
+        <p>Draw a serif once. Reuse it across a family. Pin one letter and watch the others change with a single line of JavaScript.</p>
+        <a href="Annesley.html" class="black">Open Annesley in Studio <span aria-hidden="true">→</span></a>
+        <div class="choices">
+          <a href="Runery.html"><strong>Studio</strong><span>Review a font</span></a>
+          <a href="Diagonal.html"><strong>Proof</strong><span>Inspect a heavy diagonal</span></a>
+          <a href="Docs.html"><strong>Docs</strong><span>Search the language</span></a>
+        </div>
+      </section>
+    </div>
+    <section id="code">
+      <h2 class="tag">Source</h2>
+      <div class="steps">
+        <div>
+          <h3>Draw a typeface</h3>
+          <p>Open a terminal in the <b>Design</b> folder. With Node.js 22.14 or later, these commands work offline. Every typeface starts blank. The guide shows how to draw, and the view fills in as you go.</p>
+          <pre tabindex="0"><code>npm ci --offline
+npx runery agent
+npx runery show myfont</code></pre>
+          <p>To see how a program with controls changes, try <a href="Annesley.html">Annesley in Studio</a> or open the <a href="Review.html">Portico proof</a>.</p>
+        </div>
+        <div>
+          <h3>Brief an agent</h3>
+          <p>Give an agent the <a href="Design/AGENTS.md">authoring guide</a> and <a href="Design/examples/portico.mjs">Portico</a>, a small example. Ask for a longer serif on H. Keep I fixed. Compare four proposals in <a href="Design/choices.json">choices.json</a>.</p>
+          <pre tabindex="0"><code>npx runery brief examples/portico.mjs
+npx runery trace examples/portico.mjs I
+npm run compare</code></pre>
+          <p>Open the <a href="Compare.html">comparison sheet</a>. Keep your favorites and save a preset.</p>
+        </div>
+        <div>
+          <h3>Build a font</h3>
+          <p>For export, add the Python compiler. The commands below work on macOS and Linux. See the <a href="Design/README.md">setup guide</a> for Windows.</p>
+          <pre tabindex="0"><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+npm run web</code></pre>
+          <p>Use <b>Portico.woff2</b> and <b>fonts.css</b> together.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Runery {{VERSION}} &nbsp; / &nbsp; <a href="LICENSE">MIT</a> &nbsp; <a href="OFL.txt">Font license</a></span><a href="#top">Back to top ↑</a></footer>
+  <script>{{JS}}</script>
+</body>
+</html>

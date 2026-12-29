@@ -1,0 +1,43 @@
+# Development environments
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.swp
+*.local
+*.pem
+*.key
+.npmrc
+coverage/
+.vscode/
+.idea/
+
+# Local references, machine-specific samples and work in progress
+.refs/
+*.ndjson
+*.ttc
+*.otf
+*.ttf
+*.woff
+*.woff2
+*.zip
+.counterform-*/
+
+# Local release archives and unzipped workspace
+release/
+*.tgz
+/dist/
+/output/
+/apps/home/fonts.css
+/research/
+/experiments/
+/benchmark/
+/typefaces/
+/.claude/worktrees/
+/*.html

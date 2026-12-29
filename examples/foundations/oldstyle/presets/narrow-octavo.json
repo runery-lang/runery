@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "width": 0.92,
+    "stem": 82,
+    "xHeight": 432,
+    "ascender": 736,
+    "stress": 24,
+    "legLength": 0.95,
+    "tailLength": 0.84,
+    "aperture": 12
+  }
+}

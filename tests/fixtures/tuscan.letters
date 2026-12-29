@@ -1,0 +1,13 @@
+thick 132 thin 68 x 490 asc 700 desc -211 gap 62 minimum 30 stemGap 152
+motif split
+counters abego
+let w=326
+H: post(0,$cap) +0,0 +458,0; n.foot +0,0 +458,0; n.foot fy=350 +0,0 +458,0; beam(458,350)
+n: s=post(0,386); flag=pennant(); foot=finial(); a=arch($w,smooth=on); end=.foot +$w,0
+b: post(0,$asc); n.foot fy=350; body=bowl($w)
+derive muag
+r: n.s; n.flag; n.foot; arch(273,end=free,cap=round)
+o: ring(0,245,243,255)
+e: eye(461)
+v: valley(318)
+s: scroll(427)

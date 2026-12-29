@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runery — A programming language for type design</title>
+  <link rel="icon" href="../../brand/runery-icon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="specimens.js?v=2"></script>
+  <script defer src="serifs.js"></script>
+  <script defer src="kerning-data.js"></script>
+  <script defer src="motion-data.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <img src="../../brand/runery-two-tone.svg" alt="Runery">
+      <nav aria-label="Main">
+        <a href="../../dist/Docs.html">Docs</a>
+        <a href="../../dist/Runery.html">Studio</a>
+      </nav>
+    </div>
+    <dialog id="prompt-dialog" aria-labelledby="prompt-title">
+      <strong id="prompt-title">Copy this prompt and paste it into your agent</strong>
+      <textarea readonly aria-labelledby="prompt-title">Use Runery to design my font. Run `npm install runery-lang` in this project if needed. Read the output of `npx runery agent full` before drawing. For an original alphabet, use `npx runery agent full --scratch`. Run strict checks after each edit, resolve errors and warnings, then review the lettering in a visual proof.</textarea>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="headline">
+      <div class="lead">
+        <div>
+          <h1 id="headline">Agents suck at<br>making fonts.<br><em>Runery helps.</em></h1>
+          <p>Runery is an open-source programming language for type design. You and your agent can draw letters, share shapes across an alphabet, and catch mistakes as you go.</p>
+          <div class="intro-actions">
+            <button class="agent-prompt" type="button" aria-live="polite">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>Copy agent prompt</span>
+              <span>✓ Copied<small>Paste into your agent</small></span>
+            </button>
+            <a href="https://github.com/runery-lang/runery"><img src="mark-github.svg" width="18" height="18" alt="">GitHub</a>
+          </div>
+        </div>
+        <figure aria-label="Compare the Runery foundations">
+          <svg id="letter" viewBox="0 0 960 840" role="img" aria-label="Capital R"></svg>
+          <figcaption>
+            <button aria-label="Previous typeface" data-step="-1"><svg viewBox="0 0 24 24"><path d="M21 12H3l8-8M3 12l8 8"/></svg></button>
+            <output aria-live="polite"></output>
+            <button aria-label="Next typeface" data-step="1"><svg viewBox="0 0 24 24"><path d="M3 12h18l-8-8m8 8-8 8"/></svg></button>
+          </figcaption>
+        </figure>
+      </div>
+      <ul class="tools">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 8-8 8 8 8m12-16 8 8-8 8M19 3l-6 26"/></svg>
+          <h2>Reusable geometry</h2>
+          Draw one stem for H and I. Adjust its width and both letters update together.
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="m22 22 8 8M8 14l4 4 8-8"/></svg>
+          <h2>160+ built-in checks</h2>
+          Catch tiny mistakes like a gap between the arm of a K and its stem.
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28C3 14 11 7 27 7M5 7h22"/><circle cx="5" cy="7" r="2.5" fill="white"/><path d="M24 4h6v6h-6z" fill="white"/></svg>
+          <h2>Smoother curves</h2>
+          Runery measures curvature to find and smooth kinks where Bézier curves meet.
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 3h11M7 3v15M16 3l6 15 6-15M2 26h28M7 22l-5 4 5 4m18-8 5 4-5 4"/></svg>
+          <h2>Automatic kerning</h2>
+          Runery spaced 5,093 letter pairs in Younge in 0.13 seconds.
+        </li>
+      </ul>
+    </section>
+
+    <section class="buttercup" aria-labelledby="buttercup">
+      <svg class="spark" viewBox="0 0 60 60" aria-hidden="true"><path fill="#d62d0e" d="M30 0 Q33 28 60 30 Q33 32 30 60 Q28 33 0 30 Q28 28 30 0"/></svg>
+      <img src="peaches.png" alt="Two sun-ripened peaches painted in orange and scarlet with emerald leaves">
+      <h2 id="buttercup">BUTTERCUP<svg aria-hidden="true" viewBox="0 0 600 66"><path fill="currentColor" d="M1 37Q247 -4 531 13C603 17 620 62 522 63Q609 33 519 32Q278 14 0 51L24 41Z"/></svg></h2>
+      <div class="pitch">Fresh Peaches<small>Made with Runery</small></div>
+    </section>
+
+    <section class="syntax wrap" aria-labelledby="syntax-title">
+      <h2 id="syntax-title">Compact syntax and <em>reusable geometry.</em></h2>
+      <p>Draw one stem. Use it twice for H and once for I. Drag the slider to adjust all six serifs together.</p>
+      <div class="comparison">
+        <div class="demo">
+          <div id="word"></div>
+          <div class="controls">
+            <label for="reach">Serif reach <output for="reach">60</output></label>
+            <input type="range" id="reach" min="24" max="80" step="4" value="60">
+          </div>
+        </div>
+        <div class="source">
+          <h3>Runery <button class="copy" type="button" data-target="drawing">Copy JS</button></h3>
+          <pre aria-label="Runery drawing instructions for HI"><code id="drawing"></code></pre>
+        </div>
+        <div class="source">
+          <h3>SVG <button class="copy" type="button" data-target="svg-source">Copy SVG</button></h3>
+          <pre aria-label="Full SVG for HI"><code id="svg-source"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="annesley" aria-labelledby="annesley-title">
+      <picture>
+        <source media="(max-width: 650px)" srcset="woodland-mobile.webp">
+        <img src="woodland.webp" alt="A golden fox and hare face each other beneath a crescent moon and arching oak branches." loading="lazy">
+      </picture>
+      <div class="book-title">
+        <small>Made with Runery</small>
+        <h2 id="annesley-title">Annesley</h2>
+        <p>The Fox &amp; the Hare</p>
+      </div>
+    </section>
+
+    <section class="lint wrap" aria-labelledby="lint-title">
+      <h2 id="lint-title">A custom <em>linting system</em></h2>
+      <p>Agents are bad at the details and make tons of tiny mistakes in letters. Runery finds and fixes them automatically.</p>
+      <div class="check-strip">
+        <h3><em>160+</em> built-in checks</h3>
+        <ul aria-label="Examples of geometry checks">
+          <li>Tangent breaks</li>
+          <li>Pinched joins</li>
+          <li>Self-intersections</li>
+          <li>Uneven stems</li>
+          <li>Curve reversals</li>
+          <li>Pair collisions</li>
+          <li>Collapsed handles</li>
+          <li>Stray pieces</li>
+        </ul>
+      </div>
+      <!-- Orchard Press trial, two independent drawings from oldstyle-test/joins.html. -->
+      <div class="lint-examples">
+        <!-- Controlled comparison based on Alder. Only the left join has a shelf. -->
+        <article aria-label="Letter K comparison">
+          <figure>
+            <svg aria-hidden="true" viewBox="103 -468 300 240"><g transform="scale(1 -1)"><path d="M122 581V99C122 36 112 30 40 24V0H296V24C226 30 214 36 214 99V328.630138H240L257 344.0L559 0.0H719V24.0C659 31.0 640 41.0 599 88.0L324 403.0L512 576.0C569 628.0 601 648.0 672 656.0V680.0H423V656.0C492 648.0 504 635.0 451 584.0L214 355.6181945800781V581.0C214 644.0 226 650.0 296 656.0V680.0H40V656.0C112 650.0 122 644.0 122 581.0Z"/><circle cx="227" cy="328.630138" r="21"/></g></svg>
+            <figcaption>Without Runery</figcaption>
+          </figure>
+          <figure>
+            <svg aria-hidden="true" viewBox="103 -468 300 240"><g transform="scale(1 -1)"><path d="M122 581V99C122 36 112 30 40 24V0H296V24C226 30 214 36 214 99V305.123291015625L257 344.0L559 0.0H719V24.0C659 31.0 640 41.0 599 88.0L324 403.0L512 576.0C569 628.0 601 648.0 672 656.0V680.0H423V656.0C492 648.0 504 635.0 451 584.0L214 355.6181945800781V581.0C214 644.0 226 650.0 296 656.0V680.0H40V656.0C112 650.0 122 644.0 122 581.0Z"/></g></svg>
+            <figcaption>With Runery</figcaption>
+          </figure>
+        </article>
+        <article aria-label="Letter Y comparison">
+          <figure>
+            <svg aria-hidden="true" viewBox="171 -397 300 240"><g transform="scale(1 -1)"><path d="M189 0H441V18C368 23 359 27 359 86V264H371L364 277L533 573L557 615C578 636 604 639 641 642V660H480V642C519 638 518 636 506 612C501 603 495 590 488 573L342 317L205 573C199 589 194 601 189 611C178 636 176 638 216 642V660H0V642C37 639 63 636 82 615L271 264V86C271 27 262 23 189 18Z"/><circle cx="368" cy="269" r="14"/></g></svg>
+            <figcaption>Without Runery</figcaption>
+          </figure>
+          <figure>
+            <svg aria-hidden="true" viewBox="188 -396 300 240"><g transform="scale(1 -1)"><path d="M291 258V99C291 36 281 30 209 24V0H465V24C395 30 383 36 383 99V269L557 560C602 633 626 649 684 656V680H460V656C542 649 549 632 514 568L371 306L218 582C189 637 194 649 265 656V680H5V656C61 650 72 640 114 567L291 258Z"/></g></svg>
+            <figcaption>With Runery</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Rebuild with node runery.mjs font apps/home/DreadfulPirate --strict --out apps/home/DreadfulPirate.woff2 -->
+    <section class="pirate" aria-labelledby="pirate-title">
+      <picture>
+        <source media="(max-width: 680px)" srcset="pirate-mobile.webp">
+        <img src="pirate.webp" alt="A woodcut of a pirate skull in a tricorn hat, crossed cutlasses and a ship flying the Jolly Roger." loading="lazy">
+      </picture>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <filter id="worn-ink" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" seed="17" result="grain"/>
+            <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="print"/>
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.91"/>
+            <feComposite in="print" operator="in"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="pirate-print">
+        <div class="pirate-ribbon">
+          <svg aria-hidden="true" viewBox="0 0 480 74">
+            <path fill="#79251a" d="M2 14Q31 -2 93 14L101 61Q48 46 5 60L30 33ZM478 14Q449 -2 387 14L379 61Q432 46 475 60L450 33Z"/>
+            <path fill="#431a0f" d="M56 52L93 70V40H56ZM424 52L387 70V40H424Z"/>
+            <path fill="#962719" d="M56 8 Q232 23 424 8V54 Q227 69 56 54Z"/>
+          </svg>
+          <small>Made with Runery</small>
+        </div>
+        <h2 id="pirate-title">Dreadful <span>Pirate</span></h2>
+        <svg class="pirate-swash" aria-hidden="true" viewBox="0 0 350 65">
+          <path d="M2 60C48 21 202 -10 298 6Q364 16 341 48C351 13 279 21 237 27L251 30 216 38 222 43 186 62 196 39 183 40 187 34Q87 34 2 60" fill="#962719"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="curves ampersand wrap" aria-labelledby="curves-title">
+      <h2 id="curves-title">Smoother <em>Bézier curves</em></h2>
+      <p>Agents are getting better at drawing, but they still tend to create rough, ugly Bézier curves. Runery catches these mistakes and smooths them out with a lot of fancy math.</p>
+      <div class="curve-pair">
+        <figure>
+          <figcaption>Before <span>14 warnings</span></figcaption>
+          <img src="amp-before.svg" alt="Ampersand with uneven curvature around the upper loop, lower bowl and tail.">
+        </figure>
+        <figure>
+          <figcaption>With Runery <span>0 warnings</span></figcaption>
+          <img src="amp-after.svg" alt="The same ampersand with smoother curves in both loops and the tail.">
+        </figure>
+      </div>
+      <div class="equation">
+          <math display="block" aria-label="Signed curvature equals x prime times y double prime minus y prime times x double prime, divided by speed cubed">
+            <mrow><mi>κ</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac>
+              <mrow><mi>x′</mi><mi>y″</mi><mo>−</mo><mi>y′</mi><mi>x″</mi></mrow>
+              <msup><mrow><mo>(</mo><msup><mi>x′</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y′</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup>
+            </mfrac>
+          </math>
+        <div>
+          <p>Runery measures signed curvature κ along the outline. The tighter the bend, the longer the red line. Sudden jumps in length reveal where the curve needs smoothing.</p>
+          <small>Our mathematical formulas are heavily inspired by the work of <a href="https://levien.com/phd/thesis.pdf" title="From Spiral to Spline — PhD thesis (PDF)">Raph Levien</a>.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="woodhouse" aria-labelledby="woodhouse-title">
+      <h2 id="woodhouse-title">
+        <picture>
+          <source media="(max-width: 650px)" srcset="gallery/Woodhouse-mobile.svg">
+          <img loading="lazy" src="gallery/Woodhouse.svg" alt="Woodhouse">
+        </picture>
+      </h2>
+    </section>
+
+    <section class="kerning wrap" id="kerning" aria-labelledby="kern-title">
+      <h2 id="kern-title">Automatic <em>kerning</em></h2>
+      <p>Runery measures the space between letter shapes and adjusts each pair to fit. In Younge, it kerned 5,093 pairs in 0.13 seconds.</p>
+      <figure>
+        <div class="kern-stage">
+          <svg role="img" aria-label="AWAY set in Younge. Runery tightens AW by 188 units, WA by 181 and AY by 166." preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <figcaption>
+          <span>Younge · Font units</span>
+          <button type="button" aria-label="Replay kerning animation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>
+            Replay
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="parametric wrap" id="parametric" aria-labelledby="parametric-title">
+      <h2 id="parametric-title">Parametric <em>typography.</em></h2>
+      <p>Change one measurement and Runery redraws every letter that uses it. Drag the sliders to reshape Younge.</p>
+      <div class="motion-proof">
+        <svg role="img" aria-label="Motion set in Younge" viewBox="-2000 -790 4000 880">
+          <path class="motion-guides" d="M-2000 -700H2000 M-2000 0H2000"/>
+          <path class="motion-height" d="M-2000 0H2000"/>
+          <path class="motion-ink" fill="#101010"/>
+        </svg>
+      </div>
+      <div class="motion-tools">
+        <div class="motion-sliders"></div>
+        <button type="button" aria-label="Reset typeface settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/>
+          </svg>
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <section class="foundations wrap" aria-labelledby="foundations-title">
+      <h2 id="foundations-title">Foundation <em>fonts.</em></h2>
+      <p>Give your agent a head start with a foundation font, or let it draw every letter from scratch.</p>
+      <div class="foundation-grid">
+        <img loading="lazy" src="gallery/Musgrove.svg" alt="Musgrove — connected script">
+        <img loading="lazy" src="gallery/Tilney.svg" alt="Tilney — geometric sans">
+        <img loading="lazy" src="gallery/Harville.svg?v=2" alt="Harville — humanist sans">
+        <img loading="lazy" src="gallery/Ferrars.svg" alt="Ferrars — Roman serif">
+        <img loading="lazy" src="gallery/Yates.svg" alt="Yates — monospaced">
+        <img loading="lazy" src="gallery/Younge.svg" alt="Younge — editorial serif">
+      </div>
+    </section>
+
+    <section class="tips wrap" id="limitations" aria-labelledby="tips-title">
+      <h2 id="tips-title">Limitations &amp; Tips</h2>
+      <ul>
+        <li>
+          <h3>Plan on a few redraws</h3>
+          <p>Good fonts are extremely difficult to make and require lots of care. A single prompt is still not going to get you a perfect result.</p>
+        </li>
+        <li>
+          <h3>Use a frontier model</h3>
+          <p>Runery helps good models be better designers. It doesn't make bad models good at typeface design. Good letters currently require frontier models. I've been having the best luck with GPT Astra. Claude Opus is fine, but seems to struggle more than Astra currently.</p>
+        </li>
+        <li>
+          <h3>Start with a specimen</h3>
+          <p>For maximally creative and unique designs, I often start with image generation of a type specimen sheet. Image models still have far more creativity than non-image models.</p>
+        </li>
+        <li>
+          <h3>Tested mostly on Western character sets</h3>
+          <p>Runery has not been properly put through its paces on non-western, non-english characters.</p>
+        </li>
+        <li>
+          <h3>Scripts are hard</h3>
+          <p>I've worked very hard to make Runery improve script typeface design from agents but they're still really bad at it! It takes a ton of work to get a really nice one.</p>
+        </li>
+      </ul>
+      <div class="font-shops">
+        <h3>Buy better fonts from real human designers</h3>
+        <ul>
+          <li><a href="https://simplebits.shop/collections/fonts" target="_blank" rel="noopener">SimpleBits</a></li>
+          <li><a href="https://nickylaatz.com" target="_blank" rel="noopener">Nicky Laatz</a></li>
+          <li><a href="https://www.hoodfonts.com" target="_blank" rel="noopener">HoodFonts</a></li>
+          <li><a href="https://setsailstudios.com/shop/" target="_blank" rel="noopener">Set Sail Studios</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Runery was created by <a href="https://secondfret.net" target="_blank" rel="noopener">Josh Johnson</a></footer>
+</body>
+</html>

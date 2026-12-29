@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "reach": 50,
+    "cup": 7,
+    "asymmetry": 0.3,
+    "flag": 44,
+    "tailLength": 0.8,
+    "fourForm": "open",
+    "shoulderJoin": 12
+  }
+}

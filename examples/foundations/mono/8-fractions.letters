@@ -1,0 +1,20 @@
+# Fractions. Figures drawn at their own size, so the weight and counters fit half a cell.
+# qw is the pen of a small figure. It follows the weight until the cell runs out of room.
+let qw=$(min(thick*.54+14,mono*.118)) qh=$(qw*thin/thick*.97) qH=$(cap*.47) qW=$(mono*.34) qL=$(mono*.03) qR=$(mono-qL-qW) qT=$(cap-qH)
+
+# l and b place the left and the foot of a figure. Rounds pass the lines by five units.
+_slash: params run=$(mono*.24); slash=post($(mid-run),0,$(mid+run),$cap,weight=$(qw*.92))
+_small1: params l=$qL b=$qT w=$qw at=$(l+qW*.66) t=$(b+qH) tip=$(l+qW*.1) y=$(t-qH*.19) low=$(y-qh*1.14); stem=_post(at=$at,low=$b,high=$t,w=$w); flag=fill $at,$t $(at-w/2-3),$t $tip,$y $tip,$low $at,$(low+(at-tip)*(t-y)/(at-w/2-3-tip))
+# Both sides of the neck leave the foot on slope s, never steeper than .9, so the corner on
+# the left stays a corner in a narrow cell. u and v keep the curvature of the bowl above.
+_small2: params l=$qR b=0 w=$qw h=$qh r=$(l+qW) t=$(b+qH+5) y=$(b+qH*.71) c=$((l+r)/2) i=$(l+w) j=$(r-w) d=$(t-h) f=$(b+h*.8) g=$(b+h) s=$(min(.9,.62*(y-f)/(j-l))) e=$(l+(w*.97*hypot(1,s)+g-f)/s) u=$(min((y-f-s*(j-l))*.92,k*(d-y)*sqrt(.45*(j-l)/((1-k)*(j-c))))) v=$(min((y-g-s*(r-e))*.92,k*(t-y)*sqrt(.5*(r-e)/((1-k)*(r-c))))); figure=path M $l,$b L $l,$f C $(l+(j-l)*.55),$(f+s*(j-l)*.55) $j,$(y-u) $j,$y C $j,$(y+(d-y)*k) $(c+(j-c)*k),$d $c,$d C $(c-(c-i)*k),$d $i,$(y+(d-y)*k) $i,$y L $l,$y C $l,$(y+(t-y)*k) $(c-(c-l)*k),$t $c,$t C $(c+(r-c)*k),$t $r,$(y+(t-y)*k) $r,$y C $r,$(y-v) $(e+(r-e)*.5),$(g+s*(r-e)*.5) $e,$g L $r,$g L $r,$b Z
+# m is the waist, u and v the centers of the two bowls, n the corner between them.
+# p and q carry the curvature of each bowl into that corner.
+_small3: params l=$qL b=$qT w=$qw h=$qh r=$(l+qW) a=$(r-qW*.05) t=$(b+qH+5) o=$(b-5) m=$(b+qH*.53) u=$((t+m-h/2)/2) v=$((o+m+h/2)/2) c=$((l+a)/2) z=$((l+r)/2) n=$(r-max(w*.62,qW*.17)) p=$(min((u-m)*.62,k*(t-u)*.9*sqrt(.47*(a-n)/((1-k)*(a-c))))) q=$(min((m-v)*.62,k*(v-o)*.9*sqrt(.47*(r-n)/((1-k)*(r-z))))); figure=path M $l,$u C $l,$(u+(t-u)*k) $(c-(c-l)*k),$t $c,$t C $(c+(a-c)*k),$t $a,$(u+(t-u)*k) $a,$u C $a,$(u-p) $(n+(a-n)*.53),$(m+(u-m)*.22) $n,$m C $(n+(r-n)*.53),$(m-(m-v)*.22) $r,$(v+q) $r,$v C $r,$(v-(v-o)*k) $(z+(r-z)*k),$o $z,$o C $(z-(z-l)*k),$o $l,$(v-(v-o)*k) $l,$v L $(l+w),$v C $(l+w),$(v-(v-o-h)*k) $(z-(z-l-w)*k),$(o+h) $z,$(o+h) C $(z+(r-w-z)*k),$(o+h) $(r-w),$(v-(v-o-h)*k) $(r-w),$v C $(r-w),$(v+(m-h/2-v)*k) $(z+(r-w-z)*k),$(m-h/2) $z,$(m-h/2) L $(l+qW*.34),$(m-h/2) L $(l+qW*.34),$(m+h/2) L $c,$(m+h/2) C $(c+(a-w-c)*k),$(m+h/2) $(a-w),$(u-(u-m-h/2)*k) $(a-w),$u C $(a-w),$(u+(t-h-u)*k) $(c+(a-w-c)*k),$(t-h) $c,$(t-h) C $(c-(c-l-w)*k),$(t-h) $(l+w),$(u+(t-h-u)*k) $(l+w),$u Z
+# The counter runs parallel to the slant. s is its slope and i its corner on the bar. The bar
+# keeps its height at every cap height, so the stem below it reads as a foot and not a spur.
+_small4: params l=$qR b=0 w=$(min(qw,mono*.098)) h=$(w*thin/thick*.97) r=$(l+qW) t=$(b+qH) at=$(l+qW*.7) j=$(at-w/2) y=$(b+66) g=$(y+h) f=$(g-h*.1) s=$((t-f)/(j+w*.16-l)) i=$(l+(g-f)/s+w*.92*hypot(1,s)/s); figure=path M $j,$b L $j,$y L $l,$y L $l,$f L $(j+w*.16),$t L $(at+w/2),$t L $(at+w/2),$g L $r,$g L $r,$y L $(at+w/2),$y L $(at+w/2),$b Z M $j,$g L $j,$(g+(j-i)*s) L $i,$g Z
+
+½: slash=_slash; one=_small1; two=_small2
+¼: slash=_slash; one=_small1; four=_small4
+¾: slash=_slash; three=_small3; four=_small4

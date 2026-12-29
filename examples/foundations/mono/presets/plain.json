@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "name": "mono",
+  "values": {
+    "weight": 76, "squareness": 0.565, "contrast": 0.06, "aForm": "single", "rForm": "plain",
+    "lForm": "hook", "oneForm": "plain", "fourForm": "open", "tailForm": "short", "mVertex": 0.12
+  }
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- runery-icon -->
+<title>Runery · Docs</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#000;--paper:#fff;--soft:#fff;--line:#d4d4d4;--dim:#606060;--link:#b90000;--accent:#f00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+button,input{color:inherit;font:inherit}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);gap:18px}
+header div,header nav,.flex{display:flex;align-items:center;gap:18px}
+header nav{font-size:14px;font-weight:500;gap:30px}
+header b{font-size:25px;letter-spacing:-1.3px;display:flex;align-items:center;gap:9px}
+header .runery-logo{width:124px;height:auto}
+header .title{border-left:1px solid var(--line);padding-left:18px;color:var(--dim);font-size:15px}
+main{height:calc(100dvh - 76px);display:grid;grid-template-columns:clamp(278px,24vw,365px) auto}
+aside{display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--line);padding-top:26px;min-width:0}
+#filter{margin:0 24px 14px;position:relative}
+#filter svg{position:absolute;left:13px;top:13px;width:18px;color:var(--dim);pointer-events:none}
+input{width:100%;background:white;border:1px solid #ccc;border-radius:7px;padding:10px 36px 10px 40px;font-size:15px}
+kbd{background:var(--soft);color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 5px;font:13px/1.45 var(--mono);position:absolute;right:11px;top:12px;pointer-events:none}
+input:focus+kbd,input:not(:placeholder-shown)+kbd{display:none}
+#results{overflow:auto;padding:0 16px 42px}
+summary{cursor:pointer;font-size:14px;font-weight:600;padding:12px 10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--dim);float:right;font:16px var(--mono)}
+details[open]>summary:after{content:'−'}
+details+details{border-top:1px solid var(--line)}
+details{padding-bottom:5px}
+#results a{display:block;padding:7px 12px 7px 23px;border-radius:6px;font:14px/1.4 var(--mono);overflow-wrap:anywhere}
+#results a:hover{color:var(--link)}
+#results a[aria-current]{color:var(--ink);background:#fff;box-shadow:inset 3px 0 var(--accent);font-weight:600}
+#count{margin:0 27px 10px;font-size:13px;color:var(--dim)}
+#view{overflow:auto;min-width:0}
+article{max-width:1010px;margin:0 auto;padding:clamp(32px,5vw,72px) clamp(25px,6vw,88px) 60px}
+.hint{font:12px/1.5 var(--mono);letter-spacing:.045em;color:var(--dim);text-transform:uppercase}
+h1{margin:20px 0 16px;letter-spacing:-.035em;font-weight:600;font-size:clamp(39px,5.2vw,78px);line-height:1.08;overflow-wrap:anywhere}
+#overview{display:flex;gap:24px;align-items:center;justify-content:space-between}
+#overview>div{min-width:0}
+figure{margin:16px 0 0;flex:0 0 25%;min-width:90px;max-width:215px;text-align:center}
+figure img{width:100%;height:132px;object-fit:contain}
+figure a{font:12px/1.4 var(--mono);color:var(--dim)}
+figure a:hover{text-decoration:underline}
+.mobile-links{display:none}
+#intro{font-size:clamp(17px,1.5vw,21px);line-height:1.52;letter-spacing:-.018em;max-width:65ch;color:#363636;margin:0}
+#intro a,pre a{color:var(--link)}
+pre a:hover{text-decoration:underline;text-underline-offset:3px}
+h2{font-size:17px;letter-spacing:-.03em;font-weight:580;margin:0}
+.section{margin-top:30px}
+.flex{justify-content:space-between}
+pre{font:14px/1.72 var(--mono);tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;padding:20px 23px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+#sig{background:transparent;border:1px solid var(--line)}
+#topic{color:var(--link)}#module{font:13px var(--mono);color:var(--dim);margin-top:18px;overflow-wrap:anywhere}
+.copy{border:0;background:none;color:var(--link);padding:5px 0;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px}
+.string{color:#005673}.keyword{color:#1c1c1c;font-weight:600}.number{color:#b90000}.comment{color:#606060}
+#next{margin-top:36px;border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap;font:14px var(--mono);overflow-wrap:anywhere}
+#next a{max-width:100%}
+#menu{display:none}
+#related{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;color:var(--link);font:14px var(--mono)}
+#related a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .mobile-links{display:flex;gap:24px;padding:10px 26px 22px;border-top:1px solid var(--line);font-size:14px}
+ #overview{display:block}figure{max-width:100%;display:flex;justify-content:center;gap:18px;align-items:center;border-block:1px solid var(--line);padding:14px 0}figure img{height:85px;width:55%}figure a{text-align:left}
+ header{height:64px;padding:0 20px}header .title,header nav{display:none}
+ #menu{display:block;color:var(--link);background:transparent;border:0;font-weight:500;font-size:15px;cursor:pointer}
+ main{display:block;height:auto}aside{display:none;background:var(--paper);position:fixed;inset:64px 0 0;border:0;padding-top:18px;z-index:1}
+ body.menu aside{display:flex}body.menu{overflow:hidden}body.menu #view{visibility:hidden}
+ article{padding:32px 20px 46px}h1{font-size:clamp(31px,9vw,50px)}
+ pre{font-size:13px;padding:15px 13px;line-height:1.65}#intro{font-size:17px}input{font-size:16px}
+}
+@media print{header,aside,#menu,#next,.copy{display:none}main,#view{display:block;overflow:visible;height:auto}article{padding:0}}
+</style>
+</head>
+<body>
+<header>
+<div><b><!-- runery-logo --></b><span class="title">Docs</span></div>
+<nav><a href="Runery.html">Studio ↗</a><span class="hint">v/*__VERSION__*/</span></nav>
+<button id="menu" aria-controls="sidebar" aria-expanded="false">Search Docs</button>
+</header>
+<main>
+<aside id="sidebar">
+<div id="filter">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+<input id="q" type="search" autocomplete="off" placeholder="Search Docs" aria-label="Search Docs"><kbd>/</kbd>
+</div>
+<div id="count" aria-live="polite"></div>
+<nav id="results" aria-label="Documentation entries"></nav>
+<nav class="mobile-links"><a href="Runery.html">Studio ↗</a></nav>
+</aside>
+<div id="view">
+<article>
+<div class="hint" id="topic"></div>
+<div id="overview"><div>
+<h1 id="name" tabindex="-1"></h1>
+<p id="intro"></p>
+<div id="module"></div></div>
+<figure id="preview" hidden><img id="drawing" alt=""><a id="download">SVG ↓</a></figure></div>
+<div class="section"><h2 id="signature-title">Signature</h2><pre id="sig"></pre></div>
+<div class="section" id="sample"><div class="flex"><h2>Example</h2><button class="copy" id="copy">Copy code</button></div><pre id="code"></pre><details><summary>Show output</summary><pre id="output"></pre></details></div>
+<div class="section" id="see"><h2>Related</h2><div id="related"></div></div>
+<nav class="flex" id="next" aria-label="Adjacent entries"></nav>
+</article></div>
+</main>
+<script>
+const rows=/*__INDEX__*/
+</script>
+<script>
+const el=id=>document.getElementById(id)
+const previews=/*__IMAGES__*/
+const entries=new Map(rows.map(r=>[r.name,r]))
+const byTopic=[...new Set(rows.map(r=>r.category))]
+const narrow=matchMedia('(max-width:760px)')
+const current=()=>entries.get(location.hash.slice(1).replaceAll('%20',' '))||rows[0]
+const text=(id,t)=>{el(id).textContent=t}
+const link=(r,label=r.name)=>{const a=document.createElement('a');a.href='#'+r.name;a.textContent=label;return a}
+const toggle=open=>{
+  document.body.classList.toggle('menu',open)
+  el('menu').setAttribute('aria-expanded',String(open))
+  text('menu',open?'Close':'Search Docs')
+  if(open)el('q').focus()
+}
+const search=()=>{
+  const selected=current(),query=el('q').value.trim(),q=query.toLowerCase()
+  const rank=({name})=>{
+    const lower=name.toLowerCase()
+    if(name===query)return 0
+    if(lower===q)return 1
+    if(lower.split('.').at(-1)===q)return 2
+    if(lower.startsWith(q))return 3
+    if(lower.includes(q))return 4
+    return 5
+  }
+  const results=el('results'),previous=results.scrollTop
+  const open=new Set([...results.querySelectorAll('details[open] summary')].map(s=>s.textContent))
+  results.replaceChildren()
+  const hit=r=>[r.name,r.entry,r.summary,r.category].some(s=>s.toLowerCase().includes(q))
+  const matches=rows.filter(hit)
+  const groups=q?['Results']:byTopic
+  text('count',q?(matches.length?matches.length+' matches':'No matches. Try “curve” or “weight”.'):rows.length+' entries')
+  for(const title of groups){
+    let list=matches.filter(r=>q||r.category===title)
+    if(q)list=list.sort((a,b)=>rank(a)-rank(b))
+    if(!list.length)continue
+    const group=document.createElement('details')
+    const summary=document.createElement('summary')
+    summary.textContent=title
+    group.open=!!q||selected.category===title||open.has(title)
+    group.append(summary)
+    for(const row of list){
+      const a=link(row)
+      if(row===selected)a.setAttribute('aria-current','page')
+      group.append(a)
+    }
+    results.append(group)
+  }
+  if(!q){
+    results.scrollTop=previous
+    results.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+  }
+}
+function render(){
+  const row=current(),idx=rows.indexOf(row)
+  text('name',row.name)
+  document.title=row.name+' · Runery Docs'
+  text('topic',row.category+'   /   '+row.kind)
+  text('intro',row.summary)
+  text('module',row.entry)
+  text('signature-title',row.kind==='Command'?'Usage and options':'Signature')
+  el('sample').querySelector('details').hidden=!row.output
+  const preview=previews[row.name]
+  el('preview').hidden=!preview
+  if(preview){
+    el('drawing').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(preview.image)
+    el('drawing').alt=preview.caption
+    el('download').href=el('drawing').src
+    el('download').download=row.name+'.svg'
+    el('download').setAttribute('aria-label','Download '+preview.caption+' as SVG')
+  }
+  const see=new Set()
+  const sig=el('sig')
+  sig.replaceChildren()
+  for(const token of row.signature.split(/([A-Za-z_$][\w$]*)/g)){
+    const item=entries.get(token)
+    if(item && item!==row && /^[A-Z]/.test(token) && token.length>1){
+      see.add(item)
+      sig.append(link(item))
+    }else sig.append(token)
+  }
+  el('sample').hidden=!row.example
+  el('sample').querySelector('details').open=false
+  const code=el('code')
+  code.replaceChildren()
+  if(row.example){
+    text('output',row.output)
+    for(const token of row.example.split(/(\/\/[^\n]*|'[^']*'|\b(?:import|from|return|const|let|new)\b|\b\d+(?:\.\d+)?\b)/g)){
+      const kind=token.startsWith('//')?'comment':token.startsWith("'")?'string':/^(import|from|return|const|let|new)$/.test(token)?'keyword':/^\d/.test(token)?'number':''
+      if(!kind)code.append(token)
+      else{const span=document.createElement('span');span.className=kind;span.textContent=token;code.append(span)}
+    }
+  }
+  text('copy',row.kind==='Command'?'Copy command':'Copy code')
+  const base=row.name.split('.')[0]
+  for(const other of rows)if(other!==row && (other.name.startsWith(base+'.') || row.example && row.example===other.example)) see.add(other)
+  el('see').hidden=!see.size
+  el('related').replaceChildren(...[...see].map(r=>link(r)))
+  const prev=rows[(idx+rows.length-1)%rows.length], next=rows[(idx+1)%rows.length]
+  el('next').replaceChildren(link(prev,'← '+prev.name),link(next,next.name+' →'))
+  toggle(false)
+  el('view').scrollTop=0
+  window.scrollTo(0,0)
+  search()
+}
+el('copy').onclick=async()=>{
+  try { await navigator.clipboard.writeText(current().example); text('copy','Copied') }
+  catch{window.getSelection().selectAllChildren(el('code'));text('copy','Code selected')}
+}
+el('menu').onclick=()=>toggle(!document.body.classList.contains('menu'))
+el('q').oninput=search
+el('results').addEventListener('click',e=>{if(e.target.closest('a')) toggle(false)})
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&e.target!==el('q')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();if(narrow.matches)toggle(true);el('q').focus()}
+  if(e.key==='Escape'){toggle(false);el('q').value='';el('q').blur();search()}
+  if(e.target===el('q')&&(e.key==='Enter'||e.key==='ArrowDown')){
+    e.preventDefault()
+    const a=el('results').querySelector('a')
+    if(e.key==='Enter')a?.click()
+    else a?.focus()
+  }
+})
+narrow.addEventListener('change',()=>toggle(false))
+window.addEventListener('hashchange',render)
+render()
+</script>
+</body>
+</html>

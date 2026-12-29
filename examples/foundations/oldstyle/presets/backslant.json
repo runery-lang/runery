@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "slant": -4,
+    "stress": 28,
+    "ascender": 796,
+    "dotLift": 24,
+    "splay": 0.4
+  }
+}

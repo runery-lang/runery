@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "uForm": "round",
+    "roundness": 0.96,
+    "stress": 20,
+    "reach": 36,
+    "asymmetry": 0.06,
+    "flag": 24,
+    "aperture": 12,
+    "zeroForm": "dotted"
+  }
+}

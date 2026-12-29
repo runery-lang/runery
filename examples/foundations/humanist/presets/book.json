@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "weight": 78,
+    "contrast": 0.24,
+    "stress": 0.18,
+    "xHeight": 468,
+    "ascender": 762,
+    "descender": 246,
+    "classic": 0.75,
+    "penCut": 0.2,
+    "flare": 4,
+    "gForm": "double",
+    "eSlope": 0.06,
+    "spacing": 1.04
+  }
+}

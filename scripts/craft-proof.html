@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runery · Serif review</title>
+<style>
+*{box-sizing:border-box}body{--ink:#000;--paper:#fff;--rust:#bd0000;--line:1px solid #d4d4d4;margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Georgia,serif}
+main{width:min(1220px,92vw);margin:24px auto 80px}
+header,nav,.row,.head,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:3px double;padding:0 0 14px}strong{font-size:25px}
+small,button,label,summary,select,.eyebrow,footer{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase}
+small,summary,.eyebrow,a{color:var(--rust)}nav{margin:20px 0 24px;justify-content:flex-start}
+button,select,input{padding:8px 12px;border:var(--line);background:none;color:inherit;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+input{font:19px Georgia;width:min(17em,100%);border:none;border-bottom:1px solid var(--ink)}svg{width:100%;display:block;fill:currentColor;overflow:visible}
+article{min-width:0}.head{padding-top:14px;border-top:var(--line)}.hero{padding:9px 0 0}.headline svg{max-height:185px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:4%}.abc{margin:20px 0}.abc svg{max-height:96px}
+.micro{margin:14px 0}.mini{margin:10px auto}.mini svg{max-height:34px}
+#notice{color:var(--rust)}.toolbar{padding:10px 0;border-block:var(--line);margin:18px 0}
+.panel{border-top:var(--line);margin-top:20px;padding:14px 0}details{border-top:var(--line);padding:14px 0}p{max-width:78ch}h2{font:normal 30px Georgia;margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;max-height:50vh;overflow:auto}
+meter{accent-color:#000;width:100%}.measure{display:grid;grid-template-columns:115px 1fr 52px;gap:12px;align-items:center;font:13px/2 ui-monospace,monospace}
+footer{padding-top:15px;border-top:3px double}table{border-collapse:collapse;width:100%;font:13px/1.6 ui-monospace,monospace}td,th{border-bottom:var(--line);text-align:left;padding:6px;overflow-wrap:anywhere}th{font-weight:700}#reveal{margin-left:auto}#review{font:14px/1.55 system-ui,sans-serif}.score{font-size:34px}.overlay{stroke:#bd0000;stroke-width:5;fill:none}.density{filter:blur(3px)}
+@media(max-width:760px){.columns{grid-template-columns:1fr;gap:18px}.measure{grid-template-columns:96px 1fr 48px}.head{gap:8px}#reveal{margin-left:0}nav{gap:8px}button,label,small,summary,.eyebrow,select,footer{font-size:10px}td,th{font-size:11px;padding:4px}table{table-layout:fixed}}
+#ballot{border-bottom:var(--line);margin-bottom:16px;padding-bottom:16px}#tests{display:flex;gap:12px;flex-wrap:wrap}#tests label{display:grid;gap:4px;font-size:11px}#voteStatus{color:var(--rust)}.reading svg{margin:12px 0}.reading{padding:10px 0}
+</style>
+<main><header><strong>Runery</strong><small>Serif study &nbsp; / &nbsp; A–Z &nbsp; a–z</small><span id=status class=eyebrow></span></header>
+<nav><label for=sample>Set text</label><input id=sample maxlength=50 value="Hamburgevons" spellcheck=false><button id=flip>Swap</button><button id=reveal>Reveal results</button></nav>
+<div id=notice role=status></div>
+<div id=ballot hidden>
+<p>Which sample feels more coherent, reads more evenly and better captures the brief? Try plain words before looking at the results.</p>
+<div id=tests></div><p id=voteStatus aria-live=polite></p>
+<button id=saveVotes>Save review</button>
+</div>
+<div id=hero></div>
+<div class="row toolbar"><label for=mode>Inspect</label><select id=mode><option>Outlines</option><option>Stroke widths</option><option>Alignment</option><option>Curvature jumps</option><option>Optical color</option></select>
+<button data-test="minimum">minimum</button><button data-test="AHVWX">AHVWX</button><button data-test="GRtkw">GRtkw</button><button data-test="Ilji">Ilji</button><button data-test="Hamburgevons">Reset</button></div>
+<div id=legend></div><div id=proof></div><div id=review></div>
+<footer><span>Upright serif &nbsp; / &nbsp; Technical checks passed</span><a href="sheet.png">Sheet</a><a href="report.json">Measurements</a></footer></main>
+<script>
+const data=/*DATA*/null,$=id=>document.getElementById(id)
+let visible=data.length===1,columns=data.length===2
+const choices=['Coherence','Rhythm','Brief fit','Recognition']
+const votes={},firstOrder=data.map(r=>r.name)
+$('ballot').hidden=!columns
+const record=()=>JSON.stringify({firstOrder,votes,revealed,words:$('sample').value},null,2)
+let revealed=false
+function ballot(){
+ if(!columns)return
+ $('tests').innerHTML=choices.map((name,i)=>'<label>'+name+'<select data-vote="'+i+'"><option value="">Choose</option><option>A</option><option>B</option><option>Tie</option></select></label>').join('')
+ document.querySelectorAll('[data-vote]').forEach(select=>{
+ const name=choices[select.dataset.vote], v=votes[name]
+ if(v)select.value=v.winner==='Tie'?'Tie':data[0].name===v.winner?'A':'B'
+ select.onchange=()=>{
+ if(!select.value)delete votes[name]
+ else votes[name]={winner:select.value==='Tie'?'Tie':data[select.value==='A'?0:1].name,blind:!revealed,word:$('sample').value}
+ $('voteStatus').textContent=Object.keys(votes).length+' of 4 recorded locally'
+ }
+ })
+}
+$('saveVotes').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([record()],{type:'application/json'}))
+ a.download='serif-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+ballot()
+document.querySelectorAll('#hero,#proof,#review').forEach(el=>el.classList.toggle('columns',columns))
+$('flip').hidden=!columns
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const legends=['','Orange sections show horizontal ink spans at 21 heights. Oblique stroke scores use local normal thickness.','Orange lines show the baseline, x-height and cap height.','Larger rings indicate larger changes in curvature at tangent joins. Corners are excluded.','Blur the outlines to compare word texture and local dark spots.']
+function line(r,s,mode=0){
+ let x=0,p='',paths='',detail=''
+ const color='#bd0000'
+ for(const k of s){
+  const g=r.glyphs[k]
+  x+=r.pairs[p+k]||0
+  paths+='<g transform="translate('+x+')">'+g.paths.map(d=>'<path d="'+d+'"/>').join('')+'</g>'
+  if(mode===1)for(const [y,...bands] of g.rows)for(const [a,b] of bands)detail+='<path d="M'+(x+a)+' '+y+'H'+(x+b)+'"/>'
+  if(mode===3)for(const j of g.jumps)detail+='<circle cx="'+(x+j.at[0]+g.shift)+'" cy="'+j.at[1]+'" r="'+(6+Math.min(35,Math.sqrt(j.delta)*6))+'"/>'
+  x+=g.advance;p=k
+ }
+ if(mode===2)for(const y of [0,r.cap,r.x])detail+='<path d="M0 '+y+'H'+x+'"/>'
+ return '<svg role="img" aria-label="'+s+'" viewBox="-30 -850 '+(x+60)+' 1140"><g transform="scale(1 -1)"><g class="'+(mode===4?'density':'')+'">'+paths+'</g><g class="overlay">'+detail+'</g></g></svg>'
+}
+function render(){
+ const raw=$('sample').value,clean=raw.replace(/[^A-Za-z ]/g,''),s=clean.trim()||'Hamburgevons',mode=$('mode').selectedIndex
+ $('notice').textContent=clean===raw?'':'Only letters and spaces are supported.'
+ $('legend').textContent=legends[mode]
+ $('reveal').textContent=visible?'Hide results':'Reveal results'
+ $('status').textContent=columns?(visible?'Comparison':'Blind review'):'Single proof'
+ $('hero').innerHTML=data.map((r,i)=>'<article><div class="head"><small>'+String.fromCharCode(65+i)+(visible?' / '+r.name:'')+'</small>'+(visible?'<small>'+r.profile+' · '+r.score+' / 100</small>':'')+'</div><div class="headline">'+line(r,s,mode)+'</div></article>').join('')
+ $('proof').innerHTML=data.map(r=>{
+ const width=innerWidth<640?9:13
+ const abcs=['ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'].map(a=>'<div class="abc">'+a.match(new RegExp('.{1,'+width+'}','g')).map(t=>line(r,t)).join('')+'</div>').join('')
+ const para=['minimum   nonono   hue   minimum','clad  dad  modern  modem  Ill  PR  EF','The tide turned before dawn and a quiet','wind swept the bay We kept our watch','until the last ship vanished into the fog']
+ return '<article><div class="reading">'+line(r,'Black sails')+line(r,'storm and thunder')+line(r,'cutlass   anchor   bones')+'</div>'+abcs+'<div class="micro">'+line(r,'minimum   AVATAR   HOOH')+line(r,'Quick Jazz   WAVE   Typography')+'</div><div class="mini">'+para.map(t=>line(r,t)).join('')+'</div></article>'
+ }).join('')
+ $('review').innerHTML=visible?data.map(r=>'<article class="panel"><small>'+r.name+' / '+r.version+'</small><h2>'+r.score+' out of 100</h2><p>'+r.coverage+' of '+r.total+' measurements returned · '+r.technical.pairs+' pairs · '+r.reuse.linked+' / '+r.reuse.parts+' layers linked</p>'+r.gates.map(g=>'<p>Ceiling '+g.limit+' · '+(g.key||'family')+' · '+g.rule+'</p>').join('')+Object.entries(r.categories).map(([k,c])=>'<div class="measure"><span>'+k+'</span><meter max=100 value="'+c.score+'"></meter><span>'+c.score+'</span></div>').join('')+'<p>Compare forms by eye. The score measures agreement with a reference range and includes style-sensitive checks.</p><details><summary>'+r.issues.length+' review groups</summary><table><tr><th>Letters</th><th>Probe</th><th>Reading</th><th>Range</th></tr>'+r.issues.map(q=>'<tr title="'+q.tip+'"><td>'+q.key+'</td><td>'+q.rule+'</td><td>'+(q.value??'Missing')+'</td><td>'+q.min+' – '+q.max+'</td></tr>').join('')+'</table></details><details><summary>Runery source</summary><pre>'+esc(r.source)+'</pre></details></article>').join(''):'<p>Compare letter shapes, word spacing and reading texture before revealing the scores.</p>'
+}
+$('reveal').onclick=()=>{visible=!visible;revealed=true;render()}
+$('flip').onclick=()=>{data.reverse();ballot();render()}
+$('sample').oninput=$('mode').onchange=onresize=render
+document.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>{$('sample').value=b.dataset.test;render()})
+render()
+</script></html>

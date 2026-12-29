@@ -1,0 +1,21 @@
+# Runery Mono. Every drawing sits in one cell, in cell coordinates.
+# Change thick or contrast to retune the horizontal pressure, signs and dots.
+cap 700 x 520 asc 750 desc -190
+thick 84 thin $(round(thick*(1-contrast)*1000)/1000)
+mono 600 cell authored marks round dot $(round(ball)) bar $(round(sw*.94))
+
+# Controls. The generator rewrites only these measurements.
+let k=.575 contrast=.1 past=10 aperture=0 joint=0 axis=318 crossbar=0 slab=1 tail=1
+let dotScale=1 dotLift=0 signScale=1 mVertex=.36 wVertex=.64
+
+# Weights derived from the pen. Crowded letters lose weight faster than n.
+let hw=$(thick/2) hh=$(thin/2) cw=$(thick*1.05) dw=$(thick*.97) ink=$(thick-84)
+let mw=$(thick*(1-.0014*thick)) mh=$(min(thin,mw)*.96) sw=$(thick*(.9-.0007*thick)*signScale) ah=$(min(thin,thin*.3+x*.115))
+
+# Alignments across the cell. Bearings tighten a little as weight grows.
+let mid=$(mono/2) edge=$(mono*.12-ink*.3) nL=$(edge+hw) nR=$(mono-nL)
+let round=$(mono*.102-ink*.25) rx=$(mid-round) ry=$(x/2+past)
+let cedge=$(mono*.113-ink*.3) cL=$(cedge+cw/2) cR=$(mono-cL)
+let cround=$(mono*.085-ink*.2) crx=$(mid-cround) cry=$(cap/2+past)
+let top=$(x+past) lid=$(cap+past) floor=$(0-past) waist=$(cap*.52+crossbar)
+let ball=$((60+thick*.6)*dotScale)

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "oldstyle",
+  "values": {
+    "xHeight": 469,
+    "crossbar": 376,
+    "dotScale": 1.08,
+    "spacing": 0.92,
+    "aperture": -6
+  }
+}

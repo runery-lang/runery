@@ -1,0 +1,3 @@
+# Alternate constructions. Point a letter at one to select it, for example "a: _a_single".
+_a_single: stem=_stem(ct=$penCut,fb=$flare); bowl=_bowl(s=-1)
+_l_hooked: stem=_hook(far=$asc,turn=$(x*.24+ink*.2),run=$((96-ink*.1)*wide+thick*.8),rise=$(x*.05),bf=.42,ct=$penCut)

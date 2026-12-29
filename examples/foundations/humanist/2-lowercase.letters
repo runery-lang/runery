@@ -1,0 +1,53 @@
+# Lowercase. Coordinates start at the center of the main stem. Bearings are fitted.
+let al=$((234-ink*.34)*wide+thick*1.2) mn=$((203-ink*.38)*wide+mw) vx=$((148-ink*.06)*wide+thick*.42) wx=$((112-ink*.03)*wide+mw*.52)
+let sx=$((186-ink*.12)*wide+thick*1.9) dotY=$(x+ball/2+86+dotLift) tick=$(thin*nip*.6)
+
+# Two storeys. The arch comes over the stem, and the bowl leaves it with a slight drop.
+# so and si share the turn at the left between both quarters, outside and inside.
+# Balance the horizontal and vertical radii separately on the inside and outside.
+# The shared stem in æ has its own inset j and is reached at join on the lower return.
+# When a turn is taller than it is broad, bring the side nearer the baseline.
+_a_double: params l=$al t=$top h=$ah w=$thick foot=0 join=0 e=$(w/2-5) c=$(w/2) xc=$(0-l*.4) xi=$(0-l*.41) turn=$(t-x*.33) ex=$(0-l*.94) dr=$(x*.15-open*.3) tw=$(h*.62+w*.36) ez=$(ex+tw*sn) di=$(dr+tw*cs-h) po=$((c-xc)*k*sqrt(.4*dr/((t-turn)*(1-k)))) pi=$((0-c-xi)*k*sqrt(.4*di/((t-h-turn)*(1-k)))) room=$(clamp((.24-w/x)/.10,0,1)) arm=$(.64+room*.05) j=$e yj=$(x*.605) yl=$(x*.278) xb=$(0-l*.57) ox=$(xb+l+floor-yl) outer=$(yl+ox*.45+min(0,ox)*.13) xd=$(0-l*.53) lo=$floor yk=$(yj-h*1.02) li=$(w*.99-l) eye=$(yl-x*.02) ix=$(xd-li+lo+h-eye) yi=$(eye+ix*.25+min(0,ix)*.21) y2=$(x*.135) y3=$(y2+h*1.12) js=.1 ql=$((xb+l)*k*(1-slant*.003)) qm=$((xd-li)*k*(1-slant*.004)) so=$(sqrt((yj-outer)/(outer-lo)/sqrt((l-e)*(1-arm)/(xb+l-ql)))) si=$(sqrt((yk-yi)/(yi-lo-h)/sqrt((0-li-j)*.27/(xd-li-qm)))) fu=$(1-slant*.004-max(0,full-1)*.8+min(0,slant)*.001+room*(.04+max(0,.86-so)*.52)) d2=$(y2-lo) d3=$(y3-lo-h) p2=$(ql*sqrt(.4*d2/((outer-lo)*(1-k*so*fu)))) p3=$(qm*sqrt(.4*d3/((yi-lo-h)*(1-k*si)))) t2=$(d2*.6/((0-e-xb-p2)*.48)) t3=$(d3*.6/((0-e-xd-p3)*.65)); arch=path M $c,$foot L $(0-c),$foot L $(0-c),$turn C $(0-c),$(turn+(t-h-turn)*k) $(xi+(0-c-xi)*k),$(t-h) $xi,$(t-h) C $(xi-pi),$(t-h) $(ez+.54*(xi-ez-pi)),$(t-h-.4*di) $ez,$(t-dr-tw*cs) L $ex,$(t-dr) C $(ex+.54*(xc-ex-po)),$(t-.4*dr) $(xc-po),$t $xc,$t C $(xc+(c-xc)*k),$t $c,$(turn+(t-turn)*k) $c,$turn Z; bowl=path M 0,$(yj+e*js) L $(0-e),$yj C $(0-e-(l-e)*arm),$(yj-(l-e)*arm*js) $(0-l),$(outer+(yj-outer)*k/so*fu) $(0-l),$outer C $(0-l),$(outer-(outer-lo)*k*so*fu) $(xb-ql),$lo $xb,$lo C $(xb+p2),$lo $(0-e-(0-e-xb-p2)*.48),$(lo+d2*.4) $(0-e),$y2 L $join,$(y2+(e+join)*t2) L $join,$(y3+(e+join)*t3) L $(0-e),$y3 C $(0-e-(0-e-xd-p3)*.65),$(lo+h+d3*.4) $(xd+p3),$(lo+h) $xd,$(lo+h) C $(xd-qm),$(lo+h) $li,$(yi-(yi-lo-h)*k*si) $li,$yi C $li,$(yi+(yk-yi)*k/si) $(0-j-(0-li-j)*.73),$(yk-(0-li-j)*.73*js) $(0-j),$yk L 0,$(yk+j*js) Z
+
+# r shares the branch of n, then reaches for one free cut.
+_arm: params t=$top w=$thick h=$thin e=$(w/2-5) xe=$(w/2+(122-ink*.1)*wide+w*.44) dep=$(x*.2-branch+max(0,ink)*.3) yo=$(t-dep) yi=$(yo-x*.27-max(0,ink)*.3) tw=$(h*.45+w*.58) ye=$(t-2) xi=$(xe-tw*sn*.7) yt=$(ye-tw*cs) c=$(w/2) u=$((xe-e)*.13) q=$((xe-e)*.5); arm=path M 0,$(yo-e*1.3) L $e,$yo C $(e+u),$(yo+u*1.3) $(xe-q),$(ye+q*.02) $xe,$ye L $xi,$yt C $(xi-(xi-c)*.56),$(yt+(xi-c)*.03) $c,$(yi+(yt-yi)*.62) $c,$yi L 0,$yi Z
+
+# A round bottom between two uprights. The left side is the falling, heavier one.
+_cup: params l=0 r=$nw high=$x low=$floor w=$thick v=$thick h=$thin ct=$penCut turn=$(low+max(x*.4,h+(r-l-(w+v)/2)*turnAspect)) c=$((l+r)/2+ro*x*.4) d=$((l+w/2+r-v/2)/2+ri*x*.14) qc=$(k*sqrt((c-l+w/2)*(r+v/2-c))) qd=$(k*(1-max(0,full-1)*.5)*sqrt((d-l-w/2)*(r-v/2-d))); cup=path M $(l-w/2),$(high-ct*w) L $(l+w/2),$high L $(l+w/2),$turn C $(l+w/2),$(turn-(turn-low-h)*k) $(d-qd),$(low+h) $d,$(low+h) C $(d+qd),$(low+h) $(r-v/2),$(turn-(turn-low-h)*k) $(r-v/2),$turn L $(r-v/2),$(high-ct*v) L $(r+v/2),$high L $(r+v/2),$turn C $(r+v/2),$(turn-(turn-low)*k) $(c+qc),$low $c,$low C $(c-qc),$low $(l-w/2),$(turn-(turn-low)*k) $(l-w/2),$turn Z
+
+# Two storeys of g. The link swings left out of the bowl and becomes the top of the loop.
+# Take both link heights from the ink. The lower loop has room to turn at a deep descent.
+_g_double: params a=$((122-ink*.1)*wide+thick*.93) b=$(x*.33+past*.5) cy=$(top-b) f=$(top-2*b) lt=$(x*.09+thin*.3) lb=$((lt-desc)/2) la=$(a*1.09+max(0,lb-a*.6)*.29) lx=$(0-a*.95) w=$(thin*1.18) h=$(thin*.95) ym=$(lt+(f-lt)*.42) X=$(lx+w) xt=$(a*.04-ro*la) hb=$((ym-lt)*0.96) hc=$((ym-lt+h)*.56) ha=$(hb*sqrt(a*.1/((xt-X)*0.18))) hd=$(hc*sqrt(a*.12/((xt-lx)*.44))) E=$(a+58*ear) yE=$(x+h*.16); upper=_oval(cy=$cy,a=$a,b=$b,w=$(thick*.94),h=$(thin*.9)); ear=fill $(a*.4),$(yE-(E-a*.4)*.25) $E,$yE $(E-h*sn),$(yE-h*.96) $(a*.5),$(yE-h*.96-(E-a*.5)*.2); link=path M $(max(X+a*.27,0-a*.39)),$(max(f+h*.62,&upper[south30%].outer+h*.22)) C $(X+a*.1),$(f+h*.3) $X,$(ym+ha) $X,$ym C $X,$(ym-hb) $(X+(xt-X)*0.18),$lt $xt,$lt L $xt,$(lt-h) C $(lx+(xt-lx)*.44),$(lt-h) $lx,$(ym-hc) $lx,$ym C $lx,$(ym+hd) $(lx+a*.12),$(f+h*.1) $(0-a*.5),$(max(f+h*.75,&upper[south25%].outer+h*.22)) Z; lower=_oval(cx=$(a*.04),cy=$((lt+desc)/2),a=$la,b=$lb,w=$(thick*.92),h=$h)
+
+# y. The falling arm is trimmed where its left edge meets the long rising stroke.
+_y_arm: params s=$(vx/x) F=$(fall*hypot(1,s)) R=$(rising*hypot(1,s)) lo=$((R-F)/s/4) hi=$((R+F)/s/8); left=fill $(0-F/2),$x $(F/2),$x $(vx-hi*s+F/2),$hi $(vx-lo*s-F/2),$lo
+_y_straight: _y_arm; right=post($(vx*2),$x,$(vx+vx*desc/x),$desc,weight=$rising)
+# Save enough height above the inner return for a clean bend in short descenders.
+_y_swept: params s=$(vx/x) v=$(rising*hypot(1,s)) h=$(min(thin*1.02,0-desc*.50)) n=$(max(0-desc*.64,h-desc*.33)) yt=$(desc+n) xt=$(vx+yt*s) ex=$(vx-vx*1.12*tail); _y_arm; right=path M $(vx*2-v/2),$x L $(vx*2+v/2),$x L $(xt+v/2),$yt C $(xt+v/2-n*.52*s),$(yt-n*.52) $(ex+(xt+v/2-ex)*.6),$desc $(ex+h*sn),$desc L $ex,$(desc+h) C $(ex+(xt-v/2-ex)*.5),$(desc+h) $(xt-v/2-(n-h)*.65*s),$(yt-(n-h)*.65) $(xt-v/2),$yt Z
+
+a: _a_double
+b: stem=_stem(high=$asc,ct=$penCut,ft=$flare); bowl=_bowl
+c: _open(a=$(oa*.965))
+d: stem=_stem(high=$asc,ct=$penCut,ft=$flare); bowl=_bowl(s=-1)
+e: _eye
+f: hook=_hook(far=0,turn=$(asc-x*.3-ink*.2),end=$(asc+4),dy=-1,run=$((132-ink*.1)*wide+thick*.85),rise=$(x*.045-open*.15),tw=$(thin*.6+thick*.42)); bar=_bar(l=$(0-hw-58*wide),r=$(hw+(90-ink*.1)*wide),y=$(x-thin/2),ru=$tick,ld=$tick)
+g: stem=_hook(far=$x,turn=$(desc+max(x*.34+ink*.2,thin+x*.175)),radius=$(x*.17),end=$desc,dx=-1,bf=$(.29-max(0,ink)*.001-(wide-1)*.2),run=$((bw-hw)*.92*tail),rise=$(x*.055),ct=$penCut); bowl=_bowl(s=-1)
+h: stem=_stem(high=$asc,ct=$penCut,ft=$flare,fb=$flare); arch=_arch(fb=$flare)
+i: stem=_stem(ct=$penCut,ft=$flare,fb=$flare); dot=_dot(cy=$dotY)
+j: stem=_hook(depth=$(0-desc*.4),h=$(min(thin,0-desc*.37)),far=$x,turn=$(desc+x*.27+ink*.2),end=$desc,dx=-1,run=$((112-ink*.05)*wide+thick*.85),rise=$(x*.04),ct=$penCut); dot=_dot(cy=$dotY)
+k: stem=_stem(high=$asc,ct=$penCut,ft=$flare,fb=$flare,d=$(x*.25)); _kay(xa=$((198-ink*.1)*wide+thick*.7),xf=$((222-ink*.1)*wide+thick*.75))
+l: stem=_stem(high=$asc,ct=$penCut,ft=$flare,fb=$flare)
+m: stem=_stem(w=$mw,ct=$penCut,ft=$flare,fb=$flare); one=_arch(to=$mn,w=$mw,h=$mh,go=$(1.6-min(0,branch)*.012+max(0,ink)*.004),fb=$flare); two=_arch(at=$mn,to=$mn,w=$mw,h=$mh,go=$(1.6-min(0,branch)*.012+max(0,ink)*.004),fb=$flare)
+n: stem=_stem(ct=$penCut,ft=$flare,fb=$flare); arch=_arch(fb=$flare)
+o: _oval
+p: stem=_stem(low=$desc,ct=$penCut,cb=$penCut,ft=$flare,fb=$flare); bowl=_bowl
+q: stem=_stem(low=$desc,ct=$penCut,cb=$penCut,fb=$flare); bowl=_bowl(s=-1)
+r: stem=_stem(ct=$penCut,ft=$flare,fb=$flare); _arm
+s: _s(r=$sx,h=$ah,w=$aw)
+t: stem=_hook(far=$(x*1.235),turn=$(x*.29+ink*.2),run=$((118-ink*.1)*wide+thick*.95),rise=$(x*.045),ct=.44); bar=_bar(l=$(0-hw-56*wide),r=$(hw+(108-ink*.1)*wide),y=$(x-thin/2),ru=$tick,ld=$tick)
+u: stem=_stem(at=$nw,ct=$penCut,ft=$flare,fb=$flare); arch=_arch(at=$nw,y0=$x,s=-1,cb=$penCut,fb=$flare)
+v: _vee
+w: one=_vee(xm=$wx,x1=$(wx*2),f=$mw,r=$(rising*mw/thick)); two=_vee(x0=$(wx*2+(mw-rising*mw/thick)*hypot(1,wx/x)/2),xm=$(wx*3),x1=$(wx*4),f=$mw,r=$(rising*mw/thick))
+x: fall=post(0,$x,$(vx*1.92),0,weight=$fall); rise=post($(0-8*wide),0,$(vx*1.86),$x,weight=$rising)
+y: _y_straight
+z: _zed(high=$x,r=$((216-ink*.1)*wide+thick*1.35),w=$(thick*.96),h=$thin)

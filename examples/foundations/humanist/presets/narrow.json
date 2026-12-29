@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "humanist",
+  "values": {
+    "width": 0.88,
+    "weight": 90,
+    "contrast": 0.22,
+    "xHeight": 512,
+    "ascender": 752,
+    "descender": 212,
+    "classic": 0.35,
+    "aperture": 8,
+    "shoulder": 6,
+    "spacing": 0.94
+  }
+}
