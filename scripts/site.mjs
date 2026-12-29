@@ -31,7 +31,7 @@ const assets = new Set(
 )
 rmSync(target, { recursive: true, force: true })
 for (const dir of ['docs', 'studio', 'gallery', 'brand']) mkdirSync(join(target, dir), { recursive: true })
-for (const path of [...assets, ...fonts, 'OFL.txt', 'LICENSE', 'PATHKIT-LICENSE.txt']) {
+for (const path of [...assets, ...fonts, 'runery-social.png', 'OFL.txt', 'LICENSE', 'PATHKIT-LICENSE.txt']) {
   const source =
     path.startsWith('brand/') || path.endsWith('.txt') || path === 'LICENSE' ? path : 'apps/home/' + path
   copyFileSync(source, join(target, path))

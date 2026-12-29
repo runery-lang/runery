@@ -1,5 +1,10 @@
 # Runery changes
 
+## 1.0.1
+
+- `sheet --latin` now checks the expanded font when proofing words. Generated characters such as `•`, `$` and `.` no longer trigger false missing-character reports. Genuinely missing characters still fail the check.
+- Updated the Studio screenshot, CLI guide and links to public documentation.
+
 ## 1.0.0
 
 The first public release includes the JavaScript library, type declarations, the Runery CLI, Studio and searchable Docs.

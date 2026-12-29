@@ -1,7 +1,7 @@
 {
   "name": "runery-lang",
-  "version": "1.0.0",
-  "description": "Draw parametric typefaces in JavaScript. Reuse B\u00e9zier components, test design decisions, and compile verified OpenType fonts.",
+  "version": "1.0.1",
+  "description": "Draw parametric typefaces in JavaScript. Reuse Bézier components, test design decisions, and compile verified OpenType fonts.",
   "type": "module",
   "sideEffects": false,
   "exports": {
