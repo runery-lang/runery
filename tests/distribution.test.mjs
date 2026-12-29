@@ -58,9 +58,14 @@ test('npm leaves local proofs and research out of the archive', (t) => {
     'apps/proof-page/notes.txt',
   ]
   const control = 'examples/foundations/mono/0-metrics.letters'
-  for (const file of [...samples, control, 'package.json']) {
+  // npm 10 runs prepare even for pack --ignore-scripts. This fixture tests
+  // the real file list without a compiler or sources. test:package builds the full project.
+  const manifest = JSON.parse(read('package.json'))
+  delete manifest.scripts
+  writeFileSync(join(cwd, 'package.json'), JSON.stringify(manifest))
+  for (const file of [...samples, control]) {
     mkdirSync(dirname(join(cwd, file)), { recursive: true })
-    writeFileSync(join(cwd, file), file === 'package.json' ? read(file) : '')
+    writeFileSync(join(cwd, file), '')
   }
   const args = ['pack', '--ignore-scripts', '--offline', '--dry-run', '--json', '--cache', join(cwd, 'cache')]
   const npm = process.env.npm_execpath
