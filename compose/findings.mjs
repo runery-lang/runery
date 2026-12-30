@@ -15,6 +15,8 @@ const tips = {
   curve_step: 'Balance curvature across the join. Change the length of the short handle first.',
   curve_flat_spot: 'Check the two neighboring handles for a pinch or flat section.',
   curve_reversal: 'Move a control toward its chord to remove the short reverse bend.',
+  stroke_reversal: 'Trace the pen from one point to the other. Remove the backward bend, usually by shortening a long handle or turning the knot between them.',
+  hollow_loop: 'Move the knot on the dented side outward, or add one at its widest place.',
   curve_sweep: 'Smooth the bend over its full run. Inspect both sides of this witness.',
   pinched_join: 'Allow more room between the stem and the shoulder. Check the counter near the entry.',
   flag_weight_ratio: 'Compare the projecting tip of the flag with the bottom serif on the same post.',

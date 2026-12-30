@@ -81,7 +81,11 @@ test('1 and 4 join the cap cleanly and 4 has a flush crossbar', () => {
 
 test('both B bowls preserve the same waist and clear counters in a heavy oblique', () => {
   const before = draw(heavy, true)
-  assert.ok(before.findings.some((f) => f.key === 'B' && f.rule === 'counter_collision'))
+  // PathKit used to tear the lower bowl off this B. The union now keeps it whole.
+  assert.deepEqual(before.findings.filter((f) => f.key === 'B'), [])
+  const old = before.shape('B')
+  assert.equal(old.contours.length, 3)
+  assert.equal(section(old, [left(old, before.cap / 4) + 1.2 * before.weight, 0], [0, 1]).ink.length, 3)
   for (const cut of cuts) {
     const { shape, cap, horizontal, weight } = draw(cut)
     const B = shape('B')

@@ -1,3 +1,4 @@
+import { carryStrokes, strokes } from './boundary.js'
 /** All coordinates are in design units. +y points up. */
 export type Point = readonly [x: number, y: number]
 export type Matrix = readonly [number, number, number, number, number, number]
@@ -167,10 +168,11 @@ export class Shape {
   compound(...others: Shape[]) {
     if ([this, ...others].some((s) => s.contours.some((c) => !c.closed)))
       throw Error('Compound shapes require closed paths')
-    return new Shape([...this.contours, ...others.flatMap((s) => s.contours)], this.anchors)
+    const all = new Shape([...this.contours, ...others.flatMap((s) => s.contours)], this.anchors)
+    return carryStrokes(all, this, ...others)
   }
   reverse() {
-    return new Shape(
+    const reversed = new Shape(
       this.contours.map((c) =>
         contour(
           [...c.edges]
@@ -181,10 +183,14 @@ export class Shape {
       ),
       this.anchors,
     )
+    return carryStrokes(reversed, this)
   }
   anchor(name: string, x: number, y: number) {
     if (!name) throw Error('Name your anchor')
-    return new Shape(this.contours, Object.freeze({ ...this.anchors, [name]: point(x, y) }))
+    return carryStrokes(
+      new Shape(this.contours, Object.freeze({ ...this.anchors, [name]: point(x, y) })),
+      this,
+    )
   }
   get(name: string) {
     if (!Object.hasOwn(this.anchors, name))
@@ -198,19 +204,22 @@ export class Shape {
   }
   map(fn: (p: Point) => Point) {
     const apply = (p: Point) => point(...fn(p))
-    return new Shape(
+    const move = (e: Edge) =>
+      e.length === 2
+        ? line(apply(e[0]), apply(e[1]))
+        : cubic(apply(e[0]), apply(e[1]), apply(e[2]), apply(e[3]))
+    const moved = new Shape(
       this.contours.map((c) =>
         contour(
-          c.edges.map((e) =>
-            e.length === 2
-              ? line(apply(e[0]), apply(e[1]))
-              : cubic(apply(e[0]), apply(e[1]), apply(e[2]), apply(e[3])),
-          ),
+          c.edges.map(move),
           c.closed,
         ),
       ),
       frozenAnchors(Object.entries(this.anchors).map(([name, p]) => [name, apply(p)])),
     )
+    const pens = strokes.get(this)
+    if (pens) strokes.set(moved, pens.map((s) => ({ edges: s.edges.map(move), widths: s.widths })))
+    return moved
   }
   transform([a, b, c, d, x, y]: Matrix) {
     return this.map(([u, v]) => [a * u + c * v + x, b * u + d * v + y])

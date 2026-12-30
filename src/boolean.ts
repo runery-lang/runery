@@ -1,9 +1,10 @@
-import { stitched } from './boundary.js'
+import { complete, stitched } from './boundary.js'
 /** Optional adapter to Skia PathKit. All native allocations die in this call.
  * Converts even-odd results to a consistent nonzero orientation for type. */
 import { type Point, type Contour, type Pen, path, Shape, extrema, at, distance } from './geometry.js'
 import { type Glyph } from './family.js'
 import { last, cross, velocity } from './metrics.js'
+import { missingInk, visibleInk } from './ink.js'
 interface SkPath {
   simplify(): SkPath | null
   op(other: SkPath, op: unknown): SkPath | null
@@ -122,28 +123,62 @@ export function booleans(kit: PathKit) {
       result.delete()
     }
   }
-  // PathKit works in single precision. Intersecting nearly coincident edges
-  // in a different order can silently drop a whole lobe (e.g. the translated
-  // e of œ). A union must enclose the ink of every input. Retry only if it
-  // lost measurable reach, and accept a retry only when ALL extents survive.
+  // PathKit works in single precision. Nearly coincident edges can make it
+  // drop a whole lobe (e.g. the translated e of œ) or most of a stem while the
+  // outer dimensions still match. Measure the ink itself. Retry in another
+  // order or a tilted frame, and accept a retry only when no visible ink is lost.
   function union(...layers: Shape[]) {
     const first = run(layers, 'UNION')
     if (layers.length < 2) return first
-    const covers = (ink: Shape | null) => {
+    const whole = (ink: Shape | null) => ink !== null && !missingInk(layers, ink)
+    const reaches = (ink: Shape | null) => {
       if (!ink) return false
-      const {left,right,top,bottom}=ink.bounds
-      return layers.every(({bounds:b}) => left<=b.left+0.25 && right>=b.right-0.25 && top>=b.top-0.25 && bottom<=b.bottom+0.25)
+      const { left, right, top, bottom } = ink.bounds
+      return layers.every(
+        ({ bounds: b }) =>
+          left <= b.left + 0.25 && right >= b.right - 0.25 && top >= b.top - 0.25 && bottom <= b.bottom + 0.25,
+      )
     }
-    if (covers(first)) return first
-    const alternate = run([...layers].reverse(),'UNION')
-    // A shape may contain zero-area spurs, so a loss of bounds alone
-    // is not proof of missing ink. Keep the original if neither qualifies.
-    if (covers(alternate)) return alternate
-    if(layers.length>2){
-      const shifted=run([...layers.slice(1),layers[0]],'UNION')
-      if(covers(shifted))return shifted
+    const accept = (ink: Shape) => {
+      complete.add(ink)
+      return ink
     }
-    return first
+    const intact = whole(first)
+    if (first && intact && reaches(first)) return accept(first)
+    const retries = [() => run([...layers].reverse(), 'UNION')]
+    if (layers.length > 2) retries.push(() => run([...layers.slice(1), layers[0]], 'UNION'))
+    // A shape may contain zero-area spurs, so a loss of bounds alone is not
+    // proof of missing ink. Only a real loss needs the tilted frames, which
+    // keep area and are undone exactly.
+    if (!intact)
+      for (const [x, y] of [
+        [-0.25, 0],
+        [0, -0.25],
+        [0.25, 0],
+        [0, 0.25],
+      ])
+        retries.push(
+          () =>
+            run(
+              layers.map((s) => s.transform([1, y, x, 1, 0, 0])),
+              'UNION',
+            )?.transform([1, -y, -x, 1, 0, 0]) ?? null,
+        )
+    // Prefer an exact merge. A sliver too thin to see is the next best result.
+    let close: Shape | undefined
+    for (const retry of retries) {
+      let next: Shape | null = null
+      try {
+        next = retry()
+      } catch {
+        // PathKit can fail outright in one frame. The others may still work.
+      }
+      if (!next) continue
+      if (whole(next) && (!intact || reaches(next))) return accept(next)
+      if (!close && !intact && !missingInk(layers, next, visibleInk)) close = next
+    }
+    if (first && (intact || !missingInk(layers, first, visibleInk))) return accept(first)
+    return close ? accept(close) : first
   }
   function outline(g: Glyph): Shape | null {
     if (g.layers.length === 1 && stitched.has(g.layers[0])) return g.layers[0]

@@ -1,5 +1,6 @@
-import { Shape, area, at, distance, extrema, portion, section, split } from '../dist/index.js'
-import { stitched } from '../dist/boundary.js'
+import { Shape, area, distance, portion, split } from '../dist/index.js'
+import { carryStrokes, complete, stitched } from '../dist/boundary.js'
+import { missingInk, visibleInk } from '../dist/ink.js'
 import { dot, last, mix, polygonLength, sub, unit, velocity } from '../dist/metrics.js'
 import { ops } from '../scripts/runtime.mjs'
 
@@ -96,78 +97,14 @@ function clean(raw, knots) {
   return first.compound(...rest)
 }
 
-// The boolean can omit a whole lobe when an almost straight rail coincides
-// with a post. The cheap test uses cached bounds. A retraced spur also has
-// bounds, so require an actual interval of absent ink before retrying.
-function missingInk(shapes, result) {
-  const stations = [new Set(), new Set()]
-  for (const s of result ? [...shapes, result] : shapes)
-    for (const { edges } of s.contours)
-      for (const e of edges)
-        for (const t of [0, ...extrema(e)]) {
-          const [x, y] = t ? at(e, t) : e[0]
-          stations[0].add(x)
-          stations[1].add(y)
-        }
-  for (const [axis, set] of stations.entries()) {
-    const levels = [...set].sort((a, b) => a - b)
-    const direction = axis ? [1, 0] : [0, 1]
-    for (let i = 1; i < levels.length; i++) {
-      if (levels[i] - levels[i - 1] < fragment) continue
-      const y = (levels[i] + levels[i - 1]) / 2
-      const point = (x) => (axis ? [x, y] : [y, x])
-      const spans = (shape) => section(shape, point(0), direction).ink
-      // Union the *filled* intervals in each input separately. In particular
-      // a counter in one layer is not a cut through every other layer.
-      const wanted = shapes.flatMap(spans).sort(([a], [b]) => a - b)
-      const actual = spans(result)
-      for (const [from, to] of [
-        [wanted, actual],
-        [actual, wanted],
-      ]) {
-        for (const [a, b] of from) {
-          let covered = a
-          for (const [left, right] of to) {
-            if (left - covered > fragment) break
-            covered = Math.max(covered, right)
-            if (covered >= b) break
-          }
-          if (b - covered > fragment) return point(covered + fragment / 2)
-        }
-      }
-    }
-  }
-}
-
+// The union retries in other orders and frames when it loses ink. If every
+// attempt fails, stop here so a thinned or broken letter never ships.
 function unite(shapes) {
   const result = ops.union(...shapes)
-  if (shapes.length === 1) return result
-  if (result) {
-    const { left, bottom, right, top } = result.bounds
-    if (
-      shapes.every(
-        ({ bounds: b }) =>
-          left <= b.left + 0.25 && bottom <= b.bottom + 0.25 && right >= b.right - 0.25 && top >= b.top - 0.25,
-      )
-    )
-      return result
-  }
-  const lost = missingInk(shapes, result)
-  if (!lost) return result
-  // The shear changes the numerical frame of the crossing while retaining
-  // area. Apply its inverse and check the ink again in design coordinates.
-  for (const [x, y] of [
-    [0.25, 0],
-    [0, 0.25],
-    [-0.25, 0],
-    [0, -0.25],
-  ]) {
-    const tilted = ops.union(...shapes.map((s) => s.transform([1, y, x, 1, 0, 0])))
-    if (!tilted) continue
-    const restored = tilted.transform([1, -y, -x, 1, 0, 0])
-    if (!missingInk(shapes, restored)) return restored
-  }
-  throw Error('weld() lost ink near ' + lost.map(Math.round).join(',') + '. Check nearly coincident edges.')
+  if (shapes.length === 1 || complete.has(result)) return result
+  const lost = missingInk(shapes, result, visibleInk)
+  if (lost) throw Error('weld() lost ink near ' + lost.map(Math.round).join(',') + '. Check nearly coincident edges.')
+  return result
 }
 
 export function weld(...shapes) {
@@ -187,7 +124,7 @@ export function weld(...shapes) {
   }
   for (const [name, p] of Object.entries(shapes[0].anchors)) result = result.anchor(name, ...p)
   stitched.add(result)
-  return result
+  return carryStrokes(result, ...shapes)
 }
 
 /** Merge upright shapes, then lean the finished outline. Slant is sideways travel per
@@ -305,5 +242,6 @@ export function tidy(shape, { limit = 1.5, speck = 12 } = {}) {
   let result = contours[0].compound(...contours.slice(1))
   for (const [name, p] of Object.entries(shape.anchors)) result = result.anchor(name, ...p)
   if (stitched.has(shape)) stitched.add(result)
+  carryStrokes(result, shape)
   return { shape: result, edges, moved, specks }
 }

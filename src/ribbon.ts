@@ -1,6 +1,7 @@
 import { at, curvature, distance, Shape, split, tangent, type Point, type Edge } from './geometry.js'
 import { velocity, cross, dot, sub } from './metrics.js'
 import { area } from './boolean.js'
+import { strokes } from './boundary.js'
 import { fields } from './validation.js'
 
 export type RibbonOptions = { start?: 'round' | 'butt'; end?: 'round' | 'butt' }
@@ -128,6 +129,7 @@ export function ribbon(spine: Shape, width: number | readonly number[], options:
         true,
       )
   ink = ink.reverse()
+  strokes.set(ink, [{ edges, widths }])
   for (const [key, [x, y]] of Object.entries(spine.anchors)) ink = ink.anchor(key, x, y)
   return ink
 }

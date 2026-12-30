@@ -47,6 +47,7 @@ Every finding includes a glyph or pair key at family level, a stable rule name, 
 | Source contour | Retraced spans, self-intersections, misplaced cutouts crossing a boundary, zero area, knots less than 1.5 units apart along the control polygon, collapsed or highly unequal handles, double inflections, cusps, near reversals | Repair the named part or cut. Overlapping strokes go in separate layers. |
 | Exposed ink | Extra island, missing hole, tiny fragment, serif shelf, inverted bracket, apex hook, spur, exposed tangent break and short segments created by a union | Solve the real intersection or attach the bracket to the correct direction. Check both the assembled boundary and each piece. |
 | Optical flow | `curve_step`, `curve_reversal`, `curve_flat_spot`, `curve_sweep`, `stroke_continuation`, `bowl_rebound` | Compare the tangent, signed curvature and the broader run. Adjust the source or opt into a bounded handle pass. |
+| Pen strokes | `stroke_reversal`, `hollow_loop` | Compare the two points along the centerline. Shorten a long handle or move the knot between them. |
 | Descenders | `fork_spur`, `tail_hinge`, `tail_reversal`, `flat_loop_floor` | Check the finished outline below the fork, across the tail transition and at the bottom of the loop. |
 | Weight and white space | `stroke_pinch`, `section_width`, `section_center`, `missing_section`, `pinched_counter` | Measure across the normal and control both edges. The narrow dimension of a counter can fail even when the area is adequate. |
 | Family | Required coverage, overshoots, repeated digit advances, accent area and advance, shared spacing, R leg width | Correct the controlling definition before adding per-letter exceptions. |
@@ -74,6 +75,27 @@ in `at` on the merged ink. Proof `jigsaw`, `registry` and `jury` after editing.
 
 The tail and loop warnings are optical heuristics. Review the intended shape
 at text size and sweep width, weight and slant before accepting a change.
+
+### Check the motion of a pen stroke
+
+`ribbon()` remembers its centerline. Moving, slanting and welding the ink keeps it, so
+`check` can look at how each stroke was drawn as well as at the finished outline.
+
+- `stroke_reversal` finds a bend of 4 degrees or more the wrong way, over up to 450 units,
+  in a curve that otherwise turns one way. The outline checks only look for shorter ones.
+- `hollow_loop` finds a side of a loop that caves inward by 3 units or more.
+
+Both are warnings. An S-shaped stroke can be intended, as in some forms of **X**.
+Record it with `intended`. Add `--notes` for `handle_overshoot`, `handle_balance` and
+`pinched_turn`. They help when tuning a stroke, but good lettering often breaks them.
+In a trial they marked most letters of a cursive that a designer preferred.
+
+Letters drawn as outlines have no centerline and skip these checks. So does ink rebuilt
+with `Shape.from()` or cut with `subtract()`.
+
+A merge must also keep its ink. `weld()` measures the result against every input, tries
+again in another order or frame if PathKit drops some, and stops with `lost ink` if more
+than one unit is still missing.
 
 ## Fast to slower
 

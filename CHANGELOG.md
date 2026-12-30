@@ -1,5 +1,10 @@
 # Runery changes
 
+## 1.1.0
+
+- Fixed `weld()` and layered letters losing part of a stroke when two edges nearly coincide. The outer dimensions still matched, so nothing reported it. Every merge is now measured against its inputs and retried if ink is missing.
+- New `stroke_reversal` and `hollow_loop` warnings check strokes drawn with `ribbon()`. They can fail a strict check that used to pass. Letters drawn as outlines are unaffected. `check --notes` adds measurements of the handles and tight turns.
+
 ## 1.0.1
 
 - `sheet --latin` now checks the expanded font when proofing words. Generated characters such as `•`, `$` and `.` no longer trigger false missing-character reports. Genuinely missing characters still fail the check.

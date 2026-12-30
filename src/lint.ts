@@ -9,6 +9,7 @@ import { type Finding, finding, round } from './metrics.js'
 import { structures, source } from './structural.js'
 import { flow } from './flow.js'
 import { continuity } from './continuity.js'
+import { strokeChecks } from './stroke.js'
 export type { Finding, Measure } from './metrics.js'
 
 export interface Expectations {
@@ -314,7 +315,10 @@ function locateShortEdge(issue: Finding, layer?: number): Finding {
 }
 export function inspect(key: string, g: Glyph, options: AuditOptions = {}): Report {
   const findings = g.layers.flatMap((s, layer) =>
-    lint(s, { notes: options.notes }).map((f) => ({ ...locateShortEdge(f, layer), layer })),
+    [
+      ...lint(s, { notes: options.notes }).map((f) => locateShortEdge(f, layer)),
+      ...(options.deep === false ? [] : strokeChecks(s, options.notes)),
+    ].map((f) => ({ ...f, layer })),
   )
   if (!options.ops) {
     if (options.expect) throw Error('Supply ops to check visible geometry contracts')

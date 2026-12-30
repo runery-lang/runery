@@ -78,7 +78,7 @@ npm run test:webkit -- --release
 npm run test:firefox -- --release
 ```
 
-Open `release/1.0.1/Runery/Start.html`. The version folder also contains the npm archive, offline ZIP and `SHA256SUMS`. The release command refuses to replace an existing folder. Try another destination with `npm run release:local -- --out /path/to/new-folder` and `npm run test:release -- /path/to/new-folder`. The browser option `--release` uses the default folder. The build is local. It does not publish packages, upload files or create tags.
+Open `release/1.1.0/Runery/Start.html`. The version folder also contains the npm archive, offline ZIP and `SHA256SUMS`. The release command refuses to replace an existing folder. Try another destination with `npm run release:local -- --out /path/to/new-folder` and `npm run test:release -- /path/to/new-folder`. The browser option `--release` uses the default folder. The build is local. It does not publish packages, upload files or create tags.
 
 ## Report a bug
 

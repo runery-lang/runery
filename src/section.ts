@@ -59,16 +59,9 @@ export function rayHits(e: Edge, p: Point, u: Point) {
   }
   return out
 }
-export function section(shape: Shape | null, at: Point, direction: Point = [1, 0]): Section {
-  const u = normalize(direction),
-    ink: Interval[] = []
-  finite(at[0])
-  finite(at[1])
-  const hits: number[][] = []
-  for (const c of shape?.contours ?? []) {
-    if (!c.closed) throw Error('Measure only closed contours')
-    for (const e of c.edges) hits.push(...rayHits(e, at, u))
-  }
+/** Turn signed crossings along a line into filled intervals. */
+export function filled(hits: number[][]): Interval[] {
+  const ink: Interval[] = []
   hits.sort((a, b) => a[0] - b[0])
   let w = 0,
     start = 0
@@ -81,7 +74,18 @@ export function section(shape: Shape | null, at: Point, direction: Point = [1, 0
       else ink.push([start, x])
     }
   }
-  return { at, direction: u, ink }
+  return ink
+}
+export function section(shape: Shape | null, at: Point, direction: Point = [1, 0]): Section {
+  const u = normalize(direction)
+  finite(at[0])
+  finite(at[1])
+  const hits: number[][] = []
+  for (const c of shape?.contours ?? []) {
+    if (!c.closed) throw Error('Measure only closed contours')
+    for (const e of c.edges) hits.push(...rayHits(e, at, u))
+  }
+  return { at, direction: u, ink: filled(hits) }
 }
 /** Length of the contiguous ink or bounded whitespace interval at the origin. */
 export function measure(shape: Shape | null, probe: Probe) {
