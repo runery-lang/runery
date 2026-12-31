@@ -23,6 +23,8 @@ const tools = [
   /^brand\//,
   /^\.github\//,
   /^runery\.mjs$/,
+  // Dependency changes also edit the lock file, which runs everything.
+  /^package\.json$/,
   /^compose\/[^/]+\.d\.mts$/,
   /^compose\/(catalog|cli|example|findings|inspector|scout|studio|studio-model|word-review)\.mjs$/,
 ]

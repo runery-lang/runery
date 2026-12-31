@@ -6,7 +6,7 @@ import { levelFor, testsFor, workers } from '../scripts/test.mjs'
 test('a change runs the tests it can affect, and unknown files run everything', () => {
   const cases = {
     quick: [['docs/checks.md'], ['README.md', 'apps/home/index.html'], ['compose/AUTHOR.md']],
-    language: [['scripts/look.mjs'], ['runery.mjs', 'docs/cli.md'], ['tests/weld.test.mjs'], ['compose/catalog.mjs']],
+    language: [['scripts/look.mjs'], ['runery.mjs', 'docs/cli.md'], ['tests/weld.test.mjs'], ['compose/catalog.mjs'], ['package.json']],
     all: [
       ['src/boolean.ts'],
       ['compose/weld.mjs'],
@@ -15,7 +15,7 @@ test('a change runs the tests it can affect, and unknown files run everything', 
       ['scripts/foundation-review.mjs'],
       ['tests/musgrove.test.mjs'],
       ['tests/fixtures/geometry.mjs'],
-      ['package-lock.json'],
+      ['package.json', 'package-lock.json'],
       [],
     ],
   }
