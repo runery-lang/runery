@@ -42,6 +42,10 @@ Open [Studio](https://runery-lang.github.io/studio/) to try the foundations. Cho
 
 To review your own work, run `npx runery studio myfont` with an existing drawing folder or `npx runery studio type.mjs` with a JavaScript design. The local session watches for edits. [Studio guide](docs/studio.md)
 
+### Mac app
+
+A native Mac app for browsing, reviewing and redrawing fonts is in progress. It’s experimental and not yet available to download.
+
 ## Your first typeface
 
 **Checks first, visual review second.** After every edit, run the fast checks for the changed letters and their dependents. Fix errors and warnings from the text or JSON findings and rerun until clean. No screenshots, PNG inspection, browser review or visual proofs until checks pass. Then review the result in words. Any further edit restarts the checks.
