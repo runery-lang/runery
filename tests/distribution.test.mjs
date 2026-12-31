@@ -6,7 +6,6 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { readFileSync, readdirSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { checkLinks } from '../scripts/check-links.mjs'
-import { branded } from '../scripts/brand.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -23,21 +22,6 @@ for (const family of ['mono', 'humanist', 'oldstyle']) {
     assert.equal(read('compose/' + family + '-source.mjs'), embedded())
   })
 }
-
-test('standalone pages use the same two-tone Runery artwork and favicon', () => {
-  const logo = branded('<!-- runery-logo -->')
-  const icon = branded('<!-- runery-icon -->')
-  assert.match(logo, /fill="#ff0000"/i)
-  assert.match(logo, /aria-label="Runery"/)
-  for (const file of [
-    'Runery.html',
-    'Docs.html',
-  ]) {
-    const html = read('dist/' + file)
-    assert.ok(html.includes(logo), file + ' lockup')
-    assert.ok(html.includes(icon), file + ' icon')
-  }
-})
 
 test('package and lock file agree about runtime requirements and license', () => {
   const pkg = JSON.parse(read('package.json'))

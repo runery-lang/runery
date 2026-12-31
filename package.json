@@ -56,7 +56,8 @@
   },
   "scripts": {
     "build": "tsc && node scripts/check-dist.mjs && node scripts/studio-script.mjs && npm run pages && npm run reference",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "test:language": "npm run build && node scripts/test.mjs language",
     "bench": "node scripts/bench.mjs",
     "bench:language": "node scripts/language-bench.mjs",
     "bench:export": "node scripts/bench-export.mjs",

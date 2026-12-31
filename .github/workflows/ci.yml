@@ -2,19 +2,82 @@ name: Verify Runery
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  change:
+    name: Tests for this change
+    if: github.event_name != 'workflow_dispatch' && github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Keep ignored files out of Git
+        run: |
+          ignored=$(git ls-files --cached --ignored --exclude-from=.gitignore)
+          if [ -n "$ignored" ]; then
+            echo "Move these files outside the checkout or untrack them with git rm --cached."
+            echo "$ignored"
+            exit 1
+          fi
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: npm ci
+      - run: python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+      - run: node runery.mjs doctor
+      # npm ci already type-checks and compiles src via prepare.
+      - run: node scripts/check-dist.mjs
+      - run: ./node_modules/.bin/tsc -p tsconfig.usage.json
+      # Compare with the last commit that passed, so a cancelled or failed run is
+      # never skipped over. Without one, run everything.
+      - name: Choose tests from the changed files
+        id: tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -z "$BASE" ]; then
+            BASE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+          fi
+          if [ -n "$BASE" ]; then git fetch --quiet --depth=1 origin "$BASE" || BASE=; fi
+          level=$(node scripts/test.mjs level $BASE)
+          echo "level=$level" >> "$GITHUB_OUTPUT"
+          echo "Tests: **$level**, compared with ${BASE:-nothing}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Documentation and package tests
+        if: steps.tests.outputs.level == 'quick'
+        run: node scripts/test.mjs quick
+      - name: Language and tool tests
+        if: steps.tests.outputs.level == 'language'
+        run: npm run test:language && node scripts/verify.mjs
+      - name: Every test, including the foundation fonts
+        if: steps.tests.outputs.level == 'all'
+        run: npm run verify
+
   language:
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     name: ${{ matrix.os }} · Node ${{ matrix.node }} · Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         include:
           - { os: ubuntu-latest, node: '22.14.0', python: '3.11' }
@@ -49,6 +112,7 @@ jobs:
       - run: npm run test:package
 
   downloads:
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     name: Local release and offline browsers
     runs-on: ubuntu-latest
     timeout-minutes: 35

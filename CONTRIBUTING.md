@@ -42,6 +42,18 @@ The homepage uses four local webfonts. They stay out of Git and the npm package.
 
 ## Verify a change
 
+Pushes to `main` and pull request updates run one Ubuntu job. It checks tracked files, the environment and types, then picks tests from the files that changed since the last passing run.
+
+| Changed files | Tests |
+| --- | --- |
+| Guides and the homepage | `node scripts/test.mjs quick` |
+| Command line tools, Studio and most tests | `npm run test:language` |
+| Drawing code, foundation fonts and anything unrecognized | `npm run verify` |
+
+`scripts/test.mjs` holds the rules. New commits cancel superseded runs.
+
+Before a release, use **Actions → Verify Runery → Run workflow** to run the full Linux and macOS matrix, package checks and offline browser tests. Pushing a `v*` tag also runs the full suite.
+
 | Command | What it covers |
 | --- | --- |
 | `npm run build` | Compile the core, declarations, offline apps and API index |
