@@ -29,7 +29,7 @@ Drawing and previewing run in Node. For font export, see [Python setup](#ship-a-
 
 | Source | Setup | First command |
 | --- | --- | --- |
-| [npm archive](https://github.com/runery-lang/runery/releases/latest) | In your project, run `npm install ./runery-lang-1.1.0.tgz`. | `npx runery studio` copies Studio and Docs to `runery-studio/`. |
+| [npm archive](https://github.com/runery-lang/runery/releases/latest) | In your project, run `npm install ./runery-lang-1.1.1.tgz`. | `npx runery studio` copies Studio and Docs to `runery-studio/`. |
 | Git checkout | Run `npm ci` at the repository root. | Use `node runery.mjs --help`. In the examples below, you can replace `npx runery` with `node runery.mjs`. |
 
 In a checkout, [set up Python](CONTRIBUTING.md#set-up-a-checkout) and run `npm run build` before copying the offline pages with `studio` or searching with `docs`. Open `dist/Docs.html` for the API and CLI commands or `dist/Runery.html` to explore the eight foundations. To create the npm archive, run `npm pack`.

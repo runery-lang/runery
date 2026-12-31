@@ -1,6 +1,6 @@
 {
   "name": "runery-lang",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Draw parametric typefaces in JavaScript. Reuse Bézier components, test design decisions, and compile verified OpenType fonts.",
   "type": "module",
   "sideEffects": false,
@@ -193,7 +193,7 @@
     "examples/neon*.mjs"
   ],
   "dependencies": {
-    "esbuild": "0.27.7",
+    "esbuild": "0.28.2",
     "gpt-tokenizer": "3.4.0",
     "pathkit-wasm": "1.0.0"
   },

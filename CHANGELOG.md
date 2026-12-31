@@ -1,5 +1,10 @@
 # Runery changes
 
+## 1.1.1
+
+- Updated Brotli to 1.2.1 for CVE-2026-111497. If you use Python for font export, rerun `python -m pip install -r requirements.txt` in your Runery environment after upgrading.
+- Updated esbuild to 0.28.2 for GHSA-g7r4-m6w7-qqqr. Runery uses esbuild for bundling and transforms and does not start its Windows development server.
+
 ## 1.1.0
 
 - Fixed `weld()` and layered letters losing part of a stroke when two edges nearly coincide. The outer dimensions still matched, so nothing reported it. Every merge is now measured against its inputs and retried if ink is missing.
